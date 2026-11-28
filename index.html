@@ -197,7 +197,7 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.20);pointer-events:none;z-index:2}
 .coop__brand--yn{border-radius:27.5%;background:#179E9A;overflow:hidden;justify-self:end}
 .coop__brand--yn img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.coop__brand--fed{width:108px;height:108px;border-radius:50%;background:none;box-shadow:none;justify-self:start}
+.coop__brand--fed{width:105px;height:105px;border-radius:50%;background:none;box-shadow:none;justify-self:start;margin-left:-4.5px}
 .coop__brand--fed::after{display:none}
 .coop__brand--fed img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;
   filter:brightness(1.12) drop-shadow(0 10px 22px rgba(2,18,12,.72)) drop-shadow(0 2px 6px rgba(0,0,0,.4))}
@@ -208,7 +208,7 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
 @media (max-width:640px){
   .hero__coop{column-gap:22px;margin-bottom:22px}
   .coop__brand{width:88px;height:88px}
-  .coop__brand--fed{width:98px;height:98px}
+  .coop__brand--fed{width:97px;height:97px;margin-left:-4.5px}
   .coop__div{height:50px}
 }
 .hero__eyebrow{
@@ -750,6 +750,8 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
   letter-spacing:0;
 }
 .mem__name{font-size:12.5px;font-weight:600;color:var(--forest);white-space:nowrap}
+.mem__av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mem__av.has-img{background:none;padding:0;overflow:hidden}
 .mem__caret{display:inline-flex;color:#7A8C81;transition:transform .22s}
 .mem.open .mem__caret{transform:rotate(180deg)}
 .mem__menu{
@@ -984,6 +986,14 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
 /* 마이페이지 */
 .mypage__hd{display:flex;align-items:center;gap:13px;margin-bottom:16px}
 .mypage__hd .mem__av{width:46px;height:46px;font-size:17px}
+/* 프로필 사진 등록·삭제 */
+.mp-av{display:grid;justify-items:center;gap:6px;flex:none}
+.mp-av .mem__av{width:60px;height:60px;font-size:20px}
+.mp-av__acts{display:flex;gap:5px}
+.mp-av__btn,.mp-av__del{font-size:10px;font-weight:700;letter-spacing:.01em;padding:3px 7px;border-radius:6px;border:1px solid rgba(12,46,35,.16);background:#fff;color:#44564E;white-space:nowrap;transition:.2s}
+.mp-av__btn:hover{background:#F1F7F3;border-color:rgba(27,132,97,.45);color:var(--forest)}
+.mp-av__del{color:#8A3A2A;border-color:rgba(138,58,42,.22)}
+.mp-av__del:hover{background:#FBF1EE}
 .mypage__hd h3{font-family:var(--serif);font-size:18px;margin:0 0 3px}
 .mypage__hd p{margin:0;font-size:11.5px;color:#7A8C81}
 .mypage__hd__txt{flex:1;min-width:0}
@@ -1034,13 +1044,15 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
 .adm-link:hover{color:var(--gold);border-bottom-color:var(--gold)}
 [data-edit-key]{white-space:pre-line}
 body.adm-mode{padding-bottom:92px}
-body.adm-mode [data-edit-key]{
+/* 로그인 직후에는 문구 편집이 잠겨 있습니다 — 편집 표시·커서는 편집 모드에서만 */
+body.adm-edit{padding-bottom:92px}
+body.adm-edit [data-edit-key]{
   outline:1px dashed rgba(212,175,55,.7);outline-offset:3px;border-radius:3px;cursor:text;
   transition:background .15s ease,outline-color .15s ease;
 }
-body.adm-mode [data-edit-key]:hover{background:rgba(212,175,55,.10);outline-color:#B58D3D}
-body.adm-mode [data-edit-key]:focus{outline:2px solid #B58D3D;background:rgba(212,175,55,.14)}
-body.adm-mode [data-edit-key].adm-dirty{background:rgba(212,175,55,.20);outline-color:#B58D3D}
+body.adm-edit [data-edit-key]:hover{background:rgba(212,175,55,.10);outline-color:#B58D3D}
+body.adm-edit [data-edit-key]:focus{outline:2px solid #B58D3D;background:rgba(212,175,55,.14)}
+body.adm-edit [data-edit-key].adm-dirty{background:rgba(212,175,55,.20);outline-color:#B58D3D}
 /* 편집 모드에서는 안내 토스트가 관리자 툴바 위에 뜨도록 */
 body.adm-mode .toast{bottom:104px}
 body.adm-mode .saga__bubble{display:none !important}
@@ -1087,9 +1099,19 @@ body.adm-mode .saga__bubble{display:none !important}
 .adm-bar.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .adm-bar__state{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--gold);white-space:nowrap}
 .adm-bar__state i{width:7px;height:7px;border-radius:50%;background:#7FD1A2;box-shadow:0 0 0 3px rgba(127,209,162,.22)}
-.adm-bar__hint{font-size:11.5px;color:rgba(255,255,255,.62);white-space:nowrap}
+.adm-bar__state.is-locked i{background:#E0B45C;box-shadow:0 0 0 3px rgba(224,180,92,.22)}
+.adm-bar__hint{font-size:11.5px;color:rgba(255,255,255,.62);white-space:nowrap;display:none}
+body.adm-edit .adm-bar__hint{display:inline}
 .adm-bar__btns{display:flex;gap:8px}
 .adm-bar button{height:34px;padding:0 14px;border-radius:9px;font-size:12px;font-weight:600;transition:.2s;white-space:nowrap}
+.adm-bar .adm-edit-only{display:none}
+body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;justify-content:center}
+.adm-bar .adm-toggle{border:1px solid rgba(127,209,162,.55);color:#EAF7EF;background:rgba(127,209,162,.12)}
+.adm-bar .adm-toggle:hover{background:rgba(127,209,162,.22);color:#fff;border-color:rgba(127,209,162,.8)}
+.adm-bar .adm-toggle[aria-pressed="true"]{background:linear-gradient(135deg,#F0DFB6,#DCC189);color:#3E2C0B;border-color:#E6D3A2}
+.adm-bar .adm-toggle[aria-pressed="true"]:hover{filter:brightness(1.04)}
+.adm-bar .adm-revert{border:1px solid rgba(255,255,255,.26);color:#fff;background:rgba(255,255,255,.05)}
+.adm-bar .adm-revert:hover{background:rgba(255,255,255,.14)}
 .adm-bar .adm-save{background:linear-gradient(135deg,#1F9169,#0E4D3A);color:#FFFFFF}
 .adm-bar .adm-save:hover{filter:brightness(1.05)}
 .adm-bar .adm-save:disabled{opacity:.6}
@@ -1102,7 +1124,6 @@ body.adm-mode .saga__bubble{display:none !important}
 .adm-bar__btns{flex-wrap:wrap;justify-content:center}
 .adm-bar .adm-tool{border:1px solid rgba(181,141,61,.5);color:#EFE7D6;background:rgba(181,141,61,.10)}
 .adm-bar .adm-tool:hover{background:rgba(181,141,61,.24);color:#fff;border-color:rgba(181,141,61,.8)}
-.adm-bar .adm-tool::before{content:"›";margin-right:4px;color:var(--gold)}
 
 .adm-scrim--top{z-index:235}
 .adm-data{
@@ -1200,7 +1221,9 @@ body.adm-mode .saga__bubble{display:none !important}
   .mypage__grid{grid-template-columns:1fr}
   .adm-bar{bottom:10px;gap:10px;padding:10px 12px}
   .adm-bar__hint{display:none}
-  body.adm-mode{padding-bottom:84px}
+  body.adm-edit .adm-bar__hint{display:none}
+  body.adm-mode{padding-bottom:132px}
+  body.adm-edit{padding-bottom:176px}
 }
 
 </style>
@@ -1891,7 +1914,7 @@ body.adm-mode .saga__bubble{display:none !important}
       <span>© 2026 (사)대한프로파크골프연맹 KPPGF. All rights reserved.</span>
       <span><b>대구광역시 사단법인 설립 추진</b> · <span data-edit-key="kppgf.footer.note">영남일보 후원 · 상호 협력</span></span>
       <span class="footer__adm">
-        <button type="button" class="adm-link" id="adminOpen">관리자 편집</button>
+        <button type="button" class="adm-link" id="adminOpen" title="관리자 콘솔 열기 (비밀번호 필요)">관리자 로그인</button>
       </span>
       <a class="footer__domain" href="https://kppgf.org">kppgf.org</a>
     </div>
@@ -2147,7 +2170,14 @@ body.adm-mode .saga__bubble{display:none !important}
     <!-- 마이페이지 -->
     <section class="auth-pane" id="pane-mypage" role="tabpanel">
       <div class="mypage__hd">
-        <span class="mem__av" id="mpAv">회</span>
+        <div class="mp-av">
+          <span class="mem__av" id="mpAv">회</span>
+          <div class="mp-av__acts">
+            <button type="button" class="mp-av__btn" id="mpAvPick" title="프로필 사진 등록·변경 (200×200으로 자동 압축)">사진 등록</button>
+            <button type="button" class="mp-av__del" id="mpAvDel" title="프로필 사진 삭제">삭제</button>
+          </div>
+          <input type="file" id="mpAvFile" accept="image/*" hidden />
+        </div>
         <div class="mypage__hd__txt">
           <h3 id="mpName">회원님</h3>
           <p id="mpInfo">KPPGF MEMBERS</p>
@@ -2263,30 +2293,32 @@ body.adm-mode .saga__bubble{display:none !important}
 <div class="adm-scrim" id="admScrim"></div>
 <div class="adm-modal" id="admModal" role="dialog" aria-modal="true" aria-labelledby="admTitle" aria-hidden="true">
   <div class="adm-modal__hd">
-    <div><b id="admTitle">관리자 편집</b><span>KPPGF ADMIN · EDIT MODE</span></div>
+    <div><b id="admTitle">관리자 로그인</b><span>KPPGF ADMIN · SIGN IN</span></div>
     <button class="adm-x" id="admClose" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="adm-modal__bd">
-    <p>홈페이지 문구를 화면에서 바로 고칠 수 있습니다. 관리자 비밀번호를 입력해 주세요.</p>
+    <p>관리자 비밀번호를 입력하면 관리자 콘솔이 열립니다. 문구 편집은 콘솔에서 [문구 편집 모드]를 직접 켜야 시작됩니다.</p>
     <form id="admPwForm" novalidate>
       <input id="admPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호" />
       <p class="adm-err" id="admErr"></p>
       <div class="adm-actions">
         <button type="button" class="adm-cancel" id="admPwCancel">취소</button>
-        <button type="submit" class="adm-ok" id="admPwOk">편집 모드 시작</button>
+        <button type="submit" class="adm-ok" id="admPwOk">로그인</button>
       </div>
     </form>
-    <p class="adm-tip">초기 비밀번호: <code>kronos2026</code> — 정식 오픈 전 꼭 바꿔 주세요. 문구를 고치고 [모두 저장]을 누르면 모든 방문자에게 반영됩니다.</p>
+    <p class="adm-tip">초기 비밀번호: <code>kronos2026</code> — 정식 오픈 전 꼭 바꿔 주세요. 비밀번호는 콘솔의 [비밀번호 변경]에서 바꿀 수 있습니다.</p>
   </div>
 </div>
 <div class="adm-bar" id="admBar" role="status" aria-hidden="true">
-  <span class="adm-bar__state"><i aria-hidden="true"></i>편집 모드 ON</span>
-  <span class="adm-bar__hint">문구를 클릭해 수정하세요 · Enter 줄바꿈</span>
+  <span class="adm-bar__state is-locked" id="admState"><i aria-hidden="true"></i><span id="admStateLabel">관리자 모드 · 편집 잠김</span></span>
+  <span class="adm-bar__hint" id="admEditHint">문구를 클릭해 수정하세요 · Enter 줄바꿈</span>
   <div class="adm-bar__btns">
-    <button type="button" class="adm-tool" id="admMembers" title="연맹 가입 회원 전체 명단 · 엑셀(CSV) 다운로드">회원 명단 · 엑셀</button>
-    <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경">비밀번호 변경</button>
-    <button type="button" class="adm-exit" id="admExit">편집 종료</button>
-    <button type="button" class="adm-save" id="admSave">모두 저장</button>
+    <button type="button" class="adm-toggle" id="admEditToggle" aria-pressed="false" title="본문 문구 편집 모드를 켭니다">✏️ 문구 편집 모드 · OFF</button>
+    <button type="button" class="adm-save adm-edit-only" id="admSave">모두 저장</button>
+    <button type="button" class="adm-revert adm-edit-only" id="admRevert" title="저장하지 않은 수정을 원래 문구로 되돌립니다">원래대로</button>
+    <button type="button" class="adm-tool" id="admMembers" title="연맹 가입 회원 전체 명단 · 엑셀(CSV) 다운로드">👥 회원 명단 · 엑셀</button>
+    <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경">🔑 비밀번호 변경</button>
+    <button type="button" class="adm-exit" id="admExit" title="관리자 모드에서 나갑니다">로그아웃</button>
   </div>
 </div>
 
@@ -3205,6 +3237,7 @@ body.adm-mode .saga__bubble{display:none !important}
       club: row.club || '',
       region: row.region || '',
       level: row.tier || row.level || '',
+      avatar: row.avatar_url || row.avatar || '',
       marketing: !!row.agree_marketing,
       joined: row.created_at ? String(row.created_at).slice(0, 10) : (row.joined || ''),
       updated: row.updated_at || row.updated || ''
@@ -3249,6 +3282,7 @@ body.adm-mode .saga__bubble{display:none !important}
       address: p.address || '', addressDetail: p.address_detail || p.addressDetail || '',
       gender: p.gender || '', birth: p.birth || '', email: p.email || '',
       club: p.club || '', region: p.region || '', level: p.tier || p.level || '',
+      avatar: p.avatar_url || p.avatar || '',
       marketing: !!p.agree_marketing, joined: todayStr(), updated: new Date().toISOString()
     };
   }
@@ -3295,7 +3329,7 @@ body.adm-mode .saga__bubble{display:none !important}
   /* ==================================================================
      관리자 편집 모드
      ================================================================== */
-  var adminOn = false, adminHash = '', baseline = {};
+  var adminOn = false, adminEdit = false, adminHash = '', baseline = {};
   function editNorm(v){
     return String(v == null ? '' : v)
       .replace(/\r\n?/g, '\n')
@@ -3326,35 +3360,100 @@ body.adm-mode .saga__bubble{display:none !important}
     var dirty = Object.prototype.hasOwnProperty.call(baseline, k) && readEditEl(el) !== baseline[k];
     el.classList.toggle('adm-dirty', !!dirty);
   }
+  function setAdminUI(){
+    var bar = $('#admBar');
+    if (bar){
+      bar.classList.toggle('on', adminOn);
+      bar.setAttribute('aria-hidden', adminOn ? 'false' : 'true');
+    }
+    var tg = $('#admEditToggle');
+    if (tg){
+      tg.textContent = adminEdit ? '✏️ 문구 편집 모드 · ON' : '✏️ 문구 편집 모드 · OFF';
+      tg.setAttribute('aria-pressed', adminEdit ? 'true' : 'false');
+      tg.title = adminEdit ? '문구 편집 모드를 끄고 화면을 잠급니다' : '본문 문구 편집 모드를 켭니다';
+    }
+    var st = $('#admState');
+    if (st) st.classList.toggle('is-locked', !adminEdit);
+    var lab = $('#admStateLabel');
+    if (lab) lab.textContent = adminEdit ? '문구 편집 모드 ON' : '관리자 모드 · 편집 잠김';
+  }
+  /* 편집 모드 OFF — 어떤 문구도 클릭·입력으로 바뀌지 않도록 잠급니다. */
+  function lockTexts(){
+    $$('[data-edit-key]').forEach(function(el){
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+      el.classList.remove('adm-dirty');
+    });
+  }
+  /* 관리자 로그인 직후: 콘솔만 열고 문구 편집은 잠금(OFF) 상태로 둡니다. */
   function enterAdmin(){
     adminOn = true;
+    adminEdit = false;
     document.body.classList.add('adm-mode');
+    document.body.classList.remove('adm-edit');
+    lockTexts();
+    baseline = collectAll();
+    setAdminUI();
+    closeAdminModal();
+    showToast('관리자 모드로 들어왔습니다', '문구 편집은 잠겨 있습니다 — 필요할 때 [문구 편집 모드]를 켜세요');
+  }
+  /* ✏️ 문구 편집 모드 ON */
+  function startEdit(){
+    if (!adminOn || adminEdit) return;
+    adminEdit = true;
+    document.body.classList.add('adm-edit');
     $$('[data-edit-key]').forEach(function(el){
       el.setAttribute('contenteditable', 'true');
       el.setAttribute('spellcheck', 'false');
       el.classList.remove('adm-dirty');
     });
     baseline = collectAll();
-    var bar = $('#admBar');
-    if (bar){ bar.classList.add('on'); bar.setAttribute('aria-hidden', 'false'); }
-    closeAdminModal();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setAdminUI();
+    showToast('문구 편집 모드 ON', '수정할 문구를 클릭하세요 · Enter 줄바꿈');
   }
-  function exitAdmin(silent){
-    if (!adminOn) return;
+  /* ✏️ 문구 편집 모드 OFF — 저장하지 않은 수정은 원래대로 되돌리고 잠급니다. */
+  function stopEdit(silent){
+    if (!adminEdit) return 0;
     var pending = edits().length;
-    adminOn = false;
-    document.body.classList.remove('adm-mode');
+    adminEdit = false;
+    document.body.classList.remove('adm-edit');
+    lockTexts();
     $$('[data-edit-key]').forEach(function(el){
-      el.removeAttribute('contenteditable');
-      el.removeAttribute('spellcheck');
-      el.classList.remove('adm-dirty');
       var k = el.getAttribute('data-edit-key');
       if (Object.prototype.hasOwnProperty.call(baseline, k)) el.textContent = baseline[k];
     });
-    var bar = $('#admBar');
-    if (bar){ bar.classList.remove('on'); bar.setAttribute('aria-hidden', 'true'); }
-    if (!silent) showToast('관리자 편집 모드를 종료했습니다', pending ? '저장하지 않은 변경 ' + pending + '개는 되돌렸습니다' : '');
+    setAdminUI();
+    if (!silent) showToast('문구 편집 모드를 끄고 잠갔습니다', pending ? '저장하지 않은 변경 ' + pending + '개는 되돌렸습니다' : '');
+    return pending;
+  }
+  function toggleEdit(){
+    if (!adminOn) return;
+    if (adminEdit) stopEdit(false); else startEdit();
+  }
+  /* [원래대로] — 편집 모드는 유지하고 이번 수정만 되돌립니다. */
+  function revertEdits(){
+    if (!adminOn || !adminEdit) return;
+    var n = edits().length;
+    if (!n){ showToast('되돌릴 변경이 없습니다', '수정한 문구가 없으면 그대로 저장하시면 됩니다'); return; }
+    $$('[data-edit-key]').forEach(function(el){
+      var k = el.getAttribute('data-edit-key');
+      if (Object.prototype.hasOwnProperty.call(baseline, k)) el.textContent = baseline[k];
+      el.classList.remove('adm-dirty');
+    });
+    showToast('저장하지 않은 변경 ' + n + '개를 원래대로 되돌렸습니다', '편집 모드는 그대로 켜져 있습니다');
+  }
+  /* 로그아웃 — 관리자 모드에서 완전히 나갑니다. */
+  function exitAdmin(silent){
+    if (!adminOn) return;
+    var pending = adminEdit ? edits().length : 0;
+    if (adminEdit) stopEdit(true);
+    adminOn = false;
+    adminHash = '';
+    document.body.classList.remove('adm-mode');
+    document.body.classList.remove('adm-edit');
+    lockTexts();
+    setAdminUI();
+    if (!silent) showToast('관리자 모드에서 로그아웃했습니다', pending ? '저장하지 않은 변경 ' + pending + '개는 되돌렸습니다' : '');
   }
   function adminErrorMessage(r){
     if (r.status === 401 || r.status === 403 || r.error === 'DENIED') return 'DB 저장 권한이 없습니다 — Supabase 설정을 확인해 주세요';
@@ -3363,6 +3462,10 @@ body.adm-mode .saga__bubble{display:none !important}
   }
   function doSave(){
     if (!adminOn) return;
+    if (!adminEdit){
+      showToast('문구 편집 모드가 꺼져 있습니다', '먼저 [문구 편집 모드]를 켜고 문구를 수정해 주세요');
+      return;
+    }
     var items = edits();
     if (!items.length){ showToast('변경된 문구가 없습니다', '문구를 클릭해 수정한 뒤 저장해 주세요'); return; }
     var btn = $('#admSave');
@@ -3422,13 +3525,13 @@ body.adm-mode .saga__bubble{display:none !important}
     hashPassword(pw).then(function(h){
       return adminCheck(h).then(function(r){ return { h: h, r: r }; });
     }).then(function(x){
-      if (btn){ btn.disabled = false; btn.textContent = '편집 모드 시작'; }
+      if (btn){ btn.disabled = false; btn.textContent = '로그인'; }
       if (!x.r.ok){ adminErr('관리자 비밀번호가 올바르지 않습니다'); return; }
       adminHash = x.h;
       if (pwEl) pwEl.value = '';
       enterAdmin();
     }).catch(function(){
-      if (btn){ btn.disabled = false; btn.textContent = '편집 모드 시작'; }
+      if (btn){ btn.disabled = false; btn.textContent = '로그인'; }
       adminErr('확인 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요');
     });
   }
@@ -3443,15 +3546,19 @@ body.adm-mode .saga__bubble{display:none !important}
     if (form) form.addEventListener('submit', function(e){ e.preventDefault(); submitAdminPw(); });
     var save = $('#admSave');
     if (save) save.addEventListener('click', doSave);
+    var revert = $('#admRevert');
+    if (revert) revert.addEventListener('click', revertEdits);
+    var toggle = $('#admEditToggle');
+    if (toggle) toggle.addEventListener('click', toggleEdit);
     var exit = $('#admExit');
     if (exit) exit.addEventListener('click', function(){ exitAdmin(false); });
 
     document.addEventListener('input', function(e){
       var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
-      if (el && adminOn) markDirty(el);
+      if (el && adminOn && adminEdit) markDirty(el);
     });
     document.addEventListener('keydown', function(e){
-      if (!adminOn) return;
+      if (!adminOn || !adminEdit) return;
       var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
       if (!el) return;
       if (e.key === 'Enter'){
@@ -3463,7 +3570,7 @@ body.adm-mode .saga__bubble{display:none !important}
       if (e.key === 'Escape'){ e.preventDefault(); el.blur(); }
     });
     document.addEventListener('paste', function(e){
-      if (!adminOn) return;
+      if (!adminOn || !adminEdit) return;
       var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
       if (!el) return;
       e.preventDefault();
@@ -3496,6 +3603,7 @@ body.adm-mode .saga__bubble{display:none !important}
       phone: (m && m.phone) || (String(id).indexOf('@') > -1 ? '' : digits(id)),
       email: (m && m.email) || (String(id).indexOf('@') > -1 ? id : ''),
       hash: hash || '',
+      avatar: (m && m.avatar) || '',
       address: (m && m.address) || '', addressDetail: (m && m.addressDetail) || '',
       birth: (m && m.birth) || '', gender: (m && m.gender) || '',
       ts: Date.now(), remember: !!remember
@@ -3506,16 +3614,105 @@ body.adm-mode .saga__bubble{display:none !important}
     if (!session) return;
     var found = localFind(session.id || session.phone || '');
     if (found) member = found;
+    if (member && member.avatar && session.avatar !== member.avatar){ session.avatar = member.avatar; persistSession(); }
     if (session.id && session.hash){
       memberGetDb(session.id, session.hash).then(function(res){
         if (res.ok && res.member){
           member = res.member;
+          if (member.avatar && session.avatar !== member.avatar){ session.avatar = member.avatar; persistSession(); }
           localSaveMember(member);
           if (authModal && authModal.classList.contains('on')) fillMypage();
           renderAuthSlots();
         }
       }).catch(function(){});
     }
+  }
+
+  /* ---------------- 프로필 사진 (200×200 중앙 크롭 · JPEG Data URL) ---------------- */
+  var AVATAR_MAX_BYTES = 8 * 1024 * 1024;
+  function avatarSrc(){
+    if (member && member.avatar) return member.avatar;
+    if (session && session.avatar) return session.avatar;
+    return '';
+  }
+  function avatarBadgeHTML(initial){
+    var src = avatarSrc();
+    return src
+      ? '<span class="mem__av has-img"><img src="' + esc(src) + '" alt="' + esc(initial) + ' 프로필 사진" /></span>'
+      : '<span class="mem__av">' + esc(initial) + '</span>';
+  }
+  function paintAvatar(el, initial){
+    if (!el) return;
+    var src = avatarSrc();
+    el.classList.toggle('has-img', !!src);
+    if (src) el.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(initial) + ' 프로필 사진" />';
+    else el.textContent = initial;
+  }
+  function avatarSetLocal(dataUrl){
+    if (!member) member = { name: (session && session.name) || '', phone: digits((session && session.phone) || '') };
+    member.avatar = dataUrl || '';
+    if (member.phone) localSaveMember(member);
+    if (session){ session.avatar = dataUrl || ''; persistSession(); }
+  }
+  function avatarSaveDb(dataUrl){
+    var id = digits((member && member.phone) || (session && session.phone) || (session && session.id) || '');
+    var hash = (session && session.hash) || (member && member.passwordHash) || '';
+    if (!id || !hash) return Promise.resolve({ skipped: true });
+    return rpc('kppgf_member_update_avatar', { p_id: String(id), p_hash: String(hash), p_avatar_url: dataUrl || '' })
+      .then(function(r){
+        if (r.ok && r.data && r.data.ok && r.data.member) return { ok: true, member: mapMember(r.data.member) };
+        if (r.ok && r.data && r.data.ok === false) return { error: r.data.error || 'UNKNOWN' };
+        if (r.status === 404 || r.status === 400) return { notInstalled: true };
+        if (r.offline) return { offline: true };
+        return { error: 'SERVER', status: r.status };
+      }).catch(function(){ return { error: 'NET' }; });
+  }
+  /* 파일 → 200×200 정사각형 중앙 크롭 → JPEG(quality 0.82) Data URL */
+  function avatarResize(file, cb){
+    if (!file) return cb(new Error('EMPTY'));
+    if (file.size > AVATAR_MAX_BYTES) return cb(new Error('TOO_LARGE'));
+    if (file.type && file.type.indexOf('image/') !== 0) return cb(new Error('NOT_IMAGE'));
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var S = 200, cv = document.createElement('canvas');
+          cv.width = S; cv.height = S;
+          var ctx = cv.getContext('2d');
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          var side = Math.min(iw, ih);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, S, S);
+          ctx.drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, 0, 0, S, S);
+          cb(null, cv.toDataURL('image/jpeg', 0.82));
+        } catch (e){ cb(e); }
+      };
+      img.onerror = function(){ cb(new Error('DECODE')); };
+      img.src = reader.result;
+    };
+    reader.onerror = function(){ cb(new Error('READ')); };
+    reader.readAsDataURL(file);
+  }
+  function avatarRepaint(){
+    var nm = (session && session.name) || (member && member.name) || '회원';
+    paintAvatar($('#mpAv'), nm.slice(0, 1));
+    renderAuthSlots();
+  }
+  function avatarApply(dataUrl, kind){
+    avatarSetLocal(dataUrl);
+    avatarRepaint();
+    var del = kind === 'del';
+    showToast(del ? '프로필 사진을 삭제했습니다' : '프로필 사진을 등록했습니다',
+      del ? '이름 첫 글자로 표시됩니다' : '마이페이지와 상단 회원 배지에 바로 반영됩니다');
+    avatarSaveDb(dataUrl).then(function(res){
+      if (res && res.ok && res.member){
+        if (!res.member.avatar) res.member.avatar = dataUrl || '';
+        member = res.member;
+        localSaveMember(member);
+        avatarRepaint();
+      }
+    });
   }
 
   function renderAuthSlots(){
@@ -3529,7 +3726,7 @@ body.adm-mode .saga__bubble{display:none !important}
         slot.innerHTML =
           '<div class="mem" id="memBox">' +
             '<button class="mem__btn" id="memBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="회원 메뉴">' +
-              '<span class="mem__av">' + esc(initial) + '</span>' +
+              avatarBadgeHTML(initial) +
               '<span class="mem__name">' + esc(nameLabel(nm)) + '</span>' +
               '<span class="mem__caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>' +
             '</button>' +
@@ -3543,7 +3740,7 @@ body.adm-mode .saga__bubble{display:none !important}
       if (mob){
         mob.innerHTML =
           '<div class="mobile-auth">' +
-            '<div class="m-member"><span class="mem__av">' + esc(initial) + '</span>' +
+            '<div class="m-member">' + avatarBadgeHTML(initial) +
               '<div><b>' + esc(nameLabel(nm)) + '</b><small>' + esc(meta) + '</small></div></div>' +
             '<div class="mobile-auth__row">' +
               '<button type="button" class="m-ghost" data-mem="mypage">마이페이지</button>' +
@@ -3944,7 +4141,7 @@ body.adm-mode .saga__bubble{display:none !important}
     var addr = m.address || session.address || '';
     var addrDetail = m.addressDetail || session.addressDetail || '';
     var addrFull = [addr, addrDetail].filter(Boolean).join(' ');
-    $('#mpAv').textContent = nm.slice(0, 1);
+    paintAvatar($('#mpAv'), nm.slice(0, 1));
     $('#mpName').textContent = nameLabel(nm);
     $('#mpInfo').textContent = [ m.level || '', m.region || '' ].filter(Boolean).join(' · ') || 'KPPGF MEMBERS';
     var rows = [
@@ -4096,9 +4293,11 @@ body.adm-mode .saga__bubble{display:none !important}
       club: v.club, region: v.region, level: v.tier,
       marketing: member ? !!member.marketing : false,
       joined: (member && member.joined) || '',
+      avatar: (member && member.avatar) || (session && session.avatar) || '',
       updated: new Date().toISOString()
     };
     if (member && member.passwordHash) next.passwordHash = member.passwordHash;
+    if (!next.avatar && member && member.avatar) next.avatar = member.avatar;
     if (!next.joined && member && member.joined) next.joined = member.joined;
     /* 휴대폰 번호가 바뀌면 로컬 저장소의 키도 옮긴다 */
     if (member && member.phone && digits(member.phone) !== digits(next.phone)) localRemoveMember(member.phone);
@@ -4120,6 +4319,32 @@ body.adm-mode .saga__bubble{display:none !important}
 
   if ($('#mpGrid')) $('#mpGrid').addEventListener('click', function(e){
     if (e.target.closest('[data-mpaddr]') && session) mpOpenEdit();
+  });
+  /* 프로필 사진 등록·삭제 */
+  var mpAvPick = $('#mpAvPick'), mpAvDel = $('#mpAvDel'), mpAvFile = $('#mpAvFile');
+  if (mpAvPick && mpAvFile) mpAvPick.addEventListener('click', function(){
+    if (!session) return;
+    mpAvFile.value = '';
+    mpAvFile.click();
+  });
+  if (mpAvFile) mpAvFile.addEventListener('change', function(){
+    var f = mpAvFile.files && mpAvFile.files[0];
+    if (!f) return;
+    avatarResize(f, function(err, dataUrl){
+      if (err){
+        var msg = err.message === 'TOO_LARGE' ? '사진 용량이 너무 큽니다 (8MB 이하)'
+                : err.message === 'NOT_IMAGE' ? '이미지 파일을 선택해 주세요'
+                : '사진을 읽지 못했습니다';
+        showToast(msg, '다른 사진으로 다시 시도해 주세요');
+        return;
+      }
+      avatarApply(dataUrl, 'set');
+    });
+  });
+  if (mpAvDel) mpAvDel.addEventListener('click', function(){
+    if (!session) return;
+    if (!avatarSrc()){ showToast('등록된 프로필 사진이 없습니다', '사진 등록 버튼으로 추가할 수 있습니다'); return; }
+    avatarApply('', 'del');
   });
   var mpEditBtn = $('#mpEditBtn');
   if (mpEditBtn) mpEditBtn.addEventListener('click', function(){ mpOpenEdit(); });
@@ -4617,6 +4842,7 @@ body.adm-mode .saga__bubble{display:none !important}
     adminMembers: function(){ return adminData; },
     downloadMembersCsv: admDownloadMembers,
     isAdmin: function(){ return adminOn; },
+    isEditing: function(){ return adminEdit; },
     isOnline: function(){ return net.online !== false; },
     session: function(){ return session; }
   };
