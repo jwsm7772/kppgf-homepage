@@ -1226,6 +1226,426 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
   body.adm-edit{padding-bottom:176px}
 }
 
+/* ==========================================================================
+   KPPGF · 알림마당 — 대회 및 공지
+   - 섹션(#notices) · 분류 탭(전체/연맹공지/대회공지) · 공지 목록 · 상세 모달
+   - 관리자 콘솔의 [📢 공지 관리] 모달 (작성·수정·삭제)
+   기존 에메랄드 그린 · 화이트 포털 톤을 그대로 따릅니다.
+   ========================================================================== */
+
+/* ============================ 섹션 · 탭 · 목록 ============================ */
+.nts{
+  background:#fff;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(12,46,35,.04),0 18px 44px -34px rgba(12,46,35,.28);
+}
+.nts__top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
+  padding:14px 20px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#FBFDFC,#F5FAF7);
+}
+.nts__tabs{display:flex;gap:4px;padding:3px;background:var(--sage);border-radius:8px}
+.nts__tab{
+  height:38px;padding:0 16px;border-radius:6px;display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em;transition:.16s;
+}
+.nts__tab i{
+  font-style:normal;font-size:10.5px;font-weight:700;line-height:1.6;color:var(--muted-2);
+  background:#fff;border-radius:999px;padding:0 6px;min-width:19px;text-align:center;
+}
+.nts__tab:hover{color:var(--forest)}
+.nts__tab.is-on{background:var(--forest);color:#fff;box-shadow:0 8px 16px -12px rgba(12,46,35,.95)}
+.nts__tab.is-on i{background:rgba(255,255,255,.22);color:#fff}
+.nts__entry{
+  display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;
+  border-radius:6px;background:#fff;border:1px solid var(--line-2);
+  font-size:12.5px;font-weight:700;color:var(--forest);letter-spacing:-.01em;transition:.18s;white-space:nowrap;
+}
+.nts__entry i{font-style:normal;font-size:12px;color:var(--gold)}
+.nts__entry:hover{border-color:var(--forest);background:#F1F8F4;transform:translateY(-1px)}
+
+.nts__list{list-style:none;margin:0;padding:0}
+.nts__row + .nts__row{border-top:1px solid var(--line)}
+.nts__row.is-pin{background:#F7FBF8}
+.nts__item{
+  display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:4px 16px;
+  width:100%;text-align:left;padding:16px 20px;transition:background .16s;
+}
+.nts__item:hover{background:#F1F8F4}
+.nts__row.is-pin .nts__item:hover{background:#EEF7F1}
+.nts__row.is-pin .nts__item{box-shadow:inset 3px 0 0 var(--forest-3)}
+.nts__cat{
+  display:inline-flex;align-items:center;justify-content:center;align-self:center;
+  font-size:10.8px;font-weight:700;letter-spacing:.02em;padding:4px 8px;border-radius:4px;white-space:nowrap;
+}
+.nts__cat--notice{color:var(--forest-2);border:1px solid rgba(20,107,79,.3);background:#ECF6F0}
+.nts__cat--contest{color:#7A5A1E;border:1px solid rgba(181,141,61,.42);background:#FBF3DF}
+.nts__main{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nts__title{
+  font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.55;
+  overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.nts__row.is-pin .nts__title{font-weight:700}
+.nts__pin{
+  font-size:9.6px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--forest-3);
+  border-radius:3px;padding:2px 6px;flex:none;
+}
+.nts__flag{
+  font-size:9.6px;font-weight:700;letter-spacing:.02em;color:#8A6A2A;
+  background:rgba(181,141,61,.14);border:1px solid rgba(181,141,61,.34);border-radius:3px;padding:1px 5px;flex:none;
+}
+.nts__side{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:none}
+.nts__date{font-size:12.4px;color:var(--muted-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nts__dday{
+  font-size:10.4px;font-weight:700;color:var(--forest-2);background:#E9F4EE;border-radius:3px;
+  padding:2px 6px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.nts__dday.is-off{color:var(--muted-2);background:#F0F3F1}
+.nts__none{padding:44px 20px;text-align:center;font-size:13px;line-height:1.8;color:var(--muted-2)}
+.nts__none b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+
+.nts__cta{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:18px 22px;border-top:1px solid var(--line);
+  background:linear-gradient(135deg,#0E4D3A,#146B4F);color:#fff;
+}
+.nts__cta b{display:block;font-size:14.5px;letter-spacing:-.02em;line-height:1.5;color:#fff}
+.nts__cta p{margin-top:5px;font-size:12px;line-height:1.75;color:rgba(255,255,255,.72);max-width:620px}
+.nts__ctabtn{
+  display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:6px;
+  background:#fff;color:var(--forest-deep);font-size:12.8px;font-weight:700;white-space:nowrap;transition:.2s;
+}
+.nts__ctabtn i{font-style:normal;font-size:12px}
+.nts__ctabtn:hover{background:var(--gold-3);transform:translateY(-1px)}
+.nts__foot{margin:0;padding:11px 20px;border-top:1px solid var(--line);background:#F8FBF9;font-size:11.6px;line-height:1.7;color:var(--muted-2)}
+.nts__foot b{color:var(--bronze);font-weight:700}
+.nts__foot a{color:var(--forest-2);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.nts__foot a:hover{color:var(--forest)}
+
+@media (max-width:760px){
+  .nts__top{padding:12px 14px;gap:10px}
+  .nts__tabs{width:100%}
+  .nts__tab{flex:1;justify-content:center;padding:0 8px;font-size:12.4px;gap:5px}
+  .nts__entry{width:100%;justify-content:center;height:38px}
+}
+@media (max-width:640px){
+  .nts__item{display:block;padding:14px}
+  .nts__row.is-pin .nts__item{box-shadow:inset 3px 0 0 var(--forest-3)}
+  .nts__cat{margin-bottom:7px}
+  .nts__main{display:block}
+  .nts__title{font-size:13.7px;-webkit-line-clamp:3}
+  .nts__pin,.nts__flag{margin-left:5px;vertical-align:1px}
+  .nts__side{margin-top:7px;justify-content:flex-start;gap:8px}
+  .nts__date{font-size:11.8px}
+  .nts__cta{padding:16px 14px}
+  .nts__ctabtn{width:100%;justify-content:center}
+  .nts__foot{padding:10px 14px;font-size:11px}
+}
+
+/* ============================ 상세 모달 ============================ */
+.nts-scrim{
+  position:fixed;inset:0;z-index:190;background:rgba(9,34,26,.52);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .24s;
+}
+.nts-scrim.on{opacity:1;pointer-events:auto}
+.nts-modal{
+  position:fixed;z-index:212;left:50%;top:50%;width:min(680px,calc(100vw - 28px));max-height:84vh;
+  display:flex;flex-direction:column;background:#fff;border:1px solid rgba(20,107,79,.24);border-radius:14px;
+  box-shadow:0 50px 110px -40px rgba(0,0,0,.8);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-46%) scale(.985);
+  transition:opacity .24s,transform .3s cubic-bezier(.2,.9,.3,1),visibility .24s;
+}
+.nts-modal.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.nts-modal__hd{flex:none;position:relative;padding:22px 24px 16px;border-bottom:1px solid var(--line)}
+.nts-modal__hd h3{margin:10px 0 0;padding-right:38px;font-size:19px;line-height:1.45;letter-spacing:-.03em}
+.nts-modal__tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nts-modal__date{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:11.8px;color:var(--muted-2)}
+.nts-modal__date span{display:inline-flex;align-items:center;gap:6px}
+.nts-modal__date b{color:var(--forest-2);font-weight:700;font-variant-numeric:tabular-nums}
+.nts-x{
+  position:absolute;right:13px;top:13px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;color:var(--muted-2);transition:.18s;
+}
+.nts-x:hover{background:var(--sage);color:var(--forest)}
+.nts-modal__bd{
+  flex:1;overflow:auto;padding:20px 24px;font-size:13.8px;line-height:1.92;color:var(--muted);
+  white-space:pre-line;scrollbar-width:thin;
+}
+.nts-modal__ft{
+  flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;
+  padding:13px 20px;border-top:1px solid var(--line);background:#F8FBF9;
+}
+.nts-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 18px;
+  border-radius:6px;font-size:12.6px;font-weight:700;letter-spacing:-.01em;transition:.18s;white-space:nowrap;
+}
+.nts-btn i{font-style:normal;font-size:12px}
+.nts-btn--go{background:var(--forest);color:#fff}
+.nts-btn--go:hover{background:var(--forest-2)}
+.nts-btn--ghost{background:#fff;border:1px solid var(--line-2);color:var(--forest)}
+.nts-btn--ghost:hover{border-color:var(--forest);background:#F1F8F4}
+@media (max-width:560px){
+  .nts-modal{max-height:90vh;width:calc(100vw - 20px);border-radius:12px}
+  .nts-modal__hd{padding:18px 16px 13px}
+  .nts-modal__hd h3{font-size:16.5px}
+  .nts-modal__bd{padding:16px;font-size:13.2px}
+  .nts-modal__ft{padding:11px 12px}
+  .nts-btn{flex:1}
+}
+
+/* ============================ 관리자 · 공지 관리 ============================ */
+.nts-adm .adm-data__bar{gap:10px}
+.nts-adm-new{
+  height:38px;padding:0 15px;border-radius:9px;white-space:nowrap;
+  background:linear-gradient(135deg,#1F9169,#0E4D3A);color:#fff;font-size:12.2px;font-weight:700;transition:.2s;
+}
+.nts-adm-new:hover{filter:brightness(1.06)}
+.nts-adm-hint{margin-left:auto;font-size:11px;color:#5E7368;white-space:nowrap}
+.nts-adm__body{padding:0;margin:14px 16px 16px;overflow:auto;border:1px solid rgba(12,46,35,.10);border-radius:12px;background:#fff}
+.nts-adm__table{width:100%;border-collapse:collapse;font-size:11.9px;min-width:680px}
+.nts-adm__table th{
+  position:sticky;top:0;z-index:1;background:#0E4D3A;color:#EAF3EE;font-weight:600;
+  font-size:10.5px;letter-spacing:.05em;padding:9px 10px;text-align:left;white-space:nowrap;
+}
+.nts-adm__table td{padding:9px 10px;border-bottom:1px solid rgba(12,46,35,.06);color:#3B4A41;vertical-align:middle}
+.nts-adm__table tbody tr:nth-child(even){background:#FAFCFA}
+.nts-adm__table tbody tr:hover{background:#EFF7F2}
+.nts-adm__table td.t{max-width:330px}
+.nts-adm__table td.t b{display:block;font-size:12.2px;color:var(--ink);font-weight:600;line-height:1.5;word-break:keep-all}
+.nts-adm__table td.t small{display:block;margin-top:2px;font-size:10.6px;color:#7A8C81}
+.nts-adm__table td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:#5E7368}
+.nts-adm__table td.a{text-align:right;white-space:nowrap}
+.nts-adm__op{
+  height:30px;padding:0 11px;border-radius:7px;border:1px solid rgba(12,46,35,.16);
+  background:#fff;font-size:11.4px;font-weight:600;color:var(--forest);transition:.16s;
+}
+.nts-adm__op:hover{background:#EFF7F2;border-color:var(--forest-3)}
+.nts-adm__op--del{color:#8E3B2E;border-color:rgba(142,59,46,.26);margin-left:5px}
+.nts-adm__op--del:hover{background:#FBEDEA;border-color:#8E3B2E}
+.nts-adm__confirm{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#8E3B2E;white-space:nowrap}
+.nts-adm__confirm button{height:28px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:700}
+.nts-adm__yes{background:#8E3B2E;color:#fff}
+.nts-adm__no{background:#fff;border:1px solid rgba(12,46,35,.18);color:var(--forest)}
+.nts-adm__pin{font-size:10px;font-weight:700;color:var(--forest-2);background:#E4F1E9;border-radius:3px;padding:1px 6px}
+.nts-adm__tag{display:inline-block;font-size:10.4px;font-weight:700;border-radius:3px;padding:2px 7px;white-space:nowrap}
+.nts-adm__tag--notice{color:var(--forest-2);background:#ECF6F0;border:1px solid rgba(20,107,79,.26)}
+.nts-adm__tag--contest{color:#7A5A1E;background:#FBF3DF;border:1px solid rgba(181,141,61,.36)}
+
+/* ---------- 작성 · 수정 폼 ---------- */
+.nts-f{display:grid;gap:15px;padding:18px 18px 20px;max-width:760px}
+.nts-f__hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px dashed rgba(12,46,35,.14)}
+.nts-f__hd b{font-size:14.5px;letter-spacing:-.02em;color:var(--ink)}
+.nts-f__hd span{font-size:11.2px;color:var(--muted-2)}
+.nts-f__row{display:grid;gap:6px}
+.nts-f__lab{font-size:10.2px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-2)}
+.nts-f input[type="text"],.nts-f input[type="url"],.nts-f input[type="date"],.nts-f textarea{
+  width:100%;height:42px;border:1px solid rgba(12,46,35,.16);border-radius:8px;padding:0 12px;
+  font-size:12.8px;font-family:var(--sans);background:#fff;color:var(--ink);
+}
+.nts-f textarea{height:auto;min-height:158px;padding:10px 12px;line-height:1.75;resize:vertical}
+.nts-f input:focus,.nts-f textarea:focus{outline:none;border-color:var(--forest-3);box-shadow:0 0 0 3px rgba(27,132,97,.16)}
+.nts-f input:disabled{background:#F3F5F4;color:#8B9A91}
+.nts-f__seg{display:flex;gap:6px}
+.nts-f__seg button{
+  height:38px;padding:0 18px;border-radius:6px;border:1px solid rgba(12,46,35,.16);
+  background:#fff;font-size:12.4px;font-weight:600;color:var(--muted);transition:.16s;
+}
+.nts-f__seg button.is-on{background:var(--forest);border-color:var(--forest);color:#fff}
+.nts-f__checks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nts-f__ck{display:inline-flex;align-items:center;gap:8px;font-size:12.4px;color:var(--muted);cursor:pointer}
+.nts-f__ck input{width:16px;height:16px;accent-color:var(--forest-2);cursor:pointer}
+.nts-f__cnt{justify-self:end;font-size:10.8px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.nts-f__err{display:none;margin:0;padding:9px 12px;border-radius:8px;font-size:11.8px;line-height:1.65;color:#8E3B2E;background:#FBEDEA;border:1px solid rgba(142,59,46,.2)}
+.nts-f__err.on{display:block}
+.nts-f__act{
+  display:flex;gap:8px;padding-top:2px;position:sticky;bottom:-1px;z-index:2;
+  background:#fff;box-shadow:0 -12px 16px -14px rgba(12,46,35,.35);
+}
+.nts-f__act button{height:44px;padding:0 22px;border-radius:8px;font-size:12.8px;font-weight:700;transition:.18s}
+.nts-f__ok{background:linear-gradient(135deg,#1F9169,#0E4D3A);color:#fff}
+.nts-f__ok:hover{filter:brightness(1.05)}
+.nts-f__ok:disabled{opacity:.6}
+.nts-f__cancel{background:#fff;border:1px solid rgba(12,46,35,.18);color:var(--forest)}
+.nts-f__cancel:hover{background:#F1F7F3}
+@media (max-width:760px){
+  .nts-adm__body{margin:10px}
+  .nts-adm-hint{display:none}
+  .nts-f{padding:14px}
+  .nts-f__act button{flex:1}
+}
+
+/* ==========================================================================
+   KPPGF · 고객 문의 — 연맹 문의하기 / 내 문의 내역 / 관리자 문의 관리
+   알림마당과 같은 에메랄드 그린 · 화이트 포털 톤을 따릅니다.
+   ========================================================================== */
+
+/* ============================ 1. 연맹 문의하기 섹션 ============================ */
+.inq{display:grid;grid-template-columns:326px minmax(0,1fr);gap:24px;align-items:start}
+.inq__side{display:grid;gap:14px;position:sticky;top:calc(var(--hdr) + 16px)}
+.inq__card{background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(12,46,35,.04)}
+.inq__card h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest-2);font-weight:700}
+.inq-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.inq-steps li{display:grid;grid-template-columns:26px 1fr;gap:11px;padding:12px 0;border-top:1px dashed var(--line)}
+.inq-steps li:first-child{border-top:0;padding-top:4px}
+.inq-steps b{font-size:10.5px;font-weight:700;color:var(--forest-3);letter-spacing:.04em;padding-top:2px;font-variant-numeric:tabular-nums}
+.inq-steps strong{display:block;font-size:13px;letter-spacing:-.02em;line-height:1.5}
+.inq-steps p{margin-top:3px;font-size:11.6px;line-height:1.75;color:var(--muted-2)}
+.inq__note{background:#0E4D3A;border-radius:12px;padding:20px 22px;color:#fff}
+.inq__note b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.inq__note p{margin-top:8px;font-size:12.2px;line-height:1.85;color:rgba(255,255,255,.78)}
+.inq__mypage{
+  margin-top:14px;width:100%;height:40px;border-radius:6px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12.4px;font-weight:700;transition:.18s;
+}
+.inq__mypage:hover{background:rgba(255,255,255,.2);border-color:#fff}
+
+.inq__main{background:#fff;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 1px 2px rgba(12,46,35,.04);overflow:hidden}
+.inq-form{display:grid;gap:14px;padding:22px 24px 24px}
+.inq-form__hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.inq-form__hd b{font-size:15px;letter-spacing:-.02em}
+.inq-form__hd span{font-size:11.6px;color:var(--muted-2)}
+.inq-form__who{
+  margin-left:auto;font-size:11px;font-weight:700;color:var(--forest-2);
+  background:#EAF5EF;border:1px solid rgba(20,107,79,.22);border-radius:999px;padding:3px 10px;
+}
+.inq-form__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inq-f{display:grid;gap:6px;min-width:0}
+.inq-f label{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--forest-2)}
+.inq-f label i{font-style:normal;color:#B4553F}
+.inq-f label i.opt{color:var(--muted-2);font-weight:600;letter-spacing:0}
+.inq-f input,.inq-f select,.inq-f textarea{
+  width:100%;height:44px;border:1px solid rgba(12,46,35,.16);border-radius:8px;padding:0 12px;
+  font-size:13px;font-family:var(--sans);color:var(--ink);background:#fff;transition:.16s;
+}
+.inq-f textarea{height:auto;min-height:150px;padding:11px 12px;line-height:1.8;resize:vertical}
+.inq-f input:focus,.inq-f select:focus,.inq-f textarea:focus{outline:none;border-color:var(--forest-3);box-shadow:0 0 0 3px rgba(27,132,97,.15)}
+.inq-f input::placeholder,.inq-f textarea::placeholder{color:#9AA9A1}
+.inq-f__cnt{justify-self:end;font-size:10.8px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.inq-ck{display:flex;align-items:flex-start;gap:9px;padding:12px 13px;border-radius:8px;background:#F7FAF8;border:1px solid var(--line);font-size:11.8px;line-height:1.7;color:var(--muted);cursor:pointer}
+.inq-ck input{width:16px;height:16px;margin-top:2px;accent-color:var(--forest-2);flex:none;cursor:pointer}
+.inq-err{display:none;margin:0;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.7;color:#8E3B2E;background:#FBEDEA;border:1px solid rgba(142,59,46,.2)}
+.inq-err.on{display:block}
+.inq-form__act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:2px}
+.inq-submit{
+  flex:none;height:48px;padding:0 34px;border-radius:6px;background:var(--forest);color:#fff;
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;box-shadow:0 14px 26px -20px rgba(12,46,35,.95);transition:.18s;
+}
+.inq-submit:hover{background:var(--forest-2);transform:translateY(-1px)}
+.inq-submit:disabled{opacity:.6;transform:none}
+.inq-form__act small{font-size:11.6px;line-height:1.7;color:var(--muted-2);flex:1 1 200px}
+.inq-mode{
+  display:none;margin-top:2px;padding:9px 12px;border-radius:8px;font-size:11.6px;line-height:1.7;
+  color:#7A5A1E;background:#FBF3DF;border:1px solid #EFE1BC;
+}
+.inq-mode.on{display:block}
+
+/* 접수 완료 */
+.inq-done{padding:44px 26px 40px;text-align:center}
+.inq-done__ck{
+  display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;
+  background:#E9F5EE;color:var(--forest-2);font-size:22px;font-weight:700;border:1px solid rgba(20,107,79,.2);
+}
+.inq-done h3{margin-top:14px;font-size:19px;letter-spacing:-.03em}
+.inq-done__no{margin-top:8px;font-size:12.4px;color:var(--muted-2)}
+.inq-done__no b{color:var(--forest);font-variant-numeric:tabular-nums}
+.inq-done__msg{margin:16px auto 0;max-width:460px;font-size:12.8px;line-height:1.9;color:var(--muted)}
+.inq-done__act{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px}
+.inq-done__act .btn{height:44px;font-size:12.8px}
+
+@media (max-width:980px){
+  .inq{grid-template-columns:1fr}
+  .inq__side{position:static;grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (max-width:760px){
+  .inq__side{grid-template-columns:1fr}
+  .inq-form{padding:18px 16px 20px}
+  .inq-form__row{grid-template-columns:1fr}
+  .inq-form__who{margin-left:0}
+  .inq-submit{width:100%}
+  .inq-done{padding:34px 16px 30px}
+}
+
+/* ============================ 2. 마이페이지 · 내 문의 내역 ============================ */
+.mp-inq{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(12,46,35,.16)}
+.mp-inq__hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mp-inq__hd b{font-size:12.5px;letter-spacing:-.01em;color:var(--ink)}
+.mp-inq__hd span{font-size:11px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.mp-inq__hd em{font-style:normal;font-weight:700;color:var(--forest-2)}
+.mp-inq__list{display:grid;gap:7px;margin-top:10px}
+.mp-inq__item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.mp-inq__top{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 11px;background:#FBFDFC;transition:.16s}
+.mp-inq__top:hover{background:#F2F8F4}
+.mp-inq__st{
+  flex:none;font-size:10px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 8px;white-space:nowrap;
+}
+.mp-inq__st--pending{color:#8A6A2A;background:#FBF3DF;border:1px solid rgba(181,141,61,.34)}
+.mp-inq__st--answered{color:#1E6B4A;background:#E9F5EE;border:1px solid rgba(20,107,79,.24)}
+.mp-inq__ttl{flex:1;min-width:0;font-size:12.2px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-inq__date{flex:none;font-size:10.6px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.mp-inq__top i{font-style:normal;font-size:10px;color:var(--muted-2);transition:transform .2s}
+.mp-inq__item.open .mp-inq__top i{transform:rotate(180deg)}
+.mp-inq__body{padding:11px 12px 13px;border-top:1px solid var(--line);background:#fff}
+.mp-inq__q{font-size:11.8px;line-height:1.8;color:var(--muted);white-space:pre-line;word-break:break-word}
+.mp-inq__ans{
+  margin-top:10px;padding:10px 12px;border-radius:7px;background:#F3F9F6;
+  border:1px solid rgba(20,107,79,.16);font-size:11.8px;line-height:1.85;color:#2F4A3E;white-space:pre-line;
+}
+.mp-inq__ans small{display:block;margin-bottom:4px;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--forest-2);text-transform:uppercase}
+.mp-inq__wait{margin-top:9px;font-size:11.4px;line-height:1.7;color:var(--muted-2)}
+.mp-inq__empty{margin-top:10px;padding:18px;text-align:center;font-size:11.8px;line-height:1.8;color:var(--muted-2);background:#F8FBF9;border:1px dashed var(--line-2);border-radius:8px}
+.mp-inq__go{margin-top:10px;width:100%;height:38px;border-radius:7px;border:1px solid var(--line-2);background:#fff;font-size:11.8px;font-weight:700;color:var(--forest)}
+.mp-inq__go:hover{border-color:var(--forest);background:#F1F8F4}
+
+/* ============================ 3. 관리자 · 문의 관리 ============================ */
+.inq-adm__bar{gap:8px}
+.inq-adm__filters{display:flex;gap:5px;padding:3px;background:#fff;border:1px solid rgba(12,46,35,.12);border-radius:8px}
+.inq-adm__filters button{
+  height:32px;padding:0 12px;border-radius:6px;font-size:11.8px;font-weight:600;color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:.16s;
+}
+.inq-adm__filters button i{font-style:normal;font-size:10px;font-weight:700;color:var(--muted-2);background:#F1F5F2;border-radius:999px;padding:0 5px;min-width:17px;text-align:center}
+.inq-adm__filters button:hover{color:var(--forest)}
+.inq-adm__filters button.is-on{background:var(--forest);color:#fff}
+.inq-adm__filters button.is-on i{background:rgba(255,255,255,.22);color:#fff}
+
+.inq-adm__list{display:grid}
+.inq-card{padding:14px 16px;border-bottom:1px solid rgba(12,46,35,.07);background:#fff}
+.inq-card:last-child{border-bottom:0}
+.inq-card.is-wait{background:#FFFDF7}
+.inq-card__hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.inq-card__no{font-size:10.8px;font-weight:700;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.inq-card__cat{font-size:10.4px;font-weight:700;color:var(--forest-2);background:#ECF6F0;border:1px solid rgba(20,107,79,.24);border-radius:3px;padding:1px 6px}
+.inq-card__who{margin-left:auto;font-size:11.2px;color:var(--muted-2)}
+.inq-card__who b{color:#3B4A41;font-weight:600}
+.inq-card__ttl{margin-top:7px;font-size:13.4px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.5}
+.inq-card__body{margin-top:5px;font-size:12px;line-height:1.85;color:var(--muted);white-space:pre-line;word-break:break-word}
+.inq-card__ans{
+  margin-top:10px;padding:11px 12px;border-radius:8px;background:#F2F8F4;
+  border:1px solid rgba(20,107,79,.18);font-size:11.9px;line-height:1.85;color:#2F4A3E;white-space:pre-line;
+}
+.inq-card__ans small{display:block;margin-bottom:5px;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--forest-2);text-transform:uppercase}
+.inq-card__anshead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inq-card__edit{font-size:10.8px;font-weight:700;color:var(--forest);border:1px solid rgba(12,46,35,.16);border-radius:6px;padding:3px 8px;background:#fff}
+.inq-card__edit:hover{border-color:var(--forest)}
+.inq-card__form{display:grid;gap:7px;margin-top:9px}
+.inq-card__form textarea{
+  width:100%;min-height:76px;border:1px solid rgba(12,46,35,.16);border-radius:8px;padding:9px 11px;
+  font-size:12px;font-family:var(--sans);line-height:1.75;color:var(--ink);background:#fff;resize:vertical;
+}
+.inq-card__form textarea:focus{outline:none;border-color:var(--forest-3);box-shadow:0 0 0 3px rgba(27,132,97,.15)}
+.inq-card__act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inq-card__save{height:34px;padding:0 14px;border-radius:7px;background:linear-gradient(135deg,#1F9169,#0E4D3A);color:#fff;font-size:11.8px;font-weight:700}
+.inq-card__save:hover{filter:brightness(1.05)}
+.inq-card__save:disabled{opacity:.6}
+.inq-card__cancel{height:34px;padding:0 12px;border-radius:7px;border:1px solid rgba(12,46,35,.16);background:#fff;font-size:11.6px;font-weight:600;color:var(--forest)}
+.inq-card__err{font-size:11px;color:#8E3B2E}
+@media (max-width:760px){
+  .inq-adm__filters{order:3;width:100%}
+  .inq-adm__filters button{flex:1;justify-content:center}
+  .inq-card__who{margin-left:0;width:100%}
+  .inq-card__act button{flex:1}
+}
+
 </style>
 
 <body>
@@ -1259,6 +1679,7 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
       <a href="#rules">규정·룰사전</a>
       <a href="#partners">공인 파트너</a>
       <a href="#championship">전국대회</a>
+      <a href="#notices">대회 및 공지</a>
     </nav>
     <div class="hd__cta">
       <a class="hd__btn" href="#rules">규정집 열람 <span aria-hidden="true">→</span></a>
@@ -1274,6 +1695,7 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
   <a href="#rules">규정·룰사전 <span>RULES</span></a>
   <a href="#partners">공인 파트너 <span>PARTNERS</span></a>
   <a href="#championship">전국대회 <span>CHAMPIONSHIP</span></a>
+  <a href="#notices">대회 및 공지 <span>NOTICE</span></a>
   <a class="btn btn--solid" href="#rules">규정집 열람 <span class="btn__ico">→</span></a>
   <div id="mobileAuth"></div>
 </div>
@@ -1873,6 +2295,117 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
     <p class="sec-note">대회 일정과 참가 신청은 준비되는 대로 연맹 홈페이지를 통해 공지합니다. 스마트 전자 스코어링의 입력·집계·순위 확정은 공식 운영 파트너 크로노스 시스템에서 운영되며, 연맹 홈페이지에서는 안내와 바로가기만 제공합니다. 실제 운영 방식은 대회 요강으로 정합니다.</p>
   </div>
 </section>
+
+<!-- ===================== NOTICES · 대회 및 공지 (알림마당) ===================== -->
+<section class="sec sec--mist" id="notices">
+  <div class="wrap">
+    <div class="masthead rv">
+      <div class="masthead__t">
+        <span class="eyebrow">알림마당</span>
+        <h2>대회 및 공지</h2>
+      </div>
+      <p>연맹의 주요 안내사항과 대회 소식을 한곳에 모았습니다. 대회 일정과 참가 접수는 연맹 공식 운영 파트너 크로노스의 대회 접수 창구로 이어집니다.</p>
+    </div>
+
+    <div class="nts rv">
+      <div class="nts__top">
+        <div class="nts__tabs" role="tablist" aria-label="공지 분류">
+          <button type="button" class="nts__tab is-on" role="tab" id="ntsTabAll" aria-selected="true" aria-controls="ntsPanel" data-cat="all">전체 <i>0</i></button>
+          <button type="button" class="nts__tab" role="tab" id="ntsTabNotice" aria-selected="false" aria-controls="ntsPanel" tabindex="-1" data-cat="notice">연맹공지 <i>0</i></button>
+          <button type="button" class="nts__tab" role="tab" id="ntsTabContest" aria-selected="false" aria-controls="ntsPanel" tabindex="-1" data-cat="contest">대회공지 <i>0</i></button>
+        </div>
+        <a class="nts__entry" href="https://kronosparkgolf.com/#tournaments" target="_blank" rel="noopener noreferrer">대회 접수 바로가기 <i aria-hidden="true">↗</i></a>
+      </div>
+      <div id="ntsPanel" role="tabpanel" aria-labelledby="ntsTabAll">
+        <ul class="nts__list" id="ntsList" aria-live="polite"></ul>
+        <div class="nts__none" id="ntsNone" hidden><b>해당 분류의 공지가 없습니다</b>다른 분류를 선택하거나 전체 공지를 확인해 주세요.</div>
+      </div>
+      <div class="nts__cta">
+        <div>
+          <b>대회 참가 접수는 크로노스 공식 접수 창구에서</b>
+          <p>연맹 공식 운영 파트너 크로노스의 대회 접수 창구로 연결됩니다. 접수 기간·참가비·부문별 정원은 각 대회 요강으로 안내합니다.</p>
+        </div>
+        <a class="nts__ctabtn" href="https://kronosparkgolf.com/#tournaments" target="_blank" rel="noopener noreferrer">대회 접수 바로가기 <i aria-hidden="true">↗</i></a>
+      </div>
+      <p class="nts__foot"><b>‘예시’</b> 표시가 있는 공지는 홈페이지 개설과 함께 등록한 초기 안내문입니다. 관리자 로그인 후 [📢 공지 관리]에서 내용을 수정하거나 삭제할 수 있습니다. 문의·건의는 <a href="#inquiry">연맹 문의하기</a>로 보내주세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INQUIRY · 연맹 문의하기 ===================== -->
+<section class="sec sec--paper" id="inquiry">
+  <div class="wrap">
+    <div class="masthead rv">
+      <div class="masthead__t">
+        <span class="eyebrow">고객지원</span>
+        <h2>연맹 문의하기</h2>
+      </div>
+      <p>연맹 설립·회원·자격·대회에 대해 궁금한 점을 남겨 주세요. 접수된 문의는 관리자가 확인한 뒤 답변을 등록합니다.</p>
+    </div>
+
+    <div class="inq rv">
+      <aside class="inq__side">
+        <div class="inq__card">
+          <h3>문의 처리 절차</h3>
+          <ol class="inq-steps">
+            <li><b>01</b><div><strong>문의 접수</strong><p>아래 양식으로 남겨 주세요. 회원은 로그인 상태에서 접수하면 자동으로 연결됩니다.</p></div></li>
+            <li><b>02</b><div><strong>관리자 확인</strong><p>연맹 관리자가 접수 내용을 확인하고 필요한 사항을 정리합니다.</p></div></li>
+            <li><b>03</b><div><strong>답변 등록</strong><p>답변이 등록되면 문의 상태가 ‘답변 완료’로 바뀝니다.</p></div></li>
+            <li><b>04</b><div><strong>답변 확인</strong><p>회원은 마이페이지 → 내 문의 내역에서 문의와 답변을 함께 보실 수 있습니다.</p></div></li>
+          </ol>
+        </div>
+        <div class="inq__note">
+          <b>Answer · 답변 확인</b>
+          <p>회원은 [마이페이지 → 내 문의 내역]에서 ‘답변 대기 / 답변 완료’ 상태와 관리자 답변을 확인하실 수 있습니다. 로그인하지 않고 접수한 경우에는 남긴 연락처로 안내드립니다.</p>
+          <button type="button" class="inq__mypage" id="inqGoMypage">내 문의 내역 보기</button>
+        </div>
+      </aside>
+
+      <div class="inq__main">
+        <form class="inq-form" id="inqForm" novalidate>
+          <div class="inq-form__hd">
+            <b>문의 작성</b>
+            <span>* 표시는 필수 항목입니다.</span>
+            <span class="inq-form__who" id="inqWho" hidden>회원으로 접수 · 마이페이지에서 답변 확인</span>
+          </div>
+          <div class="inq-form__row">
+            <div class="inq-f"><label for="inqName">이름 <i>*</i></label><input id="inqName" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" /></div>
+            <div class="inq-f"><label for="inqPhone">휴대폰 <i>*</i></label><input id="inqPhone" type="tel" maxlength="13" autocomplete="tel" placeholder="010-0000-0000" /></div>
+          </div>
+          <div class="inq-form__row">
+            <div class="inq-f"><label for="inqEmail">이메일 <i class="opt">선택</i></label><input id="inqEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" /></div>
+            <div class="inq-f"><label for="inqCat">문의 분류</label><select id="inqCat"></select></div>
+          </div>
+          <div class="inq-f"><label for="inqTitle">제목 <i>*</i></label><input id="inqTitle" type="text" maxlength="200" placeholder="문의 제목을 입력해 주세요" /></div>
+          <div class="inq-f">
+            <label for="inqContent">문의 내용 <i>*</i></label>
+            <textarea id="inqContent" maxlength="4000" placeholder="궁금한 점을 자세히 적어 주세요. 대회 일정·자격 과정 문의는 해당 내용을 함께 적어 주시면 도움이 됩니다."></textarea>
+            <span class="inq-f__cnt" id="inqCnt">0 / 4000</span>
+          </div>
+          <label class="inq-ck"><input type="checkbox" id="inqAgree" />
+            <span>개인정보 수집·이용에 동의합니다. (수집 항목: 이름·연락처·문의 내용 / 이용 목적: 문의 처리 및 답변 / 보유 기간: 처리 완료 후 1년)</span></label>
+          <p class="inq-err" id="inqErr"></p>
+          <p class="inq-mode" id="inqMode"></p>
+          <div class="inq-form__act">
+            <button type="submit" class="inq-submit" id="inqSubmit">문의 접수</button>
+            <small>접수된 문의는 관리자가 확인한 뒤 순서대로 답변드립니다. 답변은 회원 마이페이지의 [내 문의 내역]에 등록됩니다.</small>
+          </div>
+        </form>
+
+        <div class="inq-done" id="inqDone" hidden>
+          <span class="inq-done__ck" aria-hidden="true">✓</span>
+          <h3>문의가 접수되었습니다</h3>
+          <p class="inq-done__no">접수번호 <b id="inqDoneNo">—</b> · <span id="inqDoneWhen"></span></p>
+          <p class="inq-done__msg" id="inqDoneMsg"></p>
+          <div class="inq-done__act">
+            <button type="button" class="btn btn--solid" id="inqAgain">새 문의 작성</button>
+            <button type="button" class="btn btn--ghost" id="inqDoneMypage">내 문의 내역 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ===================== FOOTER ===================== -->
@@ -1894,6 +2427,8 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
           <a href="#plan">사업 계획</a>
           <a href="#president">회장 인사말</a>
           <a href="#championship">전국대회</a>
+          <a href="#notices">대회 및 공지</a>
+          <a href="#inquiry">연맹 문의하기</a>
         </div>
         <div>
           <h4>자격 · 교육</h4>
@@ -2185,6 +2720,7 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
         <button type="button" class="mp-editbtn" id="mpEditBtn">회원정보 수정</button>
       </div>
       <div class="mypage__grid" id="mpGrid"></div>
+      <div class="mp-inq" id="mpInquiries"></div>
       <form class="mp-edit" id="mpAddrForm" novalidate aria-label="회원정보 수정">
         <div class="mp-edit__hd">
           <b>회원정보 수정</b>
@@ -2317,6 +2853,8 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
     <button type="button" class="adm-save adm-edit-only" id="admSave">모두 저장</button>
     <button type="button" class="adm-revert adm-edit-only" id="admRevert" title="저장하지 않은 수정을 원래 문구로 되돌립니다">원래대로</button>
     <button type="button" class="adm-tool" id="admMembers" title="연맹 가입 회원 전체 명단 · 엑셀(CSV) 다운로드">👥 회원 명단 · 엑셀</button>
+    <button type="button" class="adm-tool" id="admInquiries" title="접수된 문의 확인 · 답변 작성">💬 문의 관리</button>
+    <button type="button" class="adm-tool" id="admNotices" title="대회 및 공지 작성 · 수정 · 삭제">📢 공지 관리</button>
     <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경">🔑 비밀번호 변경</button>
     <button type="button" class="adm-exit" id="admExit" title="관리자 모드에서 나갑니다">로그아웃</button>
   </div>
@@ -2361,6 +2899,87 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
   </div>
 </div>
 
+<!-- ============================ 알림마당 · 공지 상세 ============================ -->
+<div class="nts-scrim" id="ntsScrim"></div>
+<div class="nts-modal" id="ntsModal" role="dialog" aria-modal="true" aria-labelledby="ntsMTitle" aria-hidden="true">
+  <div class="nts-modal__hd">
+    <div class="nts-modal__tags">
+      <span class="nts__cat nts__cat--notice" id="ntsMCat">연맹공지</span>
+      <span class="nts__pin" id="ntsMPin" hidden>고정</span>
+      <span class="nts__flag" id="ntsMFlag" hidden>예시</span>
+    </div>
+    <h3 id="ntsMTitle">공지</h3>
+    <p class="nts-modal__date" id="ntsMDate"></p>
+    <button class="nts-x" id="ntsMClose" type="button" aria-label="공지 닫기">✕</button>
+  </div>
+  <div class="nts-modal__bd" id="ntsMBody"></div>
+  <div class="nts-modal__ft" id="ntsMFoot"></div>
+</div>
+
+<!-- ============================ 알림마당 · 관리자 공지 관리 ============================ -->
+<div class="adm-scrim adm-scrim--top" id="ntsAdmScrim"></div>
+<div class="adm-data nts-adm" id="ntsAdm" role="dialog" aria-modal="true" aria-labelledby="ntsAdmTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="ntsAdmTitle">공지 관리</b><span>KPPGF ADMIN · NOTICES</span></div>
+    <button class="adm-x" id="ntsAdmClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="adm-data__bar">
+    <button type="button" class="nts-adm-new" id="ntsAdmNew">＋ 새 공지 작성</button>
+    <span class="adm-data__count" id="ntsAdmCount">—</span>
+    <span class="nts-adm-hint">분류 · 제목 · 본문 · 대회일정 · 접수링크 · 상단 고정</span>
+  </div>
+  <p class="adm-data__note" id="ntsAdmNote"></p>
+  <div class="adm-data__body nts-adm__body" id="ntsAdmBody"></div>
+</div>
+
+<!-- ============================ 고객 문의 · 관리자 문의 관리 ============================ -->
+<div class="adm-scrim adm-scrim--top" id="inqAdmScrim"></div>
+<div class="adm-data inq-adm" id="inqAdm" role="dialog" aria-modal="true" aria-labelledby="inqAdmTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="inqAdmTitle">문의 관리</b><span>KPPGF ADMIN · INQUIRIES</span></div>
+    <button class="adm-x" id="inqAdmClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="adm-data__bar inq-adm__bar">
+    <div class="inq-adm__filters" role="group" aria-label="문의 상태 필터">
+      <button type="button" class="is-on" data-filter="all">전체 <i>0</i></button>
+      <button type="button" data-filter="pending">답변 대기 <i>0</i></button>
+      <button type="button" data-filter="answered">답변 완료 <i>0</i></button>
+    </div>
+    <input id="inqAdmSearch" type="search" placeholder="이름 · 연락처 · 제목 · 내용 검색" aria-label="문의 검색" />
+    <span class="adm-data__count" id="inqAdmCount">—</span>
+  </div>
+  <p class="adm-data__note" id="inqAdmNote"></p>
+  <div class="adm-data__body inq-adm__body" id="inqAdmBody"></div>
+</div>
+
+<script id="ntsSeed" type="application/json">
+[
+  {"id":"d1","cat":"notice","pinned":true,"created":"2026-11-28","date":"","link":"","sample":true,
+   "title":"홈페이지 개설 및 알림마당 운영 안내",
+   "body":"대한프로파크골프연맹 공식 홈페이지가 문을 열고 알림마당을 운영합니다.\n알림마당에서는 연맹의 주요 안내사항과 대회 소식을 한곳에서 확인하실 수 있습니다.\n대회 일정 공지와 참가 접수는 연맹 공식 운영 파트너 크로노스의 대회 접수 창구로 연결되며, 접수 결과와 대회 요강은 해당 창구에서 확인하실 수 있습니다.\n연맹 공식 규정집과 3초 룰·벌타 사전도 홈페이지에서 바로 열람하실 수 있습니다."},
+  {"id":"d2","cat":"notice","pinned":false,"created":"2026-11-27","date":"","link":"","sample":true,
+   "title":"사단법인 설립·인가 진행 안내",
+   "body":"연맹은 대구광역시를 주무관청으로 사단법인 설립을 추진하고 있으며, 설립 인가 절차를 진행하고 있습니다.\n설립 인가와 후속 절차가 마무리되는 대로 창립총회 일정과 법인 운영 계획을 이곳에서 공지하겠습니다.\n법인 설립 이후 연맹의 회원·자격·대회 운영 기준은 공식 규정집에 따라 운영됩니다.\n관련 문의는 연맹 사무국으로 주시기 바랍니다."},
+  {"id":"d3","cat":"notice","pinned":false,"created":"2026-11-26","date":"","link":"","sample":true,
+   "title":"지도자·심판·프로 아카데미 안내",
+   "body":"연맹은 파크골프 지도자와 심판, 프로 선수를 양성하는 아카데미를 준비하고 있습니다.\n지도자·심판 자격은 문화체육관광부와 PQI 민간자격 등록 인가 이후 발급할 예정이며, 프로 인증서는 연맹 주최 전국대회 순위권 입상자를 대상으로 발급합니다.\n교육 과정과 모집 일정, 지원 방법은 확정되는 대로 알림마당에서 안내합니다."},
+  {"id":"d4","cat":"notice","pinned":false,"created":"2026-11-25","date":"","link":"","sample":true,
+   "title":"공식 규정집 · 3초 룰 사전 공개",
+   "body":"연맹 공식 규정집(8편 28장 117조)과 현장용 3초 룰·벌타 사전을 홈페이지에 공개했습니다.\n규정집은 대회 운영과 경기 판정의 기준이며, 3초 룰 사전은 경기 중 상황별 판정을 빠르게 확인할 수 있도록 정리한 자료입니다.\n상단 메뉴의 [규정·룰사전]에서 원문과 조문 검색을 이용하실 수 있습니다.\n규정에 대한 문의와 개정 건의는 연맹 사무국으로 접수합니다."},
+  {"id":"d5","cat":"contest","pinned":true,"created":"2026-11-28","date":"2027-04-18","link":"https://kronosparkgolf.com/#tournaments","sample":true,
+   "title":"2027 시즌 개막 전국대회 개최 일정 안내(예정)",
+   "body":"2027 시즌 개막 전국대회를 2027년 4월 18일(일) 개최 예정으로 준비하고 있습니다.\n장소와 참가 부문, 참가비와 세부 요강은 확정되는 대로 다시 공지하며, 확정 전까지는 예정 일정으로만 안내드립니다.\n참가 접수는 아래 [대회 접수 바로가기]의 크로노스 공식 접수 창구에서 받을 예정입니다."},
+  {"id":"d6","cat":"contest","pinned":false,"created":"2026-11-27","date":"","link":"https://kronosparkgolf.com/#tournaments","sample":true,
+   "title":"전국대회 참가 접수 안내",
+   "body":"연맹 주최 전국대회 참가는 크로노스 공식 대회 접수 창구에서 신청합니다.\n접수 기간, 참가비, 부문별 정원은 대회별 요강으로 안내하며, 정원이 마감되면 조기 종료될 수 있습니다.\n접수 완료 후 참가 확인과 조 편성, 티오프 시간은 대회 안내에 따라 진행됩니다.\n접수와 관련한 문의는 대회 접수 창구의 안내를 따라 주시기 바랍니다."},
+  {"id":"d7","cat":"contest","pinned":false,"created":"2026-11-26","date":"","link":"","sample":true,
+   "title":"대회 운영 및 스마트 전자 스코어링 안내",
+   "body":"연맹 전국대회의 경기 운영과 기록은 공식 운영 파트너 크로노스의 스마트 전자 스코어링 시스템으로 진행됩니다.\n참가 등록와 배번 부여 → 조 편성과 티오프 확정 → 홀별 기록 입력 → 본부 전송 → 기록 확정 순서로 운영되며, 동타일 때는 규정집 제20조에 따라 백카운트로 순위를 정합니다.\n홀별 기록은 마커 확인을 거쳐 본부로 전송되며, 최종 순위는 경기위원 확인 후 확정됩니다."},
+  {"id":"d8","cat":"contest","pinned":false,"created":"2026-11-25","date":"","link":"","sample":true,
+   "title":"대회 규정 적용 및 경기위원 운영 안내",
+   "body":"연맹 주최 대회에는 연맹 공식 규정집을 적용하며, 경기위원이 판정과 기록을 관리합니다.\n벌타와 구제 절차는 규정집과 3초 룰·벌타 사전을 따르고, 현장에서 판정이 필요한 상황은 경기위원의 결정으로 확정됩니다.\n대회 중 이의 신청은 규정집이 정한 절차와 기한에 따라 접수합니다."}
+]
+</script>
 <script>
 /* ==========================================================================
    KPPGF 홈페이지 스크립트 (1차 시안)
@@ -4169,6 +4788,7 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
     }
     var af = $('#mpAddrForm');
     if (af) af.classList.remove('on');
+    try { document.dispatchEvent(new CustomEvent('kppgf:mypage')); } catch (e){}
   }
 
   /* --- 마이페이지 · 회원정보 수정 --- */
@@ -4829,6 +5449,20 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
     hashPassword: hashPassword,
     adminCheck: adminCheck,
     saveContent: saveContent,
+    /* 알림마당 공지 등 저장 — 관리자 로그인 세션 해시로 기존 문구 저장 RPC를 그대로 씁니다. */
+    adminSave: function(items){ return saveContent(adminHash, items); },
+    /* 관리자 전용 RPC 호출 — p_pw 에 현재 관리자 세션 해시를 넣어 부릅니다. */
+    adminCall: function(name, args){
+      var p = {}, k;
+      for (k in (args || {})) if (Object.prototype.hasOwnProperty.call(args, k)) p[k] = args[k];
+      p.p_pw = adminHash;
+      return rpc(name, p).then(function(r){
+        if (r.ok && r.data) return { ok: true, status: r.status, data: r.data };
+        if (r.status === 404 || r.status === 400) return { ok: false, notInstalled: true, status: r.status };
+        if (r.offline) return { ok: false, offline: true };
+        return { ok: false, error: 'SERVER', status: r.status };
+      });
+    },
     loadContent: loadContent,
     applyMap: applyMap,
     getContent: function(){ return contentMap; },
@@ -4856,6 +5490,1318 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+</script>
+<!-- 알림마당 · 대회 및 공지 -->
+<script>
+/* ==========================================================================
+   KPPGF · 알림마당 — 대회 및 공지
+   - 분류 탭(전체 · 연맹공지 · 대회공지) · 공지 목록 · 상세 모달
+   - 관리자 콘솔 [📢 공지 관리] : 새 공지 작성 · 수정 · 삭제
+   - 저장 위치
+       1순위 : Supabase kronos_site_content 테이블 (kppgf.notice.<id> 키, 공지 1건 = 1행)
+                기존 관리자 문구 저장과 같은 테이블·같은 RPC(kronos_site_content_save)를 그대로
+                쓰므로 추가 SQL 설치가 필요 없습니다.
+       2순위 : DB 연결이 안 되면 이 브라우저(localStorage: kppgf_notices_v1)에만 저장
+       기본값 : index.template.html 의 <script id="ntsSeed"> 초기 공지 8건
+   - 초기 공지의 id(d1~d8)를 관리자가 수정하면 같은 id의 새 값이 저장되고,
+     삭제하면 {"deleted":true} 표시만 남겨 초기 공지가 다시 나타나지 않습니다.
+   ========================================================================== */
+(function(){
+  'use strict';
+
+  var PFX = 'kppgf.notice.';
+  var LS = 'kppgf_notices_v1';
+  var ENTRY = 'https://kronosparkgolf.com/#tournaments';
+  var CAT = { notice: '연맹공지', contest: '대회공지' };
+  var WEEK = ['일','월','화','수','목','금','토'];
+  var TITLE_MAX = 120, BODY_MAX = 2000, LINK_MAX = 300;
+
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  };
+  function trim(v){ return String(v == null ? '' : v).replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '').trim(); }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* ---------------- 초기 공지 (템플릿의 #ntsSeed) ---------------- */
+  var seed = [];
+  try {
+    var seedEl = document.getElementById('ntsSeed');
+    seed = seedEl ? (JSON.parse(seedEl.textContent) || []) : [];
+  } catch(e){ seed = []; }
+  if (!Array.isArray(seed)) seed = [];
+
+  /* ---------------- 상태 ---------------- */
+  var store = {};          // id → 공지(수정본) 또는 { deleted:true }
+  var list = [];           // 화면에 보이는 최종 목록
+  var source = 'seed';     // seed | db | local
+  var tab = 'all';
+  var editId = null;       // null = 새 공지, 'd1' 등 = 기존 수정
+  var formCat = 'notice';
+  var lastFocus = null;
+
+  function api(){ return window.KppgfDB || null; }
+  function cfg(){
+    var a = api();
+    if (a && a.config && a.config.url) return a.config;
+    return { url: 'https://pcfthkmrmffhkmfoebep.supabase.co',
+             key: 'sb_publishable_az1xgCI-LbLDN8reWv7DZw_L_8NPQ3-' };
+  }
+
+  /* ---------------- 저장소 ---------------- */
+  function localRead(){
+    try { var v = localStorage.getItem(LS); return v ? (JSON.parse(v) || {}) : {}; } catch(e){ return {}; }
+  }
+  function localWrite(map){
+    try { localStorage.setItem(LS, JSON.stringify(map || {})); } catch(e){}
+  }
+
+  function normalize(o, id){
+    o = o || {};
+    return {
+      id: String(o.id || id || ''),
+      cat: o.cat === 'contest' ? 'contest' : 'notice',
+      title: trim(o.title),
+      body: String(o.body == null ? '' : o.body).replace(/\r\n?/g, '\n').trim(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(o.date || '')) ? String(o.date) : '',
+      link: trim(o.link),
+      pinned: !!o.pinned,
+      created: /^\d{4}-\d{2}-\d{2}$/.test(String(o.created || '')) ? String(o.created) : today(),
+      updated: o.updated || '',
+      sample: !!o.sample
+    };
+  }
+
+  function fromRows(rows){
+    var out = {};
+    (rows || []).forEach(function(row){
+      if (!row || row.key == null) return;
+      var id = String(row.key).slice(PFX.length);
+      if (!id) return;
+      var o = null;
+      try { o = JSON.parse(row.value); } catch(e){ o = null; }
+      if (!o || typeof o !== 'object') return;
+      if (o.deleted){ out[id] = { id: id, deleted: true }; return; }
+      out[id] = normalize(o, id);
+    });
+    return out;
+  }
+
+  function build(){
+    var map = {};
+    seed.forEach(function(n){
+      var o = normalize(n, n && n.id);
+      if (o.id) map[o.id] = o;
+    });
+
+    Object.keys(store).forEach(function(id){
+      var o = store[id];
+      if (!o) return;
+      if (o.deleted || o.deleted === true){ delete map[id]; return; }
+      map[id] = normalize(o, id);
+    });
+
+    list = Object.keys(map).map(function(k){ return map[k]; });
+    list.sort(function(a, b){
+      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      var ka = a.date || a.created || '', kb = b.date || b.created || '';
+      if (ka !== kb) return ka < kb ? 1 : -1;
+      var ca = a.created || '', cb = b.created || '';
+      if (ca !== cb) return ca < cb ? 1 : -1;
+      return a.title < b.title ? -1 : (a.title > b.title ? 1 : 0);
+    });
+  }
+
+  /* ---------------- 날짜 표시 ---------------- */
+  function parseDate(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  function fmtDate(s, withWeek){
+    var d = parseDate(s);
+    if (!d) return '';
+    var t = d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
+    return withWeek ? t + ' (' + WEEK[d.getDay()] + ')' : t;
+  }
+  function dday(s){
+    var d = parseDate(s);
+    if (!d) return '';
+    var n = new Date();
+    var base = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    var diff = Math.round((d - base) / 86400000);
+    if (diff === 0) return '오늘';
+    return diff > 0 ? 'D-' + diff : '종료';
+  }
+
+  /* ---------------- 토스트 ---------------- */
+  var toastT = null;
+  function toast(msg, sub){
+    var box = $('#toast'), main = $('#toastMsg'), s = $('#toastSub');
+    if (!box || !main) return;
+    if (main.childNodes && main.childNodes[0]) main.childNodes[0].nodeValue = msg;
+    else main.textContent = msg;
+    if (s) s.textContent = sub || '';
+    box.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ box.classList.remove('on'); }, 3800);
+  }
+
+  /* ==================================================================
+     공개 화면 — 탭 · 목록
+     ================================================================== */
+  function countOf(cat){
+    if (cat === 'all') return list.length;
+    return list.filter(function(n){ return n.cat === cat; }).length;
+  }
+  function paintCounts(){
+    var all = $('#ntsTabAll i'), nt = $('#ntsTabNotice i'), ct = $('#ntsTabContest i');
+    if (all) all.textContent = countOf('all');
+    if (nt) nt.textContent = countOf('notice');
+    if (ct) ct.textContent = countOf('contest');
+  }
+  function rowHTML(n){
+    var side = '';
+    if (n.cat === 'contest' && n.date){
+      side = '<span class="nts__date">' + esc(fmtDate(n.date)) + '</span>' +
+             '<span class="nts__dday' + (dday(n.date) === '종료' ? ' is-off' : '') + '">' + esc(dday(n.date)) + '</span>';
+    } else {
+      side = '<span class="nts__date">' + esc(fmtDate(n.created)) + '</span>';
+    }
+    return '<li class="nts__row' + (n.pinned ? ' is-pin' : '') + '">' +
+      '<button type="button" class="nts__item" data-id="' + esc(n.id) + '" aria-label="' + esc(n.title) + ' 공지 보기">' +
+        '<span class="nts__cat nts__cat--' + n.cat + '">' + esc(CAT[n.cat]) + '</span>' +
+        '<span class="nts__main"><span class="nts__title">' + esc(n.title) + '</span>' +
+          (n.pinned ? '<span class="nts__pin">고정</span>' : '') +
+          (n.sample ? '<span class="nts__flag">예시</span>' : '') +
+        '</span>' +
+        '<span class="nts__side">' + side + '</span>' +
+      '</button></li>';
+  }
+  function renderList(){
+    var ul = $('#ntsList'), none = $('#ntsNone');
+    if (!ul) return;
+    var rows = list.filter(function(n){ return tab === 'all' || n.cat === tab; });
+    ul.innerHTML = rows.map(rowHTML).join('');
+    if (none) none.hidden = rows.length > 0;
+    paintCounts();
+  }
+  function setTab(next){
+    tab = (next === 'notice' || next === 'contest') ? next : 'all';
+    $$('.nts__tab').forEach(function(b){
+      var on = b.getAttribute('data-cat') === tab;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    var panel = $('#ntsPanel');
+    var active = $('.nts__tab.is-on');
+    if (panel && active) panel.setAttribute('aria-labelledby', active.id);
+    renderList();
+  }
+
+  /* ---------------- 상세 모달 ---------------- */
+  function openDetail(id){
+    var n = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) n = list[i];
+    if (!n) return;
+    var m = $('#ntsModal'), sc = $('#ntsScrim');
+    if (!m) return;
+    lastFocus = document.activeElement;
+    var flag = $('#ntsMFlag');
+    var catEl = $('#ntsMCat');
+    if (catEl){
+      catEl.className = 'nts__cat nts__cat--' + n.cat;
+      catEl.textContent = CAT[n.cat];
+    }
+    if (flag) flag.hidden = !n.sample;
+    var pin = $('#ntsMPin');
+    if (pin) pin.hidden = !n.pinned;
+    $('#ntsMTitle').textContent = n.title;
+
+    var meta = [];
+    meta.push('<span>등록 <b>' + esc(fmtDate(n.created)) + '</b></span>');
+    if (n.cat === 'contest' && n.date){
+      meta.push('<span>대회 일정 <b>' + esc(fmtDate(n.date, true)) + '</b></span>');
+      meta.push('<span class="nts__dday' + (dday(n.date) === '종료' ? ' is-off' : '') + '">' + esc(dday(n.date)) + '</span>');
+    }
+    if (n.updated) meta.push('<span>수정 <b>' + esc(fmtDate(n.updated)) + '</b></span>');
+    $('#ntsMDate').innerHTML = meta.join('');
+
+    $('#ntsMBody').textContent = n.body || '';
+
+    var foot = $('#ntsMFoot');
+    foot.innerHTML = '';
+    if (n.link){
+      var a = document.createElement('a');
+      a.className = 'nts-btn nts-btn--go';
+      a.href = n.link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = (n.cat === 'contest' ? '대회 접수 바로가기' : '안내 링크 열기') + ' <i aria-hidden="true">↗</i>';
+      foot.appendChild(a);
+    }
+    var cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'nts-btn nts-btn--ghost';
+    cb.id = 'ntsMClose2';
+    cb.textContent = '닫기';
+    cb.addEventListener('click', closeDetail);
+    foot.appendChild(cb);
+
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    if (sc) sc.classList.add('on');
+    setTimeout(function(){ var x = $('#ntsMClose'); if (x) x.focus(); }, 120);
+  }
+  function closeDetail(){
+    var m = $('#ntsModal'), sc = $('#ntsScrim');
+    if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+    if (sc) sc.classList.remove('on');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+  }
+
+  /* ==================================================================
+     관리자 — 공지 관리
+     ================================================================== */
+  function isAdmin(){ return document.body.classList.contains('adm-mode'); }
+
+  function openAdmin(){
+    if (!isAdmin()){ toast('관리자 로그인이 필요합니다', '푸터의 [관리자 로그인]으로 들어간 뒤 이용해 주세요'); return; }
+    var m = $('#ntsAdm'), sc = $('#ntsAdmScrim');
+    if (!m) return;
+    lastFocus = document.activeElement;
+    editId = null;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    if (sc) sc.classList.add('on');
+    renderAdmin();
+  }
+  function closeAdmin(){
+    var m = $('#ntsAdm'), sc = $('#ntsAdmScrim');
+    if (!m) return;
+    if (!m.classList.contains('on')) return;
+    m.classList.remove('on');
+    m.setAttribute('aria-hidden', 'true');
+    if (sc) sc.classList.remove('on');
+    editId = null;
+  }
+
+  function renderAdmin(){
+    var body = $('#ntsAdmBody'), note = $('#ntsAdmNote'), cnt = $('#ntsAdmCount');
+    if (!body) return;
+    if (cnt) cnt.textContent = '공지 ' + list.length + '건';
+    if (note){
+      if (source === 'db'){
+        note.classList.remove('on');
+        note.innerHTML = '';
+      } else {
+        note.classList.add('on');
+        note.innerHTML = '지금은 DB에 연결되지 않아 <b>이 브라우저에만 저장</b>됩니다. 저장한 내용은 이 브라우저에서만 보이며, 연결이 복구되면 다시 저장해 주세요.';
+      }
+    }
+    var head = '<table class="nts-adm__table"><thead><tr>' +
+      '<th style="width:74px">분류</th><th>제목</th><th style="width:104px">일정</th>' +
+      '<th style="width:62px">고정</th><th style="width:96px">등록</th><th style="width:128px">관리</th>' +
+      '</tr></thead><tbody>';
+    var rows = list.map(function(n){
+      return '<tr data-id="' + esc(n.id) + '">' +
+        '<td><span class="nts-adm__tag nts-adm__tag--' + n.cat + '">' + esc(CAT[n.cat]) + '</span></td>' +
+        '<td class="t"><b>' + esc(n.title) + (n.sample ? ' <span class="nts__flag">예시</span>' : '') + '</b>' +
+          '<small>' + esc(String(n.body || '').replace(/\n/g, ' ').slice(0, 58)) + (String(n.body || '').length > 58 ? '…' : '') + '</small></td>' +
+        '<td class="d">' + (n.cat === 'contest' && n.date ? esc(fmtDate(n.date)) : '—') + '</td>' +
+        '<td>' + (n.pinned ? '<span class="nts-adm__pin">고정</span>' : '—') + '</td>' +
+        '<td class="d">' + esc(fmtDate(n.created)) + '</td>' +
+        '<td class="a"><button type="button" class="nts-adm__op" data-act="edit">수정</button>' +
+          '<button type="button" class="nts-adm__op nts-adm__op--del" data-act="ask-del">삭제</button>' +
+          '<span class="nts-adm__confirm" hidden>삭제?<button type="button" class="nts-adm__yes" data-act="del">삭제</button>' +
+          '<button type="button" class="nts-adm__no" data-act="cancel-del">취소</button></span></td>' +
+      '</tr>';
+    }).join('');
+    body.innerHTML = list.length
+      ? head + rows + '</tbody></table>'
+      : '<div class="adm-empty"><b>등록된 공지가 없습니다</b>[＋ 새 공지 작성]으로 첫 공지를 등록해 주세요.</div>';
+  }
+
+  function openForm(id){
+    editId = id || 'new';
+    var n = null;
+    if (id && id !== 'new'){
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) n = list[i];
+    }
+    formCat = n ? n.cat : 'notice';
+
+    var body = $('#ntsAdmBody');
+    if (!body) return;
+    body.innerHTML =
+      '<form class="nts-f" id="ntsForm" novalidate>' +
+        '<div class="nts-f__hd"><b>' + (n ? '공지 수정' : '새 공지 작성') + '</b>' +
+          '<span>분류 · 제목 · 본문을 입력하고, 필요하면 대회 일정과 접수 링크를 붙입니다.</span></div>' +
+        '<div class="nts-f__row">' +
+          '<span class="nts-f__lab">분류</span>' +
+          '<div class="nts-f__seg" role="group" aria-label="공지 분류">' +
+            '<button type="button" data-cat="notice"' + (formCat === 'notice' ? ' class="is-on"' : '') + '>연맹공지</button>' +
+            '<button type="button" data-cat="contest"' + (formCat === 'contest' ? ' class="is-on"' : '') + '>대회공지</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="nts-f__row"><label class="nts-f__lab" for="ntsFTitle">제목</label>' +
+          '<input id="ntsFTitle" type="text" maxlength="' + TITLE_MAX + '" placeholder="예) 2027 시즌 전국대회 개최 일정 안내" value="' + esc(n ? n.title : '') + '" />' +
+          '<span class="nts-f__cnt" id="ntsFTitleCnt">0 / ' + TITLE_MAX + '</span></div>' +
+        '<div class="nts-f__row"><label class="nts-f__lab" for="ntsFBody">본문</label>' +
+          '<textarea id="ntsFBody" maxlength="' + BODY_MAX + '" placeholder="공지 내용을 입력하세요. 줄바꿈은 그대로 화면에 표시됩니다.">' + esc(n ? n.body : '') + '</textarea>' +
+          '<span class="nts-f__cnt" id="ntsFBodyCnt">0 / ' + BODY_MAX + '</span></div>' +
+        '<div class="nts-f__row"><label class="nts-f__lab" for="ntsFDate">대회 일정 (대회공지에만 표시 · 선택)</label>' +
+          '<input id="ntsFDate" type="date" value="' + esc(n ? n.date : '') + '" /></div>' +
+        '<div class="nts-f__row">' +
+          '<label class="nts-f__ck"><input type="checkbox" id="ntsFLinkOn"' + (n && n.link ? ' checked' : '') + ' /> 접수 · 안내 링크 버튼 표시</label>' +
+          '<input id="ntsFLink" type="url" maxlength="' + LINK_MAX + '" placeholder="https://kronosparkgolf.com/#tournaments" value="' + esc(n ? n.link : '') + '"' + (n && n.link ? '' : ' disabled') + ' />' +
+        '</div>' +
+        '<div class="nts-f__row"><label class="nts-f__ck"><input type="checkbox" id="ntsFPin"' + (n && n.pinned ? ' checked' : '') + ' /> 목록 상단에 고정</label></div>' +
+        '<p class="nts-f__err" id="ntsFErr"></p>' +
+        '<div class="nts-f__act">' +
+          '<button type="submit" class="nts-f__ok" id="ntsFOk">' + (n ? '수정 저장' : '공지 등록') + '</button>' +
+          '<button type="button" class="nts-f__cancel" id="ntsFCancel">취소</button>' +
+        '</div>' +
+      '</form>';
+
+    var t = $('#ntsFTitle'), b = $('#ntsFBody');
+    function paintCnt(){
+      var tc = $('#ntsFTitleCnt'), bc = $('#ntsFBodyCnt');
+      if (tc) tc.textContent = (t ? t.value.length : 0) + ' / ' + TITLE_MAX;
+      if (bc) bc.textContent = (b ? b.value.length : 0) + ' / ' + BODY_MAX;
+    }
+    paintCnt();
+    if (t) t.addEventListener('input', paintCnt);
+    if (b) b.addEventListener('input', paintCnt);
+
+    $$('.nts-f__seg button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        formCat = btn.getAttribute('data-cat') === 'contest' ? 'contest' : 'notice';
+        $$('.nts-f__seg button').forEach(function(x){ x.classList.toggle('is-on', x === btn); });
+      });
+    });
+
+    var linkOn = $('#ntsFLinkOn'), link = $('#ntsFLink');
+    if (linkOn && link){
+      linkOn.addEventListener('change', function(){
+        link.disabled = !linkOn.checked;
+        if (linkOn.checked){
+          if (!link.value) link.value = ENTRY;
+          link.focus();
+        }
+      });
+    }
+
+    var form = $('#ntsForm');
+    if (form) form.addEventListener('submit', function(e){ e.preventDefault(); submitForm(); });
+    var cancel = $('#ntsFCancel');
+    if (cancel) cancel.addEventListener('click', function(){ editId = null; renderAdmin(); });
+    if (t) setTimeout(function(){ t.focus(); }, 100);
+  }
+
+  function formErr(msg){
+    var el = $('#ntsFErr');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+  }
+
+  function submitForm(){
+    var title = trim($('#ntsFTitle') ? $('#ntsFTitle').value : '');
+    var body = String($('#ntsFBody') ? $('#ntsFBody').value : '').replace(/\r\n?/g, '\n').trim();
+    var dateEl = $('#ntsFDate');
+    var date = (formCat === 'contest' && dateEl) ? String(dateEl.value || '') : '';
+    var linkOn = $('#ntsFLinkOn');
+    var linkEl = $('#ntsFLink');
+    var link = (linkOn && linkOn.checked && linkEl) ? trim(linkEl.value) : '';
+    var pin = $('#ntsFPin') ? $('#ntsFPin').checked : false;
+
+    var errEl = $('#ntsFErr');
+    if (errEl) errEl.classList.remove('on');
+
+    if (!title){ formErr('제목을 입력해 주세요.'); return; }
+    if (!body){ formErr('본문을 입력해 주세요.'); return; }
+    if (link && !/^https?:\/\//i.test(link)){ formErr('링크 주소는 http:// 또는 https:// 로 시작해야 합니다.'); return; }
+
+    var id = (editId && editId !== 'new') ? editId : ('n' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36));
+    var prev = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) prev = list[i];
+
+    var rec = normalize({
+      id: id, cat: formCat, title: title, body: body, date: date, link: link, pinned: pin,
+      created: (prev && prev.created) || today(),
+      updated: today(),
+      sample: false
+    }, id);
+
+    if (JSON.stringify(rec).length > 3800){
+      formErr('본문이 너무 깁니다. 길이를 조금 줄여 주세요(약 1,800자 이내 권장).');
+      return;
+    }
+
+    var btn = $('#ntsFOk');
+    if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+
+    var items = [{ key: PFX + id, value: JSON.stringify(rec) }];
+    persist(items).then(function(r){
+      if (btn){ btn.disabled = false; btn.textContent = (prev ? '수정 저장' : '공지 등록'); }
+      if (!r.ok){
+        formErr(r.error === 'BAD_PASSWORD'
+          ? '관리자 비밀번호가 만료되었습니다. 다시 로그인해 주세요.'
+          : '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+      store[id] = rec;
+      if (r.source === 'local') localWrite(store);
+      build(); renderList(); renderAdmin();
+      editId = null;
+      if (r.source === 'db') toast('공지를 저장했습니다', '모든 방문자에게 똑같이 보입니다');
+      else toast('이 브라우저에만 저장했습니다', 'DB 연결을 확인한 뒤 다시 저장해 주세요');
+    }).catch(function(){
+      if (btn){ btn.disabled = false; btn.textContent = (prev ? '수정 저장' : '공지 등록'); }
+      formErr('저장 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function askDelete(id, row){
+    var box = row.querySelector('.nts-adm__confirm');
+    if (box) box.hidden = false;
+    $$('button', row).forEach(function(b){
+      var a = b.getAttribute('data-act');
+      if (a === 'edit' || a === 'ask-del') b.hidden = true;
+    });
+  }
+  function cancelDelete(row){
+    var box = row.querySelector('.nts-adm__confirm');
+    if (box) box.hidden = true;
+    $$('button', row).forEach(function(b){
+      var a = b.getAttribute('data-act');
+      if (a === 'edit' || a === 'ask-del') b.hidden = false;
+    });
+  }
+  function doDelete(id){
+    var rec = { id: id, deleted: true, updated: today() };
+    var items = [{ key: PFX + id, value: JSON.stringify(rec) }];
+    persist(items).then(function(r){
+      if (!r.ok){ toast('삭제하지 못했습니다', '잠시 후 다시 시도해 주세요'); return; }
+      store[id] = { id: id, deleted: true };
+      if (r.source === 'local') localWrite(store);
+      build(); renderList(); renderAdmin();
+      toast('공지를 삭제했습니다', r.source === 'db' ? '방문자 화면에서도 바로 사라집니다' : '이 브라우저에서만 삭제되었습니다');
+    });
+  }
+
+  /* ---------------- DB 저장 (기존 RPC 재사용) ---------------- */
+  function persist(items){
+    var a = api();
+    if (!a || typeof a.adminSave !== 'function'){
+      return Promise.resolve({ ok: false, error: 'NO_ADMIN' });
+    }
+    return a.adminSave(items).then(function(r){
+      if (r && r.ok) return { ok: true, source: 'db' };
+      if (r && r.offline){ return { ok: true, source: 'local' }; }
+      if (r && r.error === 'BAD_PASSWORD') return { ok: false, error: 'BAD_PASSWORD' };
+      if (r && (r.error === 'SERVER' || r.status)) return { ok: true, source: 'local' };
+      return { ok: true, source: 'local' };
+    }).catch(function(){ return { ok: true, source: 'local' }; });
+  }
+
+  /* ---------------- 불러오기 ---------------- */
+  function fetchRows(){
+    var c = cfg();
+    var url = c.url + '/rest/v1/kronos_site_content?select=key,value&key=like.' + PFX + '*';
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ try { if (ctrl) ctrl.abort(); } catch(e){} }, 9000);
+    return fetch(url, {
+      headers: { apikey: c.key, Authorization: 'Bearer ' + c.key },
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(data){
+      clearTimeout(timer);
+      if (!Array.isArray(data)) throw new Error('BAD_BODY');
+      return data;
+    }).catch(function(e){
+      clearTimeout(timer);
+      throw e;
+    });
+  }
+
+  function load(){
+    build();
+    renderList();
+    fetchRows().then(function(rows){
+      var map = fromRows(rows);
+      store = map;
+      source = 'db';
+      localWrite(map);
+      build();
+      renderList();
+      if ($('#ntsAdm') && $('#ntsAdm').classList.contains('on') && editId === null) renderAdmin();
+    }).catch(function(){
+      store = localRead();
+      source = 'local';
+      build();
+      renderList();
+    });
+  }
+
+  /* ==================================================================
+     이벤트 연결
+     ================================================================== */
+  function wire(){
+    var tabs = $$('.nts__tab');
+    tabs.forEach(function(btn){
+      btn.addEventListener('click', function(){ setTab(btn.getAttribute('data-cat')); });
+      btn.addEventListener('keydown', function(e){
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var i = tabs.indexOf(btn);
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        if (next){ next.focus(); setTab(next.getAttribute('data-cat')); }
+      });
+    });
+
+    var ul = $('#ntsList');
+    if (ul) ul.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.nts__item') : null;
+      if (b) openDetail(b.getAttribute('data-id'));
+    });
+
+    var mClose = $('#ntsMClose'), scrim = $('#ntsScrim');
+    if (mClose) mClose.addEventListener('click', closeDetail);
+    if (scrim) scrim.addEventListener('click', closeDetail);
+
+    var admBtn = $('#admNotices');
+    if (admBtn) admBtn.addEventListener('click', function(e){ e.preventDefault(); openAdmin(); });
+    var admClose = $('#ntsAdmClose'), admScrim = $('#ntsAdmScrim');
+    if (admClose) admClose.addEventListener('click', closeAdmin);
+    if (admScrim) admScrim.addEventListener('click', closeAdmin);
+
+    var newBtn = $('#ntsAdmNew');
+    if (newBtn) newBtn.addEventListener('click', function(){ openForm(null); });
+
+    var admBody = $('#ntsAdmBody');
+    if (admBody) admBody.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!t) return;
+      var tr = t.closest('tr');
+      var id = tr ? tr.getAttribute('data-id') : '';
+      var act = t.getAttribute('data-act');
+      if (act === 'edit') openForm(id);
+      else if (act === 'ask-del') askDelete(id, tr);
+      else if (act === 'cancel-del') cancelDelete(tr);
+      else if (act === 'del') doDelete(id);
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      var am = $('#ntsAdm'), dm = $('#ntsModal');
+      if (am && am.classList.contains('on')){ closeAdmin(); return; }
+      if (dm && dm.classList.contains('on')) closeDetail();
+    });
+
+    /* 관리자 로그아웃 시 공지 관리 창을 닫습니다. */
+    if (typeof MutationObserver !== 'undefined'){
+      new MutationObserver(function(){
+        var am = $('#ntsAdm');
+        if (am && am.classList.contains('on') && !document.body.classList.contains('adm-mode')) closeAdmin();
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  function init(){
+    wire();
+    load();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 검수 스크립트용 훅 */
+  window.KPPGF_NOTICES = {
+    list: function(){ return list.slice(); },
+    source: function(){ return source; },
+    setTab: setTab,
+    openDetail: openDetail,
+    openAdmin: openAdmin,
+    reload: load,
+    tab: function(){ return tab; }
+  };
+})();
+
+</script>
+<!-- 고객 문의 · 연맹 문의하기 / 내 문의 내역 / 문의 관리 -->
+<script>
+/* ==========================================================================
+   KPPGF · 고객 문의
+   - 연맹 문의하기(#inquiry) : 누구나 접수, 로그인 회원은 자동 연결
+   - 마이페이지 [내 문의 내역] : 본인 문의 · 답변 대기 / 답변 완료 · 관리자 답변
+   - 관리자 콘솔 [💬 문의 관리] : 미답변 필터 · 답변 작성·수정
+   - 저장 위치
+       1순위 : Supabase kppgf_inquiries 표 + RPC 4개
+                (supabase/add_kppgf_inquiries.sql 을 한 번 실행하면 개통)
+       2순위 : SQL 미설치/오프라인일 때 이 브라우저(localStorage: kppgf_inquiries_v1)
+                — 이때는 연맹 서버로 전송되지 않으며, 화면에도 그 사실을 표시합니다.
+   ========================================================================== */
+(function(){
+  'use strict';
+
+  var LS = 'kppgf_inquiries_v1';
+  var CATS = ['연맹 설립·인가', '회원·가입', '자격·아카데미', '대회·일정', '홈페이지 이용', '기타'];
+  var TITLE_MAX = 200, BODY_MAX = 4000;
+
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  };
+  function trim(v){ return String(v == null ? '' : v).replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n').trim(); }
+  function digits(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function fmtPhone(v){
+    var d = digits(v).slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtDate(v){
+    var s = String(v || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (m) return m[1] + '.' + m[2] + '.' + m[3];
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+  function fmtDateTime(v){
+    var d = new Date(String(v || ''));
+    if (isNaN(d.getTime())) return fmtDate(v);
+    return fmtDate(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /* ---------------- 설정 · 세션 ---------------- */
+  function cfg(){
+    var a = window.KppgfDB;
+    if (a && a.config && a.config.url) return a.config;
+    return { url: 'https://pcfthkmrmffhkmfoebep.supabase.co',
+             key: 'sb_publishable_az1xgCI-LbLDN8reWv7DZw_L_8NPQ3-' };
+  }
+  function session(){
+    try { return (window.KppgfDB && window.KppgfDB.session) ? window.KppgfDB.session() : null; }
+    catch(e){ return null; }
+  }
+
+  /* ---------------- PostgREST RPC ---------------- */
+  function rpc(name, body){
+    var c = cfg();
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ try { if (ctrl) ctrl.abort(); } catch(e){} }, 9000);
+    return fetch(c.url + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { apikey: c.key, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body || {}),
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      clearTimeout(timer);
+      return r.text().then(function(t){
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch(e){ data = null; }
+        return { ok: r.ok, status: r.status, data: data };
+      });
+    }).catch(function(err){
+      clearTimeout(timer);
+      return { ok: false, status: 0, offline: true, error: String((err && err.message) || err) };
+    });
+  }
+
+  /* ---------------- 로컬 저장소 (SQL 설치 전 · 오프라인) ---------------- */
+  function storeRead(){
+    try {
+      var v = JSON.parse(localStorage.getItem(LS) || 'null');
+      if (v && Array.isArray(v.items)) return { seq: v.seq || 0, items: v.items };
+    } catch(e){}
+    return { seq: 0, items: [] };
+  }
+  function storeWrite(s){
+    try { localStorage.setItem(LS, JSON.stringify(s)); } catch(e){}
+  }
+  function localAdd(rec){
+    var s = storeRead();
+    s.seq = Math.max(s.seq || 0, 0) + 1;
+    rec.id = s.seq;
+    s.items.unshift(rec);
+    storeWrite(s);
+    return rec;
+  }
+  function localReply(id, answer){
+    var s = storeRead();
+    for (var i = 0; i < s.items.length; i++){
+      if (String(s.items[i].id) === String(id)){
+        s.items[i].answer = answer;
+        s.items[i].status = 'answered';
+        s.items[i].answered_at = new Date().toISOString();
+        storeWrite(s);
+        return s.items[i];
+      }
+    }
+    return null;
+  }
+
+  function toast(msg, sub){
+    var box = $('#toast'), main = $('#toastMsg'), s = $('#toastSub');
+    if (!box || !main) return;
+    if (main.childNodes && main.childNodes[0]) main.childNodes[0].nodeValue = msg;
+    else main.textContent = msg;
+    if (s) s.textContent = sub || '';
+    box.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ box.classList.remove('on'); }, 3800);
+  }
+
+  /* ==================================================================
+     1. 연맹 문의하기
+     ================================================================== */
+  var probed = false, installed = null;
+
+  function modeNote(){
+    var el = $('#inqMode');
+    if (!el) return;
+    if (installed === false){
+      el.classList.add('on');
+      el.innerHTML = '현재 문의 접수 시스템을 준비 중입니다. 접수한 내용은 <b>이 브라우저에만 보관</b>되며 연맹으로 전송되지 않습니다.';
+    } else {
+      el.classList.remove('on');
+    }
+  }
+  function probe(){
+    if (probed) return;
+    probed = true;
+    rpc('kppgf_my_inquiries', { p_id: '', p_hash: '' }).then(function(r){
+      if (r.status === 404) { installed = false; modeNote(); }
+      else if (r.status > 0) { installed = true; }
+    });
+  }
+
+  function prefill(){
+    var s = session();
+    var who = $('#inqWho');
+    if (!s){ if (who) who.hidden = true; return; }
+    var name = $('#inqName'), phone = $('#inqPhone'), email = $('#inqEmail');
+    if (name && !name.value) name.value = s.name || '';
+    if (phone && !phone.value) phone.value = fmtPhone(s.phone || '');
+    if (email && !email.value) email.value = s.email || '';
+    if (who) who.hidden = false;
+  }
+
+  function formErr(msg){
+    var el = $('#inqErr');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    el.scrollIntoView({ block: 'nearest' });
+  }
+  function clearErr(){
+    var el = $('#inqErr');
+    if (el){ el.classList.remove('on'); el.textContent = ''; }
+  }
+
+  function collect(){
+    var name = trim($('#inqName') ? $('#inqName').value : '');
+    var phone = digits($('#inqPhone') ? $('#inqPhone').value : '');
+    var email = trim($('#inqEmail') ? $('#inqEmail').value : '');
+    var cat = $('#inqCat') ? $('#inqCat').value : '기타';
+    var title = trim($('#inqTitle') ? $('#inqTitle').value : '');
+    var content = String($('#inqContent') ? $('#inqContent').value : '').replace(/\r\n?/g, '\n').trim();
+    var agree = $('#inqAgree') ? $('#inqAgree').checked : false;
+    return { name: name, phone: phone, email: email, category: cat, title: title, content: content, agree: agree };
+  }
+
+  function validate(v){
+    if (!v.name) return '이름을 입력해 주세요.';
+    if (v.phone.length < 10) return '휴대폰 번호를 정확히 입력해 주세요. (예: 010-0000-0000)';
+    if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return '이메일 주소 형식을 확인해 주세요.';
+    if (v.title.length < 2) return '제목을 2자 이상 입력해 주세요.';
+    if (v.content.length < 5) return '문의 내용을 5자 이상 입력해 주세요.';
+    if (!v.agree) return '개인정보 수집·이용에 동의해 주세요.';
+    return '';
+  }
+
+  function showDone(rec, source){
+    var f = $('#inqForm'), done = $('#inqDone');
+    if (!f || !done) return;
+    var no = String(rec.id || '');
+    $('#inqDoneNo').textContent = '#' + (no.length === 1 ? '0' + no : no);
+    $('#inqDoneWhen').textContent = fmtDateTime(rec.created_at) + ' 접수';
+    var s = session();
+    var msg = '';
+    if (source === 'local'){
+      msg = '아직 문의 접수 시스템이 연결되지 않아 접수 내용이 이 브라우저에만 보관되었습니다. 시스템 준비가 끝난 뒤 다시 접수해 주세요.';
+    } else if (s){
+      msg = '답변이 등록되면 [마이페이지 → 내 문의 내역]에서 확인하실 수 있습니다. 접수 내용은 관리자가 확인한 뒤 순서대로 답변드립니다.';
+    } else {
+      msg = '답변이 등록되면 접수 시 남긴 연락처로 안내드립니다. 회원으로 로그인하고 접수하면 마이페이지에서 답변을 바로 확인하실 수 있습니다.';
+    }
+    $('#inqDoneMsg').textContent = msg;
+    $('#inqDoneMypage').hidden = !s;
+    f.hidden = true;
+    done.hidden = false;
+    if (typeof rec.id !== 'undefined') f.reset();
+    clearErr();
+    done.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function resetForm(){
+    var f = $('#inqForm'), done = $('#inqDone');
+    if (done) done.hidden = true;
+    if (f){ f.hidden = false; }
+    var c = $('#inqCnt'); if (c) c.textContent = '0 / ' + BODY_MAX;
+    clearErr();
+    prefill();
+    var n = $('#inqName'); if (n && !n.value) n.focus();
+  }
+
+  function submitForm(){
+    var v = collect();
+    clearErr();
+    var bad = validate(v);
+    if (bad){ formErr(bad); return; }
+
+    var s = session();
+    var btn = $('#inqSubmit');
+    if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
+
+    var payload = {
+      name: v.name, phone: v.phone, email: v.email,
+      category: v.category, title: v.title, content: v.content,
+      hash: (s && s.hash) || ''
+    };
+
+    rpc('kppgf_inquiry_submit', { p: payload }).then(function(r){
+      if (btn){ btn.disabled = false; btn.textContent = '문의 접수'; }
+      if (r.ok && r.data && r.data.ok && r.data.inquiry){
+        installed = true;
+        showDone(r.data.inquiry, 'db');
+        return;
+      }
+      if (r.data && r.data.ok === false){
+        var code = r.data.error || '';
+        if (code === 'INVALID_PHONE') return formErr('휴대폰 번호를 정확히 입력해 주세요.');
+        if (code === 'INVALID_TITLE') return formErr('제목을 2자 이상 입력해 주세요.');
+        if (code === 'INVALID_CONTENT') return formErr('문의 내용을 5자 이상 입력해 주세요.');
+        if (code === 'INVALID_NAME') return formErr('이름을 입력해 주세요.');
+        return formErr('문의를 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+      if (r.status === 404 || r.status === 400 || r.offline || r.status === 0){
+        installed = (r.status === 404 || r.status === 400) ? false : installed;
+        modeNote();
+        var rec = localAdd({
+          category: v.category, title: v.title, content: v.content,
+          status: 'pending', answer: '', answered_at: null,
+          author_name: v.name, author_phone: v.phone, author_email: v.email,
+          member: !!s, member_phone: s ? digits(s.phone || '') : '',
+          created_at: new Date().toISOString()
+        });
+        showDone(rec, 'local');
+        return;
+      }
+      formErr('문의를 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }).catch(function(){
+      if (btn){ btn.disabled = false; btn.textContent = '문의 접수'; }
+      formErr('접수 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function wireForm(){
+    var form = $('#inqForm');
+    if (!form) return;
+    CATS.forEach(function(c){
+      var sel = $('#inqCat');
+      if (!sel) return;
+      var o = document.createElement('option');
+      o.value = c; o.textContent = c;
+      sel.appendChild(o);
+    });
+    var t = $('#inqTitle'), b = $('#inqContent');
+    function cnt(){
+      var c = $('#inqCnt');
+      if (c) c.textContent = (b ? b.value.length : 0) + ' / ' + BODY_MAX;
+    }
+    if (t) t.maxLength = TITLE_MAX;
+    if (b){ b.maxLength = BODY_MAX; b.addEventListener('input', cnt); }
+    cnt();
+    form.addEventListener('submit', function(e){ e.preventDefault(); submitForm(); });
+    form.addEventListener('focusin', probe, { once: true });
+    form.addEventListener('pointerdown', probe, { once: true });
+    var again = $('#inqAgain');
+    if (again) again.addEventListener('click', resetForm);
+    var my = $('#inqDoneMypage');
+    if (my) my.addEventListener('click', openMypage);
+    var goMp = $('#inqGoMypage');
+    if (goMp) goMp.addEventListener('click', openMypage);
+    prefill();
+  }
+
+  function openMypage(){
+    if (!session()){ document.dispatchEvent(new CustomEvent('kppgf:auth', { detail: { view: 'login' } })); return; }
+    document.dispatchEvent(new CustomEvent('kppgf:auth', { detail: { view: 'mypage' } }));
+  }
+
+  /* ==================================================================
+     2. 마이페이지 · 내 문의 내역
+     ================================================================== */
+  var mineBusy = false;
+
+  function mineLocal(phone){
+    var s = storeRead();
+    return s.items.filter(function(it){
+      return (it.member_phone && it.member_phone === phone) || (it.author_phone && it.author_phone === phone);
+    });
+  }
+
+  function renderMine(items, source){
+    var host = $('#mpInquiries');
+    if (!host) return;
+    var wait = items.filter(function(i){ return i.status !== 'answered'; }).length;
+    var done = items.length - wait;
+
+    var head = '<div class="mp-inq__hd"><b>내 문의 내역</b>' +
+      (items.length
+        ? '<span>답변 대기 <em>' + wait + '</em> · 답변 완료 <em>' + done + '</em></span>'
+        : '<span>접수한 문의 ' + items.length + '건</span>') + '</div>';
+
+    var body = items.length
+      ? '<div class="mp-inq__list">' + items.map(function(it){
+          var st = it.status === 'answered' ? 'answered' : 'pending';
+          var label = st === 'answered' ? '답변 완료' : '답변 대기';
+          var ans = '';
+          if (st === 'answered' && it.answer){
+            ans = '<div class="mp-inq__ans"><small>연맹 답변' + (it.answered_at ? ' · ' + fmtDate(it.answered_at) : '') + '</small>' + esc(it.answer) + '</div>';
+          } else {
+            ans = '<p class="mp-inq__wait">아직 답변이 등록되지 않았습니다. 접수 순서대로 확인 후 답변드립니다.</p>';
+          }
+          return '<div class="mp-inq__item" data-id="' + esc(it.id) + '">' +
+            '<button type="button" class="mp-inq__top" aria-expanded="false">' +
+              '<span class="mp-inq__st mp-inq__st--' + st + '">' + label + '</span>' +
+              '<span class="mp-inq__ttl">' + esc(it.title) + '</span>' +
+              '<span class="mp-inq__date">' + esc(fmtDate(it.created_at)) + '</span>' +
+              '<i aria-hidden="true">⌄</i>' +
+            '</button>' +
+            '<div class="mp-inq__body" hidden>' +
+              '<p class="mp-inq__q">' + esc(it.content) + '</p>' + ans +
+            '</div></div>';
+        }).join('') + '</div>'
+      : '<p class="mp-inq__empty">아직 남긴 문의가 없습니다. 연맹 설립·회원·자격·대회에 대해 궁금한 점을 문의해 주세요.</p>';
+
+    var foot = '<button type="button" class="mp-inq__go" id="mpInqGo">연맹에 문의하기</button>' +
+      (source === 'local' ? '<p class="mp-inq__wait" style="text-align:left;margin-top:9px">지금은 연맹 문의 서버에 연결되지 않아 이 브라우저에 보관된 문의만 표시됩니다.</p>' : '');
+
+    host.innerHTML = head + body + foot;
+
+    $$('.mp-inq__top', host).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.mp-inq__item');
+        var box = item.querySelector('.mp-inq__body');
+        var on = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (box) box.hidden = !on;
+      });
+    });
+    var go = $('#mpInqGo');
+    if (go) go.addEventListener('click', function(){
+      var close = $('#authClose');
+      if (close) close.click();
+      var sec = $('#inquiry');
+      if (sec) setTimeout(function(){ sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 220);
+    });
+  }
+
+  function loadMine(){
+    var host = $('#mpInquiries');
+    if (!host) return;
+    var s = session();
+    if (!s){ host.innerHTML = ''; return; }
+    var phone = digits(s.phone || '');
+    host.innerHTML = '<div class="mp-inq__hd"><b>내 문의 내역</b><span>불러오는 중…</span></div>';
+    if (mineBusy) return;
+
+    if (!phone || !s.hash){
+      renderMine(mineLocal(phone), 'local');
+      return;
+    }
+    mineBusy = true;
+    rpc('kppgf_my_inquiries', { p_id: s.phone || s.id || '', p_hash: s.hash }).then(function(r){
+      mineBusy = false;
+      if (r.ok && r.data && r.data.ok && Array.isArray(r.data.inquiries)){
+        renderMine(r.data.inquiries, 'db');
+        return;
+      }
+      renderMine(mineLocal(phone), 'local');
+    }).catch(function(){
+      mineBusy = false;
+      renderMine(mineLocal(phone), 'local');
+    });
+  }
+
+  /* ==================================================================
+     3. 관리자 · 문의 관리
+     ================================================================== */
+  var adm = { list: [], filter: 'all', q: '', editing: null, source: 'db', note: '' };
+
+  function isAdmin(){ return document.body.classList.contains('adm-mode'); }
+
+  function openAdmin(){
+    if (!isAdmin()){ toast('관리자 로그인이 필요합니다', '푸터의 [관리자 로그인]으로 들어간 뒤 이용해 주세요'); return; }
+    var m = $('#inqAdm'), sc = $('#inqAdmScrim');
+    if (!m) return;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    if (sc) sc.classList.add('on');
+    adm.editing = null;
+    var body = $('#inqAdmBody');
+    if (body) body.innerHTML = '<div class="adm-empty">문의를 불러오는 중…</div>';
+    loadAdmin();
+  }
+  function closeAdmin(){
+    var m = $('#inqAdm'), sc = $('#inqAdmScrim');
+    if (!m || !m.classList.contains('on')) return;
+    m.classList.remove('on');
+    m.setAttribute('aria-hidden', 'true');
+    if (sc) sc.classList.remove('on');
+  }
+
+  function loadAdmin(){
+    var a = window.KppgfDB;
+    if (!a || typeof a.adminCall !== 'function'){
+      adm.list = storeRead().items; adm.source = 'local';
+      adm.note = '관리자 세션을 확인할 수 없어 이 브라우저의 문의만 표시합니다.';
+      renderAdmin(); return;
+    }
+    a.adminCall('kppgf_admin_list_inquiries', {}).then(function(r){
+      if (r.ok && r.data && r.data.ok && Array.isArray(r.data.inquiries)){
+        adm.list = r.data.inquiries;
+        adm.source = 'db';
+        adm.note = '';
+      } else if (r.notInstalled || (r.ok && r.data && r.data.ok === false)){
+        adm.list = storeRead().items;
+        adm.source = 'local';
+        adm.note = r.notInstalled
+          ? '문의 표(kppgf_inquiries)가 아직 없어 이 브라우저의 문의만 표시합니다. supabase/add_kppgf_inquiries.sql 을 실행하면 연맹 DB로 개통됩니다.'
+          : '관리자 비밀번호 확인에 실패했습니다. 다시 로그인해 주세요.';
+      } else {
+        adm.list = storeRead().items;
+        adm.source = 'local';
+        adm.note = 'DB에 연결할 수 없어 이 브라우저의 문의만 표시합니다.';
+      }
+      renderAdmin();
+    }).catch(function(){
+      adm.list = storeRead().items; adm.source = 'local';
+      adm.note = 'DB에 연결할 수 없어 이 브라우저의 문의만 표시합니다.';
+      renderAdmin();
+    });
+  }
+
+  function filtered(){
+    var q = adm.q.toLowerCase();
+    return adm.list.filter(function(it){
+      if (adm.filter === 'pending' && it.status === 'answered') return false;
+      if (adm.filter === 'answered' && it.status !== 'answered') return false;
+      if (!q) return true;
+      var hay = [it.title, it.content, it.author_name, it.author_phone, it.author_email, it.category].join(' ').toLowerCase();
+      return hay.indexOf(q) > -1;
+    });
+  }
+
+  function paintFilters(){
+    var counts = { all: adm.list.length, pending: 0, answered: 0 };
+    adm.list.forEach(function(it){ counts[(it.status === 'answered') ? 'answered' : 'pending']++; });
+    $$('.inq-adm__filters button').forEach(function(b){
+      var f = b.getAttribute('data-filter');
+      b.classList.toggle('is-on', f === adm.filter);
+      var i = b.querySelector('i');
+      if (i) i.textContent = counts[f] || 0;
+    });
+  }
+
+  function cardHTML(it){
+    var pending = it.status !== 'answered';
+    var editing = String(adm.editing) === String(it.id);
+    var ansHTML = '';
+    if (!pending && !editing){
+      ansHTML = '<div class="inq-card__ans">' +
+        '<div class="inq-card__anshead"><small>연맹 답변' + (it.answered_at ? ' · ' + fmtDate(it.answered_at) : '') + '</small>' +
+        '<button type="button" class="inq-card__edit" data-act="edit">답변 수정</button></div>' +
+        esc(it.answer || '') + '</div>';
+    }
+    var formHTML = (pending || editing)
+      ? '<div class="inq-card__form">' +
+          '<textarea data-role="answer" maxlength="4000" placeholder="답변 내용을 입력하세요. 입력한 답변은 회원의 [내 문의 내역]에 그대로 표시됩니다.">' + esc((editing && it.answer) || '') + '</textarea>' +
+          '<div class="inq-card__act">' +
+            '<button type="button" class="inq-card__save" data-act="save">' + (pending ? '답변 등록' : '답변 수정 저장') + '</button>' +
+            (editing ? '<button type="button" class="inq-card__cancel" data-act="cancel">취소</button>' : '') +
+            '<span class="inq-card__err" data-role="err"></span>' +
+          '</div>' +
+        '</div>'
+      : '';
+
+    return '<article class="inq-card' + (pending ? ' is-wait' : '') + '" data-id="' + esc(it.id) + '">' +
+      '<div class="inq-card__hd">' +
+        '<span class="mp-inq__st mp-inq__st--' + (pending ? 'pending' : 'answered') + '">' + (pending ? '답변 대기' : '답변 완료') + '</span>' +
+        '<span class="inq-card__cat">' + esc(it.category || '기타') + '</span>' +
+        '<span class="inq-card__no">#' + esc(String(it.id)) + '</span>' +
+        '<span class="inq-card__who"><b>' + esc(it.author_name || '—') + '</b> · ' + esc(fmtPhone(it.author_phone || '') || '—') +
+        (it.author_email ? ' · ' + esc(it.author_email) : '') + ' · ' + esc(fmtDate(it.created_at)) + '</span>' +
+      '</div>' +
+      '<h4 class="inq-card__ttl">' + esc(it.title) + '</h4>' +
+      '<p class="inq-card__body">' + esc(it.content) + '</p>' +
+      ansHTML + formHTML +
+    '</article>';
+  }
+
+  function renderAdmin(){
+    var body = $('#inqAdmBody'), note = $('#inqAdmNote'), cnt = $('#inqAdmCount');
+    if (!body) return;
+    paintFilters();
+    if (cnt) cnt.textContent = '문의 ' + adm.list.length + '건';
+    if (note){
+      if (adm.note){ note.classList.add('on'); note.innerHTML = esc(adm.note); }
+      else { note.classList.remove('on'); note.innerHTML = ''; }
+    }
+    var rows = filtered();
+    if (!rows.length){
+      body.innerHTML = '<div class="adm-empty"><b>표시할 문의가 없습니다</b>' +
+        (adm.list.length ? '검색어나 상태 필터를 바꿔 보세요.' : '연맹 문의하기로 접수된 문의가 아직 없습니다.') + '</div>';
+      return;
+    }
+    body.innerHTML = '<div class="inq-adm__list">' + rows.map(cardHTML).join('') + '</div>';
+  }
+
+  function replyOf(card){ var t = card.querySelector('[data-role="answer"]'); return t ? trim(t.value) : ''; }
+
+  function saveReply(card){
+    var id = card.getAttribute('data-id');
+    var text = replyOf(card);
+    var err = card.querySelector('[data-role="err"]');
+    var btn = card.querySelector('[data-act="save"]');
+    if (err) err.textContent = '';
+    if (text.length < 1){ if (err) err.textContent = '답변 내용을 입력해 주세요.'; return; }
+    if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+
+    var a = window.KppgfDB;
+    var done = function(res, source){
+      if (btn){ btn.disabled = false; btn.textContent = '답변 등록'; }
+      if (!res){ if (err) err.textContent = '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
+      for (var i = 0; i < adm.list.length; i++){
+        if (String(adm.list[i].id) === String(id)){
+          adm.list[i].status = 'answered';
+          adm.list[i].answer = text;
+          adm.list[i].answered_at = new Date().toISOString();
+          break;
+        }
+      }
+      adm.editing = null;
+      renderAdmin();
+      toast('답변을 저장했습니다', source === 'db' ? '회원의 [내 문의 내역]에 바로 표시됩니다' : '이 브라우저에만 저장되었습니다');
+    };
+
+    if (adm.source === 'local' || !a || typeof a.adminCall !== 'function'){
+      localReply(id, text); done(true, 'local'); return;
+    }
+    a.adminCall('kppgf_admin_reply_inquiry', { p_id: Number(id), p_answer: text }).then(function(r){
+      if (r.ok && r.data && r.data.ok){ done(true, 'db'); return; }
+      if (r.notInstalled || r.offline){
+        localReply(id, text); done(true, 'local'); return;
+      }
+      if (r.ok &&r.data && r.data.ok === false && r.data.error === 'INVALID_ANSWER'){
+        if (btn){ btn.disabled = false; btn.textContent = '답변 등록'; }
+        if (err) err.textContent = '답변 내용을 입력해 주세요.';
+        return;
+      }
+      if (btn){ btn.disabled = false; btn.textContent = '답변 등록'; }
+      if (err) err.textContent = '저장하지 못했습니다. 다시 로그인한 뒤 시도해 주세요.';
+    }).catch(function(){
+      if (btn){ btn.disabled = false; btn.textContent = '답변 등록'; }
+      if (err) err.textContent = '저장 중 문제가 발생했습니다.';
+    });
+  }
+
+  function wireAdmin(){
+    var btn = $('#admInquiries');
+    if (btn) btn.addEventListener('click', function(e){ e.preventDefault(); openAdmin(); });
+    var close = $('#inqAdmClose'), sc = $('#inqAdmScrim');
+    if (close) close.addEventListener('click', closeAdmin);
+    if (sc) sc.addEventListener('click', closeAdmin);
+
+    $$('.inq-adm__filters button').forEach(function(b){
+      b.addEventListener('click', function(){
+        adm.filter = b.getAttribute('data-filter') || 'all';
+        renderAdmin();
+      });
+    });
+    var search = $('#inqAdmSearch');
+    if (search) search.addEventListener('input', function(){ adm.q = trim(search.value); renderAdmin(); });
+
+    var body = $('#inqAdmBody');
+    if (body) body.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!t) return;
+      var card = t.closest('.inq-card');
+      if (!card) return;
+      var act = t.getAttribute('data-act');
+      if (act === 'save'){ saveReply(card); return; }
+      if (act === 'edit'){ adm.editing = card.getAttribute('data-id'); renderAdmin(); return; }
+      if (act === 'cancel'){ adm.editing = null; renderAdmin(); return; }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      var m = $('#inqAdm');
+      if (m && m.classList.contains('on')) closeAdmin();
+    });
+
+    if (typeof MutationObserver !== 'undefined'){
+      new MutationObserver(function(){
+        var m = $('#inqAdm');
+        if (m && m.classList.contains('on') && !document.body.classList.contains('adm-mode')) closeAdmin();
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  /* ==================================================================
+     시작
+     ================================================================== */
+  function init(){
+    wireForm();
+    wireAdmin();
+    document.addEventListener('kppgf:mypage', loadMine);
+    document.addEventListener('kppgf:session', function(){
+      prefill();
+      var mp = $('#mpInquiries');
+      if (mp && mp.closest('.auth-pane') && mp.closest('.auth-pane').classList.contains('on')) loadMine();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.KPPGF_INQUIRY = {
+    list: function(){ return adm.list.slice(); },
+    mine: function(){ var s = session(); return s ? mineLocal(digits(s.phone || '')) : []; },
+    source: function(){ return adm.source; },
+    installed: function(){ return installed; },
+    openAdmin: openAdmin,
+    loadMine: loadMine
+  };
 })();
 
 </script>
