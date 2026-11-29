@@ -2517,11 +2517,11 @@ body.lsc-lock{overflow:hidden}
             <span class="inq-form__who" id="inqWho" hidden>회원으로 접수 · 마이페이지에서 답변 확인</span>
           </div>
           <div class="inq-form__row">
-            <div class="inq-f"><label for="inqName">이름 <i>*</i></label><input id="inqName" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" /></div>
-            <div class="inq-f"><label for="inqPhone">휴대폰 <i>*</i></label><input id="inqPhone" type="tel" maxlength="13" autocomplete="tel" placeholder="010-0000-0000" /></div>
+            <div class="inq-f"><label for="inqName">이름 <i>*</i></label><input id="inqName" type="text" maxlength="40" autocomplete="off" placeholder="홍길동" /></div>
+            <div class="inq-f"><label for="inqPhone">휴대폰 <i>*</i></label><input id="inqPhone" type="tel" maxlength="13" autocomplete="off" placeholder="010-0000-0000" /></div>
           </div>
           <div class="inq-form__row">
-            <div class="inq-f"><label for="inqEmail">이메일 <i class="opt">선택</i></label><input id="inqEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" /></div>
+            <div class="inq-f"><label for="inqEmail">이메일 <i class="opt">선택</i></label><input id="inqEmail" type="email" maxlength="120" autocomplete="off" placeholder="name@example.com" /></div>
             <div class="inq-f"><label for="inqCat">문의 분류</label><select id="inqCat"></select></div>
           </div>
           <div class="inq-f"><label for="inqTitle">제목 <i>*</i></label><input id="inqTitle" type="text" maxlength="200" placeholder="문의 제목을 입력해 주세요" /></div>
@@ -7177,14 +7177,41 @@ body.lsc-lock{overflow:hidden}
     });
   }
 
+  /* 로그인 상태면 이름·휴대폰·이메일을 회원 정보로 자동으로 채우고,
+     로그아웃하면 자동으로 채운 칸만 비웁니다(직접 고쳐 쓴 칸은 그대로 둡니다). */
+  var PRE_FIELDS = ['#inqName', '#inqPhone', '#inqEmail'];
+
   function prefill(){
     var s = session();
     var who = $('#inqWho');
-    if (!s){ if (who) who.hidden = true; return; }
+
+    if (!s){
+      if (who) who.hidden = true;
+      /* 로그아웃·비로그인 전환 시에는 자동으로 채운 칸만 비웁니다.
+         사용자가 직접 고쳐 쓴 칸(input 이벤트로 prefilled 표시가 지워진 칸)은 건드리지 않습니다. */
+      PRE_FIELDS.forEach(function(sel){
+        var el = $(sel);
+        if (!el || el.dataset.prefilled !== '1') return;
+        el.value = '';
+        delete el.dataset.prefilled;
+      });
+      return;
+    }
+
     var name = $('#inqName'), phone = $('#inqPhone'), email = $('#inqEmail');
-    if (name && !name.value) name.value = s.name || '';
-    if (phone && !phone.value) phone.value = fmtPhone(s.phone || '');
-    if (email && !email.value) email.value = s.email || '';
+    /* 비어 있는 칸과, 자동으로 채운 칸(사용자가 고치지 않은 칸)은 새 회원 정보로 갱신합니다. */
+    if (name && (name.dataset.prefilled === '1' || !trim(name.value))){
+      name.value = s.name || '';
+      name.dataset.prefilled = '1';
+    }
+    if (phone && (phone.dataset.prefilled === '1' || !trim(phone.value))){
+      phone.value = fmtPhone(s.phone || '');
+      phone.dataset.prefilled = '1';
+    }
+    if (email && (email.dataset.prefilled === '1' || !trim(email.value))){
+      email.value = s.email || '';
+      email.dataset.prefilled = '1';
+    }
     if (who) who.hidden = false;
   }
 
@@ -7324,6 +7351,11 @@ body.lsc-lock{overflow:hidden}
     if (t) t.maxLength = TITLE_MAX;
     if (b){ b.maxLength = BODY_MAX; b.addEventListener('input', cnt); }
     cnt();
+    /* 직접 고쳐 쓴 칸은 자동 채움 표시를 지워, 로그아웃해도 입력한 값이 남게 합니다. */
+    PRE_FIELDS.forEach(function(sel){
+      var el = $(sel);
+      if (el) el.addEventListener('input', function(){ delete el.dataset.prefilled; });
+    });
     form.addEventListener('submit', function(e){ e.preventDefault(); submitForm(); });
     form.addEventListener('focusin', probe, { once: true });
     form.addEventListener('pointerdown', probe, { once: true });
