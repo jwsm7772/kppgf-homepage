@@ -9,7 +9,28 @@
 <meta property="og:title" content="(사)대한프로파크골프연맹 | KPPGF" />
 <meta property="og:description" content="대한민국 파크골프의 공정한 프로화와 표준 경기규정 정립. 공식 규정집과 3초 룰·벌타 사전." />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="(사)대한프로파크골프연맹 | KPPGF" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://kppgf.org/" />
+<meta property="og:image" content="https://kppgf.org/assets/img/og_kppgf.png" />
+<meta property="og:image:secure_url" content="https://kppgf.org/assets/img/og_kppgf.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="(사)대한프로파크골프연맹 KPPGF 공식 홈페이지" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="(사)대한프로파크골프연맹 | KPPGF" />
+<meta name="twitter:description" content="대한민국 파크골프의 공정한 프로화와 표준 경기규정 정립. 공식 규정집과 3초 룰·벌타 사전." />
+<meta name="twitter:image" content="https://kppgf.org/assets/img/og_kppgf.png" />
 <link rel="icon" type="image/png" href="assets/img/kppgf_seal.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png" />
+<!-- 홈 화면 앱(PWA) -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="KPPGF" />
 <script>document.documentElement.classList.add('js');</script>
 <style>
 /* ==========================================================================
@@ -543,6 +564,55 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
 .feat__ck{width:20px;height:20px;border-radius:50%;background:#EDF6F1;color:var(--forest-2);display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:3px;flex:none}
 .feat b{display:block;font-size:14px;letter-spacing:-.02em;margin-bottom:4px}
 .feat p{font-size:12.4px;line-height:1.75;color:var(--muted-2)}
+
+/* ============================ APP INSTALL (PWA) ============================ */
+.topbar__inst{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;border:1px solid rgba(232,217,188,.40);background:rgba(232,217,188,.10);color:#F0E4CC;font-size:10.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:.18s}
+.topbar__inst:hover{border-color:rgba(232,217,188,.75);background:rgba(232,217,188,.20);color:#fff}
+.footer__adm{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap}
+.inst-link{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(200,168,108,.42);background:rgba(200,168,108,.10);color:#E8D9BC;font-size:11.5px;font-weight:600;letter-spacing:-.01em;transition:.2s}
+.inst-link:hover{color:#fff;border-color:rgba(232,217,188,.82);background:rgba(200,168,108,.20)}
+.footer__bot .inst-link{height:28px}
+.mnav__inst{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid rgba(181,141,61,.42);background:rgba(181,141,61,.08);color:#8A6A2A;font-size:14px;font-weight:600;letter-spacing:-.02em}
+.mnav__inst:hover{background:rgba(181,141,61,.16);color:#6E5320}
+html[data-standalone="true"] [data-install-open]{display:none !important}
+
+.inst{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:22px 16px}
+.inst[hidden]{display:none}
+.inst__bd{position:absolute;inset:0;background:rgba(7,22,16,.60);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:instFade .18s ease}
+.inst__dlg{position:relative;width:min(440px,100%);max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:0 40px 90px -34px rgba(6,26,20,.72);animation:instUp .22s cubic-bezier(.2,.7,.3,1)}
+.inst__hd{position:relative;display:flex;align-items:center;gap:13px;padding:20px 20px 16px;background:linear-gradient(140deg,#0E4D3A,#093528);color:#fff;border-radius:16px 16px 0 0}
+.inst__hd img{width:52px;height:52px;border-radius:12px;flex:none;box-shadow:0 8px 18px -10px rgba(0,0,0,.7)}
+.inst__ey{display:block;font-size:9px;letter-spacing:.2em;color:#CDE6D8;font-weight:700}
+.inst__hd h3{margin:3px 0 0;font-size:17px;letter-spacing:-.03em;color:#fff;line-height:1.4}
+.inst__x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;color:#DDEBE3;background:rgba(255,255,255,.10);display:grid;place-items:center;line-height:1}
+.inst__x:hover{background:rgba(255,255,255,.20);color:#fff}
+.inst__body{padding:18px 20px 20px}
+.inst__lede{margin:0 0 14px;font-size:12.8px;line-height:1.75;color:var(--muted)}
+.inst__lede b{color:var(--forest);font-weight:700}
+.inst__go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-bottom:14px;border-radius:10px;background:linear-gradient(120deg,#146B4F,#0B4433);color:#fff;font-size:14px;font-weight:700;letter-spacing:-.02em;box-shadow:0 16px 28px -18px rgba(14,77,58,.85)}
+.inst__go:hover{filter:brightness(1.08)}
+.inst__tabs{display:flex;gap:6px;padding:4px;background:var(--sage);border-radius:10px;margin-bottom:14px}
+.inst__tabs button{flex:1;height:34px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted);transition:.18s}
+.inst__tabs button.is-on{background:#fff;color:var(--forest);box-shadow:0 2px 8px -4px rgba(12,46,35,.45)}
+.inst__steps{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.inst__steps li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:12.8px;line-height:1.7;color:var(--ink)}
+.inst__steps .n{width:22px;height:22px;border-radius:50%;background:#EDF6F1;color:var(--forest-2);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.inst__steps b{color:var(--forest);font-weight:700}
+.inst__steps em{font-style:normal;background:var(--sage);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11.8px;white-space:nowrap}
+.inst__note{margin:14px 0 0;padding:11px 12px;border-radius:8px;background:var(--mist);border:1px solid var(--line);font-size:11.6px;line-height:1.7;color:var(--muted-2)}
+.inst__note b{color:var(--forest);font-weight:700}
+.inst-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:140;padding:11px 18px;border-radius:999px;background:rgba(9,53,40,.96);color:#EAF6EF;font-size:12.5px;font-weight:600;box-shadow:0 18px 40px -20px rgba(0,0,0,.75);opacity:0;pointer-events:none;transition:.26s}
+.inst-toast.is-on{opacity:1;transform:translate(-50%,0)}
+@keyframes instFade{from{opacity:0}to{opacity:1}}
+@keyframes instUp{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes instSheet{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@media (max-width:560px){
+  .inst{align-items:end;padding:0}
+  .inst__dlg{width:100%;max-height:90dvh;border-radius:16px 16px 0 0;animation:instSheet .26s cubic-bezier(.2,.7,.3,1)}
+  .inst__hd{border-radius:16px 16px 0 0;padding:18px 18px 15px;padding-right:48px}
+  .inst__body{padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
+  .footer__adm{width:100%;justify-content:space-between}
+}
 
 /* ============================ FOOTER ============================ */
 .footer{background:linear-gradient(180deg,#0B4433 0%,#093528 100%);color:rgba(255,255,255,.64);padding:52px 0 28px}
@@ -1799,6 +1869,8 @@ body.lsc-lock{overflow:hidden}
     <div class="wrap topbar__in">
       <p class="topbar__note"><span class="dot"></span><b>대구광역시 사단법인 설립 추진</b><span class="long">&nbsp;·&nbsp;영남일보 후원 · 상호 협력</span></p>
       <div class="topbar__right">
+        <button type="button" class="topbar__inst" data-install-open aria-haspopup="dialog" aria-controls="instModal">📱 앱 설치</button>
+        <span class="topbar__sep"></span>
         <a class="topbar__link" href="https://kppgf.org">kppgf.org</a>
         <span class="topbar__sep"></span>
         <div id="authSlot"></div>
@@ -1839,6 +1911,7 @@ body.lsc-lock{overflow:hidden}
   <a href="#championship">전국대회 <span>CHAMPIONSHIP</span></a>
   <a href="#notices">대회 및 공지 <span>NOTICE</span></a>
   <a class="btn btn--solid" href="#rules">규정집 열람 <span class="btn__ico">→</span></a>
+  <button type="button" class="mnav__inst" data-install-open aria-haspopup="dialog" aria-controls="instModal">📱 앱처럼 바탕화면에 추가</button>
   <div id="mobileAuth"></div>
 </div>
 
@@ -2597,12 +2670,56 @@ body.lsc-lock{overflow:hidden}
       <span>© 2026 (사)대한프로파크골프연맹 KPPGF. All rights reserved.</span>
       <span><b>대구광역시 사단법인 설립 추진</b> · <span data-edit-key="kppgf.footer.note">영남일보 후원 · 상호 협력</span></span>
       <span class="footer__adm">
+        <button type="button" class="inst-link" data-install-open aria-haspopup="dialog" aria-controls="instModal"><span aria-hidden="true">📱</span> 앱처럼 바탕화면에 추가</button>
         <button type="button" class="adm-link" id="adminOpen" title="관리자 콘솔 열기 (비밀번호 필요)">관리자 로그인</button>
       </span>
       <a class="footer__domain" href="https://kppgf.org">kppgf.org</a>
     </div>
   </div>
 </footer>
+
+<!-- ===================== APP INSTALL (PWA) ===================== -->
+<div class="inst" id="instModal" hidden>
+  <div class="inst__bd" data-inst-close></div>
+  <div class="inst__dlg" role="dialog" aria-modal="true" aria-labelledby="instTitle" aria-describedby="instLede">
+    <div class="inst__hd">
+      <img src="assets/img/apple-touch-icon.png" alt="" width="52" height="52" />
+      <div>
+        <span class="inst__ey">KPPGF · HOME SCREEN APP</span>
+        <h3 id="instTitle">바탕화면에 앱처럼 추가</h3>
+      </div>
+      <button type="button" class="inst__x" data-inst-close aria-label="닫기">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="inst__body">
+      <p class="inst__lede" id="instLede">연맹 홈페이지를 <b>바탕화면 아이콘</b>으로 만들어 두면 주소창 없이 앱처럼 바로 열립니다. 아래 안내를 따라 한 번만 설정해 두시면 됩니다.</p>
+      <button type="button" class="inst__go" id="instGo" hidden><span aria-hidden="true">⬇</span> 지금 설치하기</button>
+      <div class="inst__tabs" role="tablist" aria-label="사용하는 기기 선택">
+        <button type="button" role="tab" id="instTabAndroid" data-inst-os="android" aria-controls="instPaneAndroid" aria-selected="true" class="is-on">안드로이드</button>
+        <button type="button" role="tab" id="instTabIos" data-inst-os="ios" aria-controls="instPaneIos" aria-selected="false">아이폰</button>
+      </div>
+      <div class="inst__pane" id="instPaneAndroid" data-inst-pane="android" role="tabpanel" aria-labelledby="instTabAndroid">
+        <ol class="inst__steps">
+          <li><span class="n">1</span><div><b>크롬</b> 또는 <b>삼성 인터넷</b>에서 <em>kppgf.org</em>를 엽니다.</div></li>
+          <li><span class="n">2</span><div>크롬은 오른쪽 위 <b>⋮</b>, 삼성 인터넷은 오른쪽 아래 <b>≡</b>를 누릅니다.</div></li>
+          <li><span class="n">3</span><div><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르고 <b>추가</b>를 선택합니다.</div></li>
+          <li><span class="n">4</span><div>바탕화면에 생긴 <b>KPPGF</b> 아이콘을 누르면 앱처럼 바로 열립니다.</div></li>
+        </ol>
+      </div>
+      <div class="inst__pane" id="instPaneIos" data-inst-pane="ios" role="tabpanel" aria-labelledby="instTabIos" hidden>
+        <ol class="inst__steps">
+          <li><span class="n">1</span><div><b>사파리</b>에서 <em>kppgf.org</em>를 엽니다.</div></li>
+          <li><span class="n">2</span><div>화면 아래 가운데의 <b>공유</b> 버튼(□↑)을 누릅니다.</div></li>
+          <li><span class="n">3</span><div>목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.</div></li>
+          <li><span class="n">4</span><div>오른쪽 위 <b>추가</b>를 누르면 바탕화면에 <b>KPPGF</b> 아이콘이 생깁니다.</div></li>
+        </ol>
+      </div>
+      <p class="inst__note"><b>카카오톡·네이버 앱 안에서 열었다면</b> 설치 메뉴가 보이지 않습니다. 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>로 크롬·사파리에서 다시 열어 주세요.</p>
+    </div>
+  </div>
+</div>
+<div class="inst-toast" id="instToast" role="status" aria-live="polite"></div>
 
 <!-- ===================== BGM PLAYER ===================== -->
 <div class="saga is-min" id="sagaPlayer">
@@ -7726,6 +7843,132 @@ body.lsc-lock{overflow:hidden}
   var q = document.getElementById('quickRuleLink');
   var tab = document.getElementById('tabQuick');
   if (q && tab) q.addEventListener('click', function(){ setTimeout(function(){ tab.click(); }, 0); });
+})();
+</script>
+<script>
+/* 홈 화면 앱(PWA) — 설치 안내 모달 · beforeinstallprompt · 서비스 워커 */
+(function(){
+  var doc = document.documentElement;
+  var standalone = false;
+  try{
+    standalone = window.matchMedia('(display-mode: standalone)').matches ||
+                 window.matchMedia('(display-mode: fullscreen)').matches ||
+                 window.navigator.standalone === true;
+  }catch(e){}
+  if (standalone) doc.setAttribute('data-standalone','true');
+
+  var modal = document.getElementById('instModal');
+  var go = document.getElementById('instGo');
+  var toast = document.getElementById('instToast');
+  if (modal){ setupModal(); }
+  registerSW();
+
+  function registerSW(){
+    if (!('serviceWorker' in navigator)) return;
+    if (!/^https?:$/.test(location.protocol)) return;   // file:// 미리보기에서는 건너뜀
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+
+  function setupModal(){
+    var dlg = modal.querySelector('.inst__dlg');
+    var tabs = modal.querySelectorAll('[data-inst-os]');
+    var panes = modal.querySelectorAll('[data-inst-pane]');
+    var deferred = null, lastFocus = null, installed = false;
+
+    function isIOS(){
+      var ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    function selectOS(os){
+      for (var i = 0; i < tabs.length; i++){
+        var on = tabs[i].getAttribute('data-inst-os') === os;
+        tabs[i].classList.toggle('is-on', on);
+        tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      for (var j = 0; j < panes.length; j++){
+        panes[j].hidden = panes[j].getAttribute('data-inst-pane') !== os;
+      }
+    }
+    function open(trigger){
+      if (doc.getAttribute('data-standalone') === 'true'){
+        showToast('이미 바탕화면 앱으로 열려 있습니다.');
+        return;
+      }
+      // 모바일 메뉴에서 열었으면 메뉴는 먼저 닫는다
+      var mnav = document.getElementById('mobileNav');
+      var menuBtn = document.getElementById('menuBtn');
+      if (mnav && mnav.classList.contains('open')){
+        mnav.classList.remove('open');
+        if (menuBtn){ menuBtn.setAttribute('aria-expanded','false'); menuBtn.setAttribute('aria-label','메뉴 열기'); }
+      }
+      lastFocus = trigger || document.activeElement;
+      modal.hidden = false;
+      doc.style.overflow = 'hidden';
+      selectOS(isIOS() ? 'ios' : 'android');
+      var first = modal.querySelector('.inst__x');
+      if (first) first.focus();
+    }
+    function close(){
+      if (modal.hidden) return;
+      modal.hidden = true;
+      doc.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      lastFocus = null;
+    }
+    function showToast(msg){
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-on');
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(function(){ toast.classList.remove('is-on'); }, 2800);
+    }
+
+    document.addEventListener('click', function(e){
+      var opener = e.target.closest ? e.target.closest('[data-install-open]') : null;
+      if (opener){ e.preventDefault(); open(opener); return; }
+      if (e.target.closest && e.target.closest('[data-inst-close]')){ e.preventDefault(); close(); }
+    });
+    for (var t = 0; t < tabs.length; t++){
+      tabs[t].addEventListener('click', function(){ selectOS(this.getAttribute('data-inst-os')); });
+    }
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab' && !modal.hidden && dlg){
+        var f = dlg.querySelectorAll('button, [href], input, select, textarea');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+
+    window.addEventListener('beforeinstallprompt', function(e){
+      e.preventDefault();
+      deferred = e;
+      if (go && !installed) go.hidden = false;
+    });
+    if (go){
+      go.addEventListener('click', function(){
+        if (!deferred){ showToast('브라우저 메뉴에서 홈 화면에 추가를 선택해 주세요.'); return; }
+        var ev = deferred;
+        deferred = null;
+        go.hidden = true;
+        ev.prompt();
+        ev.userChoice.then(function(res){
+          if (res && res.outcome === 'accepted'){ close(); showToast('바탕화면에 KPPGF 앱을 추가했습니다.'); }
+          else { showToast('설치는 브라우저 메뉴에서 언제든 할 수 있습니다.'); }
+        }).catch(function(){});
+      });
+    }
+    window.addEventListener('appinstalled', function(){
+      installed = true;
+      if (go) go.hidden = true;
+      close();
+      showToast('바탕화면에 KPPGF 앱을 추가했습니다.');
+    });
+  }
 })();
 </script>
 </body>
