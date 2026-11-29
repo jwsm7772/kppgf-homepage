@@ -518,21 +518,23 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
 .flow__dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--forest-3);margin-bottom:9px}
 .flow__step b{display:block;font-size:13.5px;letter-spacing:-.02em;line-height:1.45}
 .flow__step p{margin-top:5px;font-size:11.5px;line-height:1.65;color:var(--muted-2)}
-.champ-cta{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;column-gap:34px;row-gap:20px;margin-top:30px;padding:32px 34px 30px;border-radius:10px;background:linear-gradient(135deg,var(--forest-deep),var(--forest));color:#fff;box-shadow:var(--sh-2);position:relative;overflow:hidden}
+/* 배너 3단: [좌측 텍스트 445px] [남는 빈 공간 1fr — 엠블럼을 이 칸의 정중앙에] [우측 버튼 240px]
+   → (글자 끝~엠블럼) 과 (엠블럼~버튼) 이 같아지고, 445px에서는 설명 가장 긴 줄이 칸 폭을 거의 꽉 채워 두 간격이 1px 안에서 맞음 */
+.champ-cta{display:grid;grid-template-columns:minmax(0,445px) minmax(160px,1fr) 240px;align-items:end;column-gap:0;row-gap:20px;margin-top:30px;padding:32px 34px 30px;border-radius:10px;background:linear-gradient(135deg,var(--forest-deep),var(--forest));color:#fff;box-shadow:var(--sh-2);position:relative;overflow:hidden}
 .champ-cta::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,255,255,.09);pointer-events:none}
 .champ-cta__txt{min-width:0;position:relative}
 .champ-cta__kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;color:var(--gold-2);font-weight:700;text-transform:uppercase;margin-bottom:10px}
-.champ-cta b{display:block;font-size:21px;letter-spacing:-.025em;line-height:1.42;color:#fff}
+.champ-cta b{display:block;font-size:21px;letter-spacing:-.025em;line-height:1.42;color:#fff;text-wrap:balance}
 .champ-cta p{margin-top:9px;font-size:12.5px;line-height:1.85;color:rgba(255,255,255,.72)}
-.champ-cta__mark{align-self:center;justify-self:center;position:relative;line-height:0;padding:0 2px}
+/* margin-right .5px = 글자 줄이 칸 오른쪽 끝에 남기는 0.5px를 보정해 보이는 좌우 간격을 맞춤 */
+.champ-cta__mark{align-self:center;justify-self:center;position:relative;line-height:0;padding:0 2px;min-width:128px;margin:0 .5px 0 0}
 .champ-cta__mark img{display:block;width:128px;height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.32))}
-.champ-cta__act{display:flex;flex-direction:column;align-items:stretch;gap:9px;position:relative;transform:translateY(6px)}
+.champ-cta__act{display:flex;flex-direction:column;align-items:stretch;justify-self:end;gap:9px;position:relative;transform:translateY(6px);max-width:240px;width:100%}
 .champ-cta__btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#F4F6F3;color:var(--forest-deep);font-size:12px;font-weight:700;line-height:1.4;letter-spacing:-.01em;padding:11px 14px;border-radius:9px;white-space:nowrap;text-align:center;transition:.2s;position:relative}
 .champ-cta__btn:hover{background:var(--gold-3);transform:translateY(-1px)}
 .champ-cta__btn i{font-style:normal;font-size:11.5px}
 .champ-cta__url{font-size:10.5px;letter-spacing:.02em;color:rgba(255,255,255,.5);text-align:center;white-space:nowrap}
-@media(max-width:1080px){.champ-cta__br{display:none}}
-@media(max-width:860px){.champ-cta{grid-template-columns:minmax(0,1fr);row-gap:0;padding:24px 22px}.champ-cta__mark{grid-column:1;margin:20px auto 4px;padding:0}.champ-cta__mark img{width:112px}.champ-cta__act{grid-column:1;transform:none;width:100%;max-width:320px;margin:16px auto 0}.champ-cta__btn{width:100%}.champ-cta__br{display:none}}
+@media(max-width:1080px){.champ-cta{grid-template-columns:minmax(0,1fr);row-gap:0;padding:26px 24px}.champ-cta__mark{grid-column:1;justify-self:center;margin:20px auto 4px;padding:0;min-width:0}.champ-cta__mark img{width:116px}.champ-cta__act{grid-column:1;justify-self:center;transform:none;width:100%;max-width:320px;margin:16px auto 0}.champ-cta__btn{width:100%}}
 .feat-list{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line-2)}
 .feat{display:grid;grid-template-columns:20px 1fr;gap:11px;padding:16px 0;border-bottom:1px solid var(--line)}
 .feat__ck{width:20px;height:20px;border-radius:50%;background:#EDF6F1;color:var(--forest-2);display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:3px;flex:none}
@@ -1089,8 +1091,6 @@ body.adm-mode .saga__bubble{display:none !important}
 .adm-ok:disabled{opacity:.65}
 .adm-cancel{border:1px solid rgba(12,46,35,.16);background:#fff;color:var(--forest)}
 .adm-cancel:hover{background:#F1F7F3}
-.adm-tip{margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(12,46,35,.12);font-size:10.8px;line-height:1.7;color:#7A8C81}
-.adm-tip code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--bronze);background:rgba(181,141,61,.16);padding:1px 5px;border-radius:4px}
 
 .adm-bar{
   position:fixed;left:50%;bottom:18px;z-index:210;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
@@ -2424,10 +2424,10 @@ body.lsc-lock{overflow:hidden}
       <div class="champ-cta__txt">
         <span class="champ-cta__kicker">KRONOS · Official Operation Partner</span>
         <b>스마트 전자 스코어링은 크로노스 시스템으로 운영됩니다</b>
-        <p>연맹 공식 전국대회·경기 운영과 스코어링 시스템은 공인구 인증 업체 크로노스가 총괄 대행합니다.<br class="champ-cta__br" /> 선수 등록부터 홀별 기록, 규정집 제20조 백카운트 순위 확정까지 크로노스 스마트 스코어링에서 이어집니다.</p>
+        <p>연맹 공식 전국대회·경기 운영과 스코어링 시스템은 공인구 인증 업체 크로노스가 총괄 대행합니다. 선수 등록부터 홀별 기록, 규정집 제20조 백카운트 순위 확정까지 크로노스 스마트 스코어링에서 이어집니다.</p>
       </div>
       <div class="champ-cta__mark">
-        <img src="assets/img/kronos_winged_k_gold.png" alt="KRONOS 날개 달린 K 공식 엠블럼" width="512" height="357" />
+        <img src="assets/img/kronos_winged_k_gold.png" alt="KRONOS 날개 달린 K 공식 엠블럼" width="560" height="397" />
       </div>
       <div class="champ-cta__act">
         <a class="champ-cta__btn" href="https://kronosparkgolf.com/#scoring" target="_blank" rel="noopener"><span>크로노스 스마트 스코어링</span><span>바로가기 <i aria-hidden="true">↗</i></span></a>
@@ -2978,16 +2978,15 @@ body.lsc-lock{overflow:hidden}
     <button class="adm-x" id="admClose" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="adm-modal__bd">
-    <p>대표자 마스터 또는 직원용 비밀번호를 입력하세요. 입력한 비밀번호에 따라 권한이 자동으로 나뉩니다.</p>
+    <p>대표자 마스터 또는 관리자 비밀번호를 입력하세요. 입력한 비밀번호에 따라 권한이 자동으로 나뉩니다.</p>
     <form id="admPwForm" novalidate>
-      <input id="admPw" type="password" autocomplete="current-password" placeholder="대표자 마스터 또는 직원용 비밀번호" aria-label="관리자 비밀번호" />
+      <input id="admPw" type="password" autocomplete="current-password" placeholder="대표자 마스터 또는 관리자 비밀번호" aria-label="관리자 비밀번호" />
       <p class="adm-err" id="admErr"></p>
       <div class="adm-actions">
         <button type="button" class="adm-cancel" id="admPwCancel">취소</button>
         <button type="submit" class="adm-ok" id="admPwOk">로그인</button>
       </div>
     </form>
-    <p class="adm-tip">초기 비밀번호 — 대표자 마스터 <code>kronos2026</code> · 직원용 실무 <code>staff2026</code>. 정식 오픈 전 꼭 바꿔 주세요. 비밀번호는 마스터 콘솔의 [비밀번호 변경]에서 바꿀 수 있습니다.</p>
   </div>
 </div>
 <div class="adm-bar" id="admBar" role="status" aria-hidden="true">
@@ -3303,9 +3302,32 @@ body.lsc-lock{overflow:hidden}
   var qpMore = document.getElementById('qpMore');
   var qpFeatured = document.getElementById('qpFeatured');
 
-  var CHIPS = ['전체','티샷','OB','해저드','벙커','백카운트','동타','분실구','마크','벌타','실격','스코어카드'];
+  var CHIPS = ['전체','티샷','OB','해저드','벙커','동타 시 백카운트','분실구','마크','벌타','실격','스코어카드'];
+  /* 버튼 하나가 여러 낱말을 함께 찾는 경우 (동타 = 백카운트이므로 한 버튼으로 통합) */
+  var CHIP_TERMS = {'동타 시 백카운트':['동타','백카운트']};
   var qpQuery = '';
+  var qpTerms = [];
   var qpShown = 12;
+
+  function qpTermList(){
+    var t = (qpTerms && qpTerms.length) ? qpTerms : (qpQuery ? [qpQuery] : []);
+    var out = [];
+    for (var i = 0; i < t.length; i++){ var n = norm(t[i]); if (n && out.indexOf(n) < 0) out.push(n); }
+    return out;
+  }
+  function hitQuery(text){
+    var ts = qpTermList();
+    if (!ts.length) return true;
+    var n = norm(text);
+    for (var i = 0; i < ts.length; i++){ if (n.indexOf(ts[i]) >= 0) return true; }
+    return false;
+  }
+  function hitTerm(text){
+    var ts = qpTermList();
+    var n = norm(text);
+    for (var i = 0; i < ts.length; i++){ if (n.indexOf(ts[i]) >= 0) return ts[i]; }
+    return '';
+  }
 
   qpFeatured.innerHTML = FEATURED.map(function(f){
     return '<button type="button" class="qf" data-ref="' + f.ref + '">' +
@@ -3318,11 +3340,14 @@ body.lsc-lock{overflow:hidden}
   });
 
   qpChips.innerHTML = CHIPS.map(function(c,i){
-    return '<button type="button" class="chip" data-q="' + (i === 0 ? '' : esc(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    var label = (i === 0 ? '전체' : c);
+    var terms = i === 0 ? '' : (CHIP_TERMS[c] || [c]).join('|');
+    return '<button type="button" class="chip" data-q="' + (i === 0 ? '' : esc(c)) + '" data-terms="' + esc(terms) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(label) + '</button>';
   }).join('');
   Array.prototype.forEach.call(qpChips.querySelectorAll('.chip'), function(ch){
     ch.addEventListener('click', function(){
       qpQuery = ch.getAttribute('data-q') || '';
+      qpTerms = ch.getAttribute('data-terms') ? ch.getAttribute('data-terms').split('|') : [];
       qpInput.value = qpQuery;
       qpClear.classList.toggle('on', !!qpQuery);
       Array.prototype.forEach.call(qpChips.querySelectorAll('.chip'), function(o){
@@ -3334,10 +3359,9 @@ body.lsc-lock{overflow:hidden}
   });
 
   function quickMatches(){
-    var q = norm(qpQuery);
-    if (!q) return PEN_ITEMS;
+    if (!qpQuery) return PEN_ITEMS;
     return PEN_ITEMS.filter(function(it){
-      return norm(it.q + ' ' + it.group + ' ' + it.pen).indexOf(q) >= 0;
+      return hitQuery(it.q + ' ' + it.group + ' ' + it.pen);
     });
   }
 
@@ -3346,9 +3370,8 @@ body.lsc-lock{overflow:hidden}
   var qpListTitle = document.getElementById('qpListTitle');
 
   function featMatches(){
-    var q = norm(qpQuery);
-    if (!q) return [];
-    return FEATURED.filter(function(f){ return norm(f.q + ' ' + f.a + ' ' + f.tag).indexOf(q) >= 0; });
+    if (!qpQuery) return [];
+    return FEATURED.filter(function(f){ return hitQuery(f.q + ' ' + f.a + ' ' + f.tag); });
   }
 
   function renderQuick(){
@@ -3382,7 +3405,7 @@ body.lsc-lock{overflow:hidden}
     var slice = list.slice(0, qpShown);
     qpItems.innerHTML = slice.map(function(it){
       return '<button type="button" class="qp-item" data-ref="' + it.ref + '">' +
-        '<span><span class="qp-item__g">' + esc(it.group) + '</span>' + hl(it.q, norm(qpQuery)) + '</span>' +
+        '<span><span class="qp-item__g">' + esc(it.group) + '</span>' + hl(it.q, hitTerm(it.q)) + '</span>' +
         '<span class="pen ' + penClass(it.pen) + '">' + esc(it.pen) + '</span></button>';
     }).join('');
     Array.prototype.forEach.call(qpItems.querySelectorAll('.qp-item'), function(b){
@@ -3394,13 +3417,14 @@ body.lsc-lock{overflow:hidden}
 
   qpInput.addEventListener('input', function(){
     qpQuery = qpInput.value;
+    qpTerms = [];
     qpClear.classList.toggle('on', !!qpQuery);
     Array.prototype.forEach.call(qpChips.querySelectorAll('.chip'), function(o){ o.setAttribute('aria-pressed','false'); });
     qpShown = 12;
     renderQuick();
   });
   qpClear.addEventListener('click', function(){
-    qpInput.value = ''; qpQuery = ''; qpClear.classList.remove('on');
+    qpInput.value = ''; qpQuery = ''; qpTerms = []; qpClear.classList.remove('on');
     var first = qpChips.querySelector('.chip'); if (first) first.setAttribute('aria-pressed','true');
     renderQuick(); qpInput.focus();
   });
@@ -3793,8 +3817,8 @@ body.lsc-lock{overflow:hidden}
   var CONTENT_LS = 'kppgf_site_content_v1';
   var MEMBERS_LS = 'kppgf_members_v1';
   var SESSION_LS = 'kppgf_session_v1';
-  var ADMIN_HASH = 'c346abf19084434f630daae00f264ac11ad2062ec86b6d112b4994e5e4dc1484'; /* sha256('kronos2026') · 대표자 마스터 */
-  var STAFF_HASH = '7448477c642e607e214fc8f12e1e68389c59f142459fea8c074b324acb553100'; /* sha256('staff2026') · 직원용 실무 (DB 미설치 시 이 브라우저에서만) */
+  var ADMIN_HASH = 'c346abf19084434f630daae00f264ac11ad2062ec86b6d112b4994e5e4dc1484'; /* 대표자 마스터 비밀번호의 sha256 (값은 화면·소스에 노출하지 않습니다) */
+  var STAFF_HASH = '7448477c642e607e214fc8f12e1e68389c59f142459fea8c074b324acb553100'; /* 직원용 실무 비밀번호의 sha256 (DB 미설치 시 이 브라우저에서만) */
   var TIMEOUT = 9000;
 
   var $ = function(s, c){ return (c || document).querySelector(s); };
