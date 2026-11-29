@@ -529,7 +529,10 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-
 /* margin-right .5px = 글자 줄이 칸 오른쪽 끝에 남기는 0.5px를 보정해 보이는 좌우 간격을 맞춤 */
 .champ-cta__mark{align-self:center;justify-self:center;position:relative;line-height:0;padding:0 2px;min-width:128px;margin:0 .5px 0 0}
 .champ-cta__mark img{display:block;width:128px;height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.32))}
-.champ-cta__act{display:flex;flex-direction:column;align-items:stretch;justify-self:end;gap:9px;position:relative;transform:translateY(6px);max-width:240px;width:100%}
+/* 우측 버튼·주소 묶음의 세로 위치: align-items:end 가 묶음 아랫변을 배너 안쪽 아래(padding 30px)에 붙이면
+   주소 줄(kronosparkgolf.com/#scoring) 베이스라인이 좌측 설명 마지막 줄과 DPR2 0.08px 로 일치함.
+   DPR1 은 줄 높이(23.125px) 반올림으로 +1.08px 어긋나므로 -0.5px 만 보정해 두 배율 모두 0.6px 이내로 맞춤 */
+.champ-cta__act{display:flex;flex-direction:column;align-items:stretch;justify-self:end;gap:9px;position:relative;transform:translateY(-.5px);max-width:240px;width:100%}
 .champ-cta__btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#F4F6F3;color:var(--forest-deep);font-size:12px;font-weight:700;line-height:1.4;letter-spacing:-.01em;padding:11px 14px;border-radius:9px;white-space:nowrap;text-align:center;transition:.2s;position:relative}
 .champ-cta__btn:hover{background:var(--gold-3);transform:translateY(-1px)}
 .champ-cta__btn i{font-style:normal;font-size:11.5px}
