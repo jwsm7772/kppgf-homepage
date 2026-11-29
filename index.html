@@ -2488,7 +2488,7 @@ body.lsc-lock{overflow:hidden}
         <span class="eyebrow">고객지원</span>
         <h2>연맹 문의하기</h2>
       </div>
-      <p>연맹 설립·회원·자격·대회에 대해 궁금한 점을 남겨 주세요. 접수된 문의는 관리자가 확인한 뒤 답변을 등록합니다.</p>
+      <p>전국대회 대행·회원·자격·대회에 대해 궁금한 점을 남겨 주세요. 접수된 문의는 관리자가 확인한 뒤 답변을 등록합니다.</p>
     </div>
 
     <div class="inq rv">
@@ -7040,7 +7040,7 @@ body.lsc-lock{overflow:hidden}
   'use strict';
 
   var LS = 'kppgf_inquiries_v1';
-  var CATS = ['연맹 설립·인가', '회원·가입', '자격·아카데미', '대회·일정', '홈페이지 이용', '기타'];
+  var CATS = ['전국대회 대행 문의', '회원·가입', '자격·아카데미', '대회·일정', '홈페이지 이용', '기타'];
   var TITLE_MAX = 200, BODY_MAX = 4000;
 
   var $ = function(s, c){ return (c || document).querySelector(s); };
@@ -7417,7 +7417,7 @@ body.lsc-lock{overflow:hidden}
               '<p class="mp-inq__q">' + esc(it.content) + '</p>' + ans +
             '</div></div>';
         }).join('') + '</div>'
-      : '<p class="mp-inq__empty">아직 남긴 문의가 없습니다. 연맹 설립·회원·자격·대회에 대해 궁금한 점을 문의해 주세요.</p>';
+      : '<p class="mp-inq__empty">아직 남긴 문의가 없습니다. 전국대회 대행·회원·자격·대회에 대해 궁금한 점을 문의해 주세요.</p>';
 
     var foot = '<button type="button" class="mp-inq__go" id="mpInqGo">연맹에 문의하기</button>' +
       (source === 'local' ? '<p class="mp-inq__wait" style="text-align:left;margin-top:9px">지금은 연맹 문의 서버에 연결되지 않아 이 브라우저에 보관된 문의만 표시됩니다.</p>' : '');
