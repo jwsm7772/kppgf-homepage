@@ -12,8 +12,8 @@
 <meta property="og:site_name" content="(사)대한프로파크골프연맹 | KPPGF" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://kppgf.org/" />
-<meta property="og:image" content="https://kppgf.org/assets/img/og_kppgf.png" />
-<meta property="og:image:secure_url" content="https://kppgf.org/assets/img/og_kppgf.png" />
+<meta property="og:image" content="https://kppgf.org/assets/img/og_kppgf.png?v=2" />
+<meta property="og:image:secure_url" content="https://kppgf.org/assets/img/og_kppgf.png?v=2" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="(사)대한프로파크골프연맹 | KPPGF" />
 <meta name="twitter:description" content="대한민국 파크골프의 공정한 프로화와 표준 경기규정 정립. 공식 규정집과 3초 룰·벌타 사전." />
-<meta name="twitter:image" content="https://kppgf.org/assets/img/og_kppgf.png" />
+<meta name="twitter:image" content="https://kppgf.org/assets/img/og_kppgf.png?v=2" />
 <link rel="icon" type="image/png" href="assets/img/kppgf_seal.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png" />
 <!-- 홈 화면 앱(PWA) -->
@@ -587,6 +587,15 @@ html[data-standalone="true"] [data-install-open]{display:none !important}
 .inst__x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;color:#DDEBE3;background:rgba(255,255,255,.10);display:grid;place-items:center;line-height:1}
 .inst__x:hover{background:rgba(255,255,255,.20);color:#fff}
 .inst__body{padding:18px 20px 20px}
+.inst__warn{display:flex;align-items:flex-start;gap:10px;margin:0 0 13px;padding:12px 13px;border-radius:10px;background:linear-gradient(180deg,#FFF7E4,#FFEDCE);border:1px solid #F0C873;border-left:4px solid #E08A0B;box-shadow:0 8px 18px -15px rgba(146,92,4,.70)}
+.inst__warn__ic{flex:none;font-size:18px;line-height:1.1}
+.inst__warn__bd{min-width:0}
+.inst__warn__t{display:block;margin-bottom:4px;font-size:13.2px;font-weight:800;color:#8A4A00;letter-spacing:-.02em}
+.inst__warn p{margin:0;font-size:12.5px;line-height:1.7;color:#6B4310;letter-spacing:-.01em;word-break:keep-all}
+.inst__warn p b{color:#8A4A00;font-weight:700}
+.inst__warn p em{font-style:normal;font-weight:700;color:#8A4A00}
+.inst__warn p .nb{white-space:nowrap}
+.inst__warn p.inst__warn__sub{margin-top:3px;font-size:11.4px;color:#8A6A3A}
 .inst__lede{margin:0 0 14px;font-size:12.8px;line-height:1.75;color:var(--muted)}
 .inst__lede b{color:var(--forest);font-weight:700}
 .inst__go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-bottom:14px;border-radius:10px;background:linear-gradient(120deg,#146B4F,#0B4433);color:#fff;font-size:14px;font-weight:700;letter-spacing:-.02em;box-shadow:0 16px 28px -18px rgba(14,77,58,.85)}
@@ -599,8 +608,6 @@ html[data-standalone="true"] [data-install-open]{display:none !important}
 .inst__steps .n{width:22px;height:22px;border-radius:50%;background:#EDF6F1;color:var(--forest-2);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
 .inst__steps b{color:var(--forest);font-weight:700}
 .inst__steps em{font-style:normal;background:var(--sage);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11.8px;white-space:nowrap}
-.inst__note{margin:14px 0 0;padding:11px 12px;border-radius:8px;background:var(--mist);border:1px solid var(--line);font-size:11.6px;line-height:1.7;color:var(--muted-2)}
-.inst__note b{color:var(--forest);font-weight:700}
 .inst-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:140;padding:11px 18px;border-radius:999px;background:rgba(9,53,40,.96);color:#EAF6EF;font-size:12.5px;font-weight:600;box-shadow:0 18px 40px -20px rgba(0,0,0,.75);opacity:0;pointer-events:none;transition:.26s}
 .inst-toast.is-on{opacity:1;transform:translate(-50%,0)}
 @keyframes instFade{from{opacity:0}to{opacity:1}}
@@ -611,6 +618,10 @@ html[data-standalone="true"] [data-install-open]{display:none !important}
   .inst__dlg{width:100%;max-height:90dvh;border-radius:16px 16px 0 0;animation:instSheet .26s cubic-bezier(.2,.7,.3,1)}
   .inst__hd{border-radius:16px 16px 0 0;padding:18px 18px 15px;padding-right:48px}
   .inst__body{padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
+  .inst__warn{gap:9px;padding:11px 12px;margin-bottom:11px}
+  .inst__warn__t{font-size:12.9px}
+  .inst__warn p{font-size:12px;line-height:1.66}
+  .inst__steps{gap:9px}
   .footer__adm{width:100%;justify-content:space-between}
 }
 
@@ -1568,7 +1579,7 @@ body.adm-edit .adm-bar .adm-edit-only{display:inline-flex;align-items:center;jus
 /* ==========================================================================
    KPPGF · 전국대회 실시간 스코어 · 순위표 (알림마당)
    - 연맹 홈페이지 안에서 크로노스와 같은 실시간 순위를 그대로 봅니다.
-   - 예선 1~48그룹 · 결선 1~24그룹 / 선수 이름을 누르면 1~18홀 타수 펼침
+   - 예선 부문별 1~16그룹 · 결선 부문별 1~8그룹 / 선수 이름을 누르면 1~18홀 타수 펼침
    - 같은 Supabase 공용 함수(kronos_grouping_public_leaderboard ·
      kronos_grouping_public_holes)와 kronos_site_content 의 course_pars 를
      읽으므로 추가 SQL 설치가 필요 없습니다.
@@ -2693,6 +2704,14 @@ body.lsc-lock{overflow:hidden}
       </button>
     </div>
     <div class="inst__body">
+      <div class="inst__warn" role="note">
+        <span class="inst__warn__ic" aria-hidden="true">⚠️</span>
+        <div class="inst__warn__bd">
+          <span class="inst__warn__t">카카오톡에서 여셨나요?</span>
+          <p>카카오톡 안에서는 바탕화면 아이콘 설치가 되지 않습니다. 오른쪽 아래(또는 위) <b>⋮</b> → <b>다른 브라우저로 열기</b>를 누르시거나, <b><span class="nb">삼성 인터넷·크롬</span></b>(아이폰은 사파리)에서 <em>kppgf.org</em>로 접속해 설치해 주세요.</p>
+          <p class="inst__warn__sub">네이버 앱에서 여셨어도 방법은 같습니다.</p>
+        </div>
+      </div>
       <p class="inst__lede" id="instLede">연맹 홈페이지를 <b>바탕화면 아이콘</b>으로 만들어 두면 주소창 없이 앱처럼 바로 열립니다. 아래 안내를 따라 한 번만 설정해 두시면 됩니다.</p>
       <button type="button" class="inst__go" id="instGo" hidden><span aria-hidden="true">⬇</span> 지금 설치하기</button>
       <div class="inst__tabs" role="tablist" aria-label="사용하는 기기 선택">
@@ -2715,7 +2734,6 @@ body.lsc-lock{overflow:hidden}
           <li><span class="n">4</span><div>오른쪽 위 <b>추가</b>를 누르면 바탕화면에 <b>KPPGF</b> 아이콘이 생깁니다.</div></li>
         </ol>
       </div>
-      <p class="inst__note"><b>카카오톡·네이버 앱 안에서 열었다면</b> 설치 메뉴가 보이지 않습니다. 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>로 크롬·사파리에서 다시 열어 주세요.</p>
     </div>
   </div>
 </div>
@@ -3207,7 +3225,7 @@ body.lsc-lock{overflow:hidden}
   <div class="lsc__hd">
     <div>
       <b id="lscTitle">📊 전국대회 실시간 스코어 · 순위표</b>
-      <span class="sub">KPPGF LIVE · 예선 1~48그룹 / 결선 1~24그룹 · 크로노스 공동 운영</span>
+      <span class="sub">KPPGF LIVE · 예선 부문별 1~16그룹 / 결선 부문별 1~8그룹 · 크로노스 공동 운영</span>
     </div>
     <button type="button" class="x" id="lscClose" aria-label="실시간 순위표 닫기">✕</button>
   </div>
@@ -6638,7 +6656,7 @@ body.lsc-lock{overflow:hidden}
        kronos_grouping_public_leaderboard  (공개 ON 인 대회의 순위 목록)
        kronos_grouping_public_holes        (선수 한 명의 1~18홀 상세)
      + kronos_site_content 의 'kronos.tournament.course_pars' (구장별 PAR)
-   - 그룹 번호: (일차-1)*8 + 타임*2 + (C·D ? 2 : 1) → 예선 1~48 · 결선 1~24
+   - 그룹 번호: 부문별 예선 1~16(1·2·3일차 1~8 / 4·5·6일차 9~16) · 결선 1~8 — 타임*2 + (C·D ? 2 : 1)
    - 선수 이름을 누르면 그 행 아래에 1~18홀 타수가 펼쳐집니다.
    ========================================================================== */
 (function(){
@@ -6703,26 +6721,29 @@ body.lsc-lock{overflow:hidden}
   function rpc(name, body){ return request('/rest/v1/rpc/' + name, { method: 'POST', body: body || {} }); }
 
   /* ---------------- 그룹 번호 (크로노스와 같은 식) ---------------- */
+  /* 부문별 그룹 번호 — 예선 1~16그룹(1·2·3일차 1~8 / 4·5·6일차 9~16) · 결선 1~8그룹 */
   function groupNoOf(stage, roundNo, dayLabel, startTime, course){
     var stg = String(stage || '').toLowerCase();
     if (stg !== 'prelim' && stg !== 'final') stg = String(dayLabel || '').indexOf('결선') === 0 ? 'final' : 'prelim';
-    var d = 0;
-    if (stg === 'final') d = Number(roundNo) || 0;
-    if (!d){
-      var m = /(\d+)/.exec(String(dayLabel || ''));
-      d = m ? Number(m[1]) : 0;
-    }
-    if (!d) return 0;
     var t = TIMES.indexOf(String(startTime || '').slice(0, 5));
     if (t < 0){
-      var n = Number(String(startTime || '').replace(/[^0-9]/g, ''));
-      t = (isFinite(n) && n > 0) ? (n < 1200 ? 0 : 2) : 0;
+      var n0 = Number(String(startTime || '').replace(/[^0-9]/g, ''));
+      t = (isFinite(n0) && n0 > 0) ? (n0 < 1200 ? 0 : 2) : 0;
     }
-    return (d - 1) * 8 + t * 2 + (String(course || '').toUpperCase() === 'CD' ? 2 : 1);
+    var c = (String(course || '').toUpperCase() === 'CD' ? 2 : 1);
+    if (stg === 'final') return t * 2 + c;
+    var m = /(\d+)/.exec(String(dayLabel || ''));
+    var d = m ? Number(m[1]) : 0;
+    if (!d) return 0;
+    return (d >= 4 ? 8 : 0) + t * 2 + c;
   }
   function groupLabelOf(r){
+    if (r && r.group_label) return String(r.group_label);
     var n = Number(r && r.group_label_no) || groupNoOf(r && r.stage, r && r.round_no, r && r.day_label, r && r.start_time, r && r.course);
-    return n ? (n + '그룹') : '';
+    if (!n) return '';
+    var dv = String((r && r.division) || '');
+    var pre = dv === '남자부' ? '남자 ' : (dv === '여자부' ? '여자 ' : (dv === '혼성부' ? '혼성 ' : ''));
+    return pre + (String((r && r.stage) || '') === 'final' ? '결선 ' : '') + n + '그룹';
   }
 
   /* ---------------- PAR ---------------- */
@@ -6988,7 +7009,7 @@ body.lsc-lock{overflow:hidden}
     if (!body) return;
     if (!st.on){
       body.innerHTML = '<div class="lsc-empty"><b>지금은 공개 중인 실시간 순위표가 없습니다</b>' +
-        '대회 본부가 실시간 순위 공개를 켜면 이곳에 예선 1~48그룹 · 결선 1~24그룹 순위가 바로 올라옵니다.</div>';
+        '대회 본부가 실시간 순위 공개를 켜면 이곳에 예선 부문별 1~16그룹 · 결선 부문별 1~8그룹 순위가 바로 올라옵니다.</div>';
       return;
     }
     if (!st.rows.length){
