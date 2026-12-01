@@ -412,35 +412,68 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;line-h
 .qnav__item:hover .qnav__ico{transform:translateY(-4px);border-color:#0B7A57;box-shadow:0 18px 28px -18px rgba(10,92,67,.85),inset 0 1px 0 #fff}
 .qnav__item b{display:block;font-size:14px;font-weight:800;letter-spacing:-.028em;white-space:nowrap;color:#0F172A;line-height:20px}
 
-/* ---------- 시즌 스페셜 테마 · 크리스마스 (관리자 ON/OFF · 기본 ON) ---------- */
-.xmas-sprig{display:none;width:22px;height:22px;flex:none;margin-left:-2px;color:#0B7A57}
-.season-xmas .xmas-sprig{display:block}
-.xmas-sprig svg{width:100%;height:100%}
-.season-xmas .site-header{border-bottom-color:rgba(181,141,61,.42)}
-.season-xmas .topbar__note .dot{background:#B5453C;box-shadow:0 0 0 3px rgba(181,69,60,.14)}
-.xmas-badge{display:none;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;width:max-content;
-  padding:6px 16px 6px 12px;border-radius:999px;
-  border:1px solid rgba(230,214,178,.55);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
-  color:#F7EBD2;font-size:11px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+/* ---------- 시즌 스페셜 테마 · 크리스마스 (관리자 ON/OFF · 기본 ON) ----------
+   리본 · 산타모자 · 트리 워터마크 · 눈송이 · 배지는 모두 html.season-xmas 가 붙을 때만 보입니다.
+   스위치를 끄면 클래스가 떨어져 display:none 이 되고, 눈송이 애니메이션도 함께 멈춥니다. */
+
+/* ① 맨 위 3px 시즌 리본 — 레드 → 골드 → 에메랄드 (크로노스 크리스마스 테마와 같은 색 계열) */
+.season-xmas .site-header::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,#8F2B23 0%,#B4453A 17%,#C25248 29%,#C8AE7D 50%,#E7D6AE 58%,#2F6B4F 82%,#0F4A37 100%);
+  box-shadow:0 1px 0 rgba(232,213,174,.20);
+}
+.season-xmas .site-header{border-bottom-color:rgba(181,141,61,.55)}
+.season-xmas .topbar__note .dot{background:#B5453C;box-shadow:0 0 0 3px rgba(181,69,60,.16)}
+
+/* ② 엠블럼 위 산타모자 — 흰 헤더에서도 또렷하게 보이도록 얇은 진홍 테두리 + 옅은 그림자 */
+.brand__logo{position:relative;display:flex;flex:none}
+.xmas-hat{display:none;position:absolute;right:-6px;top:-7px;width:26px;height:22px;z-index:3;
+  transform:rotate(-13deg);transform-origin:60% 82%;pointer-events:none;
+  filter:drop-shadow(0 1px 1.5px rgba(6,43,33,.26))}
+.season-xmas .xmas-hat{display:block}
+.xmas-hat svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* ③ 히어로 시즌 배지 — 초록 배경에 묻히지 않도록 레드 판 + 골드 테두리 + 밝은 글씨 */
+.xmas-badge{display:none;align-items:center;justify-content:center;gap:9px;margin:20px auto 0;width:max-content;max-width:100%;
+  padding:7px 18px 7px 14px;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(233,197,133,.92);
+  background:linear-gradient(135deg,rgba(143,43,35,.94) 0%,rgba(180,69,58,.88) 52%,rgba(122,32,26,.94) 100%);
+  color:#FFF2D9;font-size:11.5px;font-weight:800;letter-spacing:.11em;
+  box-shadow:inset 0 0 0 1px rgba(255,231,190,.30),0 0 0 4px rgba(180,69,58,.15),0 12px 26px -16px rgba(0,0,0,.72)}
 .season-xmas .xmas-badge{display:flex}
-.xmas-badge svg{width:14px;height:14px;flex:none;color:#EBD9AE}
-.xmas-badge b{font-weight:800;letter-spacing:.02em;color:#FFFFFF}
-.xmas-badge i{font-style:normal;color:rgba(235,217,174,.75)}
+.xmas-badge__tree{font-size:13px;line-height:1;flex:none;letter-spacing:0}
+.xmas-badge b{font-weight:800;letter-spacing:.14em;color:#FFFFFF}
+.xmas-badge i{width:4px;height:4px;border-radius:50%;background:#E9C583;flex:none;font-style:normal;font-size:0}
+.xmas-badge span:last-child{color:#FFE3AE;letter-spacing:.04em;font-weight:700}
+
+/* ④ 살랑살랑 내려오는 눈송이 — .hero 안에만 갇힌 가벼운 transform 애니메이션(엘리먼트 18개) */
 .hero__snow{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .season-xmas .hero__snow{display:block}
-.hero__snow i{position:absolute;left:-10%;right:-10%;top:-45%;height:190%;background-repeat:repeat;
-  background-image:
-    radial-gradient(1.7px 1.7px at 26px 34px,rgba(255,255,255,.95) 49%,transparent 50%),
-    radial-gradient(1.3px 1.3px at 96px 122px,rgba(255,255,255,.72) 49%,transparent 50%),
-    radial-gradient(1.5px 1.5px at 168px 62px,rgba(255,255,255,.85) 49%,transparent 50%),
-    radial-gradient(1.2px 1.2px at 54px 186px,rgba(255,255,255,.6) 49%,transparent 50%),
-    radial-gradient(1.6px 1.6px at 214px 158px,rgba(255,255,255,.8) 49%,transparent 50%),
-    radial-gradient(1.2px 1.2px at 132px 226px,rgba(255,255,255,.55) 49%,transparent 50%),
-    radial-gradient(1.4px 1.4px at 6px 96px,rgba(255,255,255,.65) 49%,transparent 50%),
-    radial-gradient(1.3px 1.3px at 196px 264px,rgba(255,255,255,.7) 49%,transparent 50%);
-  background-size:248px 292px;opacity:.5}
-.hero__snow i + i{background-size:392px 446px;opacity:.32}
-/* 무한 애니메이션은 쓰지 않습니다 — 낮은 사양 기기에서도 스크롤·버튼 반응이 느려지지 않도록 은은한 정지 눈송이로 둡니다. */
+.hero__snow i{position:absolute;left:var(--x,50%);top:0;width:var(--s,3px);height:var(--s,3px);border-radius:50%;
+  background:radial-gradient(circle,#FFFFFF 0%,rgba(255,255,255,.80) 56%,rgba(255,255,255,0) 100%);
+  opacity:var(--o,.65);pointer-events:none;will-change:transform}
+.season-xmas .hero__snow i{animation:xmasFall var(--d,20s) linear infinite;animation-delay:var(--dl,0s);animation-play-state:paused}
+/* 히어로가 화면에 보일 때만 흐릅니다 — 아래로 스크롤하면 쉬어서 스크롤·저사양 기기 부담이 없습니다. */
+.season-xmas .hero.xmas-live .hero__snow i{animation-play-state:running}
+@keyframes xmasFall{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(var(--dx,0px),1180px,0)}
+}
+/* 움직임을 줄여 달라고 한 기기에서는 애니메이션을 끄고 눈송이를 그 자리에 조용히 둡니다. */
+@media (prefers-reduced-motion:reduce){
+  .season-xmas .hero__snow i{animation:none;transform:translate3d(0,var(--y,140px),0)}
+}
+
+/* ⑤ 히어로 배경 트리 워터마크 — 샴페인 골드 라인아트, 본문·엠블럼 가독성을 해치지 않는 오퍼시티 */
+.hero__tree{display:none}
+.season-xmas .hero__tree{display:block;position:absolute;z-index:0;left:-38px;bottom:-14px;width:min(360px,30vw);height:auto;
+  color:#E4CB9B;opacity:.11;pointer-events:none}
+@media (max-width:1100px){
+  .season-xmas .hero__tree{width:min(300px,32vw);left:-44px;bottom:2px;opacity:.10}
+}
+@media (max-width:640px){
+  .season-xmas .hero__tree{width:196px;left:-52px;bottom:34px;opacity:.095}
+}
 
 /* ============================ ABOUT ============================ */
 .lead{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
@@ -1020,7 +1053,10 @@ body.has-instbar .footer{padding-bottom:calc(28px + var(--instbar-h,150px) + 10p
   .qnav__item{padding:10px 2px;gap:8px}
   .qnav__ico{width:58px;height:58px;font-size:26px}
   .qnav__item b{font-size:12px;letter-spacing:-.03em}
-  .xmas-badge{font-size:9.5px;letter-spacing:.06em;padding:5px 12px 5px 10px;margin-top:16px}
+  .xmas-badge{font-size:9.8px;letter-spacing:.05em;gap:7px;padding:6px 13px 6px 11px;margin-top:16px}
+  .xmas-badge__tree{font-size:12px}
+  .xmas-badge b{letter-spacing:.1em}
+  .xmas-hat{width:23px;height:19px;right:-5px;top:-6px}
   .proj__nav{grid-template-columns:1fr}
   .proj-item{grid-template-columns:1fr;gap:6px}
   .letter__head{padding:14px 18px}
@@ -2167,13 +2203,15 @@ body.lsc-lock{overflow:hidden}
   </div>
   <div class="wrap hd">
     <a class="brand" href="#top" aria-label="(사)대한프로파크골프연맹 홈">
-      <img class="brand__mark" src="assets/img/kppgf_seal.png" alt="대한프로파크골프연맹 엠블럼" />
+      <span class="brand__logo">
+        <img class="brand__mark" src="assets/img/kppgf_seal.png" alt="대한프로파크골프연맹 엠블럼" />
+        <!-- 시즌 스페셜 테마(크리스마스)에서만 엠블럼 위에 앉는 산타모자 -->
+        <span class="xmas-hat" aria-hidden="true"><svg viewBox="0 0 24 20" fill="none"><path d="M3.6 16.6C5.6 9.8 8.6 4.4 13.4 2.3c1.9-.8 3.9-.2 4.8 1.4.8 1.4.5 3-.6 4.4l-1.4 1.8c3 .1 4.6 2.6 4.2 4.6-.2 1-1 1.8-2.1 1.9L3.6 16.6z" fill="#C0392B" stroke="#7E241C" stroke-width="0.8" stroke-linejoin="round"/><path d="M3.9 16.7h16.6" stroke="#D9CFB8" stroke-width="4.2" stroke-linecap="round"/><path d="M3.9 16.7h16.6" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><circle cx="16.9" cy="3.4" r="2.8" fill="#FFFFFF" stroke="#D9CFB8" stroke-width="0.9"/></svg></span>
+      </span>
       <span class="brand__txt">
         <b>(사)대한프로파크골프연맹</b>
         <small>Korea Professional Park Golf Federation</small>
       </span>
-      <!-- 시즌 스페셜 테마(크리스마스)에서만 보이는 작은 홀리 포인트 -->
-      <span class="xmas-sprig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M11.7 10.9C10.7 9.2 8.8 7.9 6.4 7.5c-.9-.1-1.5.8-1.1 1.6.9 2 2.7 3.3 5 3.6" fill="#0E6B4F"/><path d="M12.3 10.9c1-1.7 2.9-3 5.3-3.4.9-.1 1.5.8 1.1 1.6-.9 2-2.7 3.3-5 3.6" fill="#127A56"/><path d="M12 11.2v4.4" stroke="#0E6B4F" stroke-width="1.2" stroke-linecap="round"/><circle cx="9.6" cy="15.6" r="1.45" fill="#B5453C"/><circle cx="12" cy="16.6" r="1.45" fill="#C25248"/><circle cx="14.4" cy="15.6" r="1.45" fill="#B5453C"/></svg></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">연맹 소개</a>
@@ -2208,7 +2246,28 @@ body.lsc-lock{overflow:hidden}
 <main id="main">
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
-  <div class="hero__snow" aria-hidden="true"><i></i><i></i></div>
+  <!-- 시즌 스페셜 테마(크리스마스)에서만 보이는 히어로 배경 — 샴페인 골드 트리 워터마크 + 눈송이 -->
+  <svg class="hero__tree" viewBox="0 0 320 430" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M160 12.8l4.6 9.8 10.7 1.6-7.8 7.6 1.9 10.7-9.4-5-9.4 5 1.9-10.7-7.8-7.6 10.7-1.6z"/><path d="M160 57c-10.5 28-22.5 56-35 86 11.6 4.4 23.5 6.6 35 6.6s23.4-2.2 35-6.6c-12.5-30-24.5-58-35-86z"/><path d="M160 120c-14.5 39-33 80-52 124 16.4 5.6 34 8.4 52 8.4s35.6-2.8 52-8.4c-19-44-37.5-85-52-124z"/><path d="M160 193c-18.5 46-43.5 98-66 153 20.4 6.6 43.2 9.9 66 9.9s45.6-3.3 66-9.9c-22.5-55-47.5-107-66-153z"/><path d="M120 206c13 11 26 11 40 0s27-11 40 0" stroke-width="1.7" stroke-dasharray="1 6"/><path d="M106 300c17 13 35 13 54 0s37-13 54 0" stroke-width="1.7" stroke-dasharray="1 6"/><path d="M147 356v33h26v-33"/><path d="M110 400h100" stroke-width="2.4"/></g><g fill="currentColor"><circle cx="139" cy="176" r="4.2"/><circle cx="183" cy="180" r="3.4"/><circle cx="122" cy="268" r="4"/><circle cx="199" cy="272" r="4.6"/><circle cx="160" cy="322" r="4"/><circle cx="160" cy="50" r="3.2"/></g></svg>
+  <div class="hero__snow" aria-hidden="true">
+    <i style="--x:4%;--dx:-18px;--s:3.4px;--o:.55;--d:22s;--dl:-4s;--y:120px"></i>
+    <i style="--x:11%;--dx:14px;--s:2.6px;--o:.45;--d:17s;--dl:-13s;--y:300px"></i>
+    <i style="--x:17%;--dx:-24px;--s:4.6px;--o:.62;--d:26s;--dl:-9s;--y:60px"></i>
+    <i style="--x:23%;--dx:9px;--s:2.4px;--o:.40;--d:15s;--dl:-2s;--y:420px"></i>
+    <i style="--x:29%;--dx:22px;--s:3.8px;--o:.70;--d:24s;--dl:-17s;--y:210px"></i>
+    <i style="--x:35%;--dx:-12px;--s:2.8px;--o:.50;--d:19s;--dl:-6s;--y:520px"></i>
+    <i style="--x:41%;--dx:16px;--s:5.0px;--o:.58;--d:28s;--dl:-21s;--y:90px"></i>
+    <i style="--x:47%;--dx:-20px;--s:2.6px;--o:.45;--d:16s;--dl:-11s;--y:380px"></i>
+    <i style="--x:53%;--dx:12px;--s:3.6px;--o:.66;--d:23s;--dl:-3s;--y:160px"></i>
+    <i style="--x:59%;--dx:-16px;--s:2.5px;--o:.42;--d:18s;--dl:-15s;--y:620px"></i>
+    <i style="--x:65%;--dx:20px;--s:4.4px;--o:.60;--d:27s;--dl:-8s;--y:260px"></i>
+    <i style="--x:71%;--dx:-10px;--s:3.0px;--o:.52;--d:20s;--dl:-19s;--y:480px"></i>
+    <i style="--x:77%;--dx:15px;--s:2.7px;--o:.46;--d:16.5s;--dl:-5s;--y:30px"></i>
+    <i style="--x:83%;--dx:-22px;--s:4.8px;--o:.64;--d:25s;--dl:-12s;--y:340px"></i>
+    <i style="--x:88%;--dx:11px;--s:3.2px;--o:.50;--d:21s;--dl:-1s;--y:560px"></i>
+    <i style="--x:93%;--dx:-14px;--s:2.5px;--o:.44;--d:17.5s;--dl:-10s;--y:140px"></i>
+    <i style="--x:97%;--dx:8px;--s:3.6px;--o:.56;--d:23.5s;--dl:-16s;--y:400px"></i>
+    <i style="--x:8%;--dx:18px;--s:2.9px;--o:.48;--d:19.5s;--dl:-7s;--y:240px"></i>
+  </div>
   <div class="wrap">
     <div class="hero__in">
       <div class="hero__coop">
@@ -2222,8 +2281,8 @@ body.lsc-lock{overflow:hidden}
       </div>
       <span class="hero__eyebrow"><i class="dot"></i><span class="long">Korea Professional Park Golf Federation · </span>Official</span>
       <div class="xmas-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 5.4l2 2M12 18.6l2 2M6.6 8.7l2.8.4M15.4 15.3l2.8.4M6.6 15.3l2.8-.4M15.4 8.7l2.8-.4"/></svg>
-        <b>MERRY CHRISTMAS</b><i>·</i><span>따뜻한 연말 되세요</span>
+        <span class="xmas-badge__tree" aria-hidden="true">🎄</span>
+        <b>MERRY CHRISTMAS</b><i aria-hidden="true"></i><span>따뜻한 연말 되세요</span>
       </div>
       <h1>
         <span data-edit-key="kppgf.hero.title">파크골프의 프로화를,</span>
@@ -2244,6 +2303,29 @@ body.lsc-lock{overflow:hidden}
     </div>
   </div>
 </section>
+
+<!-- 눈송이 애니메이션
+     · 히어로가 화면에 보일 때만 흐릅니다(IntersectionObserver) — 아래로 스크롤해 벗어나면 쉬어서 스크롤·저사양 기기 부담이 없습니다.
+     · 첫 화면이 다 그려지고 하단 설치 안내 배너(1.2초)가 자리잡은 뒤에 시작합니다 — 첫 로딩·배너 등장이 끊기지 않게. -->
+<script>
+(function(){
+  var hero = document.getElementById('top');
+  if (!hero) return;
+  var armed = false, visible = true;
+  function sync(){
+    hero.classList.toggle('xmas-live', armed && visible);
+  }
+  if ('IntersectionObserver' in window){
+    try {
+      new IntersectionObserver(function(es){ visible = !!es[0].isIntersecting; sync(); }, {threshold: 0}).observe(hero);
+    } catch(e){ visible = true; }
+  }
+  function arm(){ if (armed) return; armed = true; sync(); }
+  if (document.readyState === 'complete') setTimeout(arm, 1800);
+  else window.addEventListener('load', function(){ setTimeout(arm, 1800); });
+  setTimeout(arm, 5200);   /* load 가 늦어지는 환경(느린 외부 폰트 등)에서도 결국 시작 */
+})();
+</script>
 
 <!-- ===================== QUICK SERVICE · 동그란 바로가기 ===================== -->
 <section class="quick" id="quick" aria-label="주요 서비스 바로가기">
