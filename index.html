@@ -634,6 +634,57 @@ html[data-standalone="true"] [data-install-open]{display:none !important}
 .inst__steps em{font-style:normal;background:var(--sage);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11.8px;white-space:nowrap}
 .inst-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:140;padding:11px 18px;border-radius:999px;background:rgba(9,53,40,.96);color:#EAF6EF;font-size:12.5px;font-weight:600;box-shadow:0 18px 40px -20px rgba(0,0,0,.75);opacity:0;pointer-events:none;transition:.26s}
 .inst-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* -------- 첫 접속 자동 안내 배너 (하단 플로팅) -------- */
+.iapp{position:fixed;left:0;right:0;bottom:0;z-index:118;display:flex;justify-content:center;align-items:flex-end;
+  padding:0 20px calc(20px + env(safe-area-inset-bottom));pointer-events:none;
+  opacity:0;transform:translateY(26px);transition:opacity .26s ease,transform .34s cubic-bezier(.2,.8,.3,1)}
+.iapp[hidden]{display:none !important}
+.iapp.is-on{opacity:1;transform:none}
+html[data-standalone="true"] .iapp{display:none !important}
+.iapp__card{pointer-events:auto;position:relative;display:flex;align-items:center;gap:15px;width:min(680px,100%);
+  padding:15px 46px 15px 17px;border-radius:16px;background:#fff;border:1px solid #D3E5DB;
+  box-shadow:0 30px 64px -30px rgba(6,35,26,.58),0 3px 10px rgba(6,35,26,.06)}
+.iapp__ico{width:52px;height:52px;border-radius:13px;flex:none;box-shadow:0 8px 16px -10px rgba(6,35,26,.7)}
+.iapp__body{flex:1 1 0%;min-width:0}
+.iapp__t{display:block;font-size:16px;line-height:1.42;font-weight:800;letter-spacing:-.03em;color:var(--forest);padding-right:32px;word-break:keep-all}
+.iapp__s{margin-top:3px;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+.iapp__warn{display:inline-block;margin-top:7px;padding:5px 10px;border-radius:8px;
+  background:#FFF6E3;border:1px solid #F0C876;color:#8A4A00;font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+.iapp__act{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:none;width:200px}
+.iapp__go{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 16px;border-radius:12px;
+  background:linear-gradient(120deg,#146B4F,#0A4433);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 16px 30px -16px rgba(11,68,51,.85);transition:filter .18s,transform .18s}
+.iapp__go .iapp__emoji{font-size:15px;line-height:1}
+.iapp__go:hover{filter:brightness(1.08)}
+.iapp__go:active{transform:scale(.985)}
+.iapp__go[disabled]{opacity:.62}
+.iapp__later{height:26px;font-size:12.6px;font-weight:600;color:#546B60;letter-spacing:-.01em;text-decoration:underline;text-underline-offset:3px}
+.iapp__later:hover{color:var(--forest)}
+.iapp__x{position:absolute;top:9px;right:9px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#6B8078;background:#F1F5F3;transition:.18s}
+.iapp__x:hover{background:#E3EBE7;color:var(--forest)}
+.saga{transition:bottom .34s cubic-bezier(.2,.8,.3,1)}
+/* 배너가 떠 있는 동안에는 화면 맨 아래 푸터 내용이 가려지지 않도록 자리를 비켜 줍니다 */
+body.has-instbar .footer{padding-bottom:calc(28px + var(--instbar-h,150px) + 10px)}
+@media (max-width:620px){
+  .iapp{padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+  .iapp__card{flex-wrap:wrap;align-items:flex-start;gap:9px 11px;padding:13px 13px 12px;border-radius:14px}
+  .iapp__ico{width:44px;height:44px;border-radius:11px}
+  .iapp__t{font-size:14.6px;line-height:1.4;padding-right:30px}
+  .iapp__s{font-size:12.2px;line-height:1.55;margin-top:2px}
+  .iapp__warn{font-size:11.4px;margin-top:6px;padding:4px 8px}
+  .iapp__act{width:100%;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:2px}
+  .iapp__go{height:50px;font-size:15px;padding:0 12px;gap:8px}
+  .iapp__later{height:50px;padding:0 8px;font-size:12.4px;text-align:center;line-height:1.25}
+  .iapp__x{top:7px;right:7px;width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .iapp,.saga{transition:none}
+  .iapp__go:active{transform:none}
+}
+@media print{
+  .iapp,.inst-toast{display:none !important}
+}
 @keyframes instFade{from{opacity:0}to{opacity:1}}
 @keyframes instUp{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes instSheet{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
@@ -2730,6 +2781,25 @@ body.lsc-lock{overflow:hidden}
     </div>
   </div>
 </footer>
+
+<!-- ===================== 첫 접속 자동 설치 안내 ===================== -->
+<aside class="iapp" id="instBar" role="region" aria-labelledby="instBarT" hidden>
+  <div class="iapp__card">
+    <img class="iapp__ico" src="assets/img/icon-192.png" alt="" width="52" height="52" />
+    <div class="iapp__body">
+      <b class="iapp__t" id="instBarT">📲 바탕화면에 KPPGF 연맹 앱 깔기</b>
+      <p class="iapp__s" id="instBarS">매번 주소 찾을 필요 없이 터치 한 번으로 바로 열려요</p>
+      <p class="iapp__warn" id="instBarW" hidden>⚠️ 카톡에선 설치가 안 돼요 · 아래 버튼 눌러 확인</p>
+    </div>
+    <div class="iapp__act">
+      <button type="button" class="iapp__go" id="instBarGo"><span class="iapp__emoji" aria-hidden="true">📲</span><span id="instBarGoT">바로 설치하기</span></button>
+      <button type="button" class="iapp__later" id="instBarLater">오늘 그만 보기</button>
+    </div>
+    <button type="button" class="iapp__x" id="instBarX" aria-label="설치 안내 닫기">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</aside>
 
 <!-- ===================== APP INSTALL (PWA) ===================== -->
 <div class="inst" id="instModal" hidden>
@@ -8007,30 +8077,197 @@ body.lsc-lock{overflow:hidden}
       }
     });
 
+    function installNow(){
+      if (!deferred){
+        showToast('브라우저 메뉴에서 홈 화면에 추가를 선택해 주세요.');
+        return Promise.resolve('none');
+      }
+      var ev = deferred;
+      deferred = null;
+      if (go) go.hidden = true;
+      try { ev.prompt(); } catch(e){ return Promise.resolve('none'); }
+      return (ev.userChoice || Promise.resolve()).then(function(res){
+        var out = (res && res.outcome) || 'dismissed';
+        if (out === 'accepted'){
+          installed = true;
+          close();
+          showToast('바탕화면에 KPPGF 앱을 추가했습니다.');
+        } else {
+          showToast('설치는 브라우저 메뉴에서 언제든 할 수 있습니다.');
+        }
+        return out;
+      }).catch(function(){ return 'none'; });
+    }
+    function announce(name){
+      try { document.dispatchEvent(new CustomEvent(name)); }
+      catch(e){ try { var ev = document.createEvent('Event'); ev.initEvent(name, true, true); document.dispatchEvent(ev); } catch(e2){} }
+    }
+
     window.addEventListener('beforeinstallprompt', function(e){
       e.preventDefault();
       deferred = e;
       if (go && !installed) go.hidden = false;
+      announce('kppgf:installable');
     });
     if (go){
-      go.addEventListener('click', function(){
-        if (!deferred){ showToast('브라우저 메뉴에서 홈 화면에 추가를 선택해 주세요.'); return; }
-        var ev = deferred;
-        deferred = null;
-        go.hidden = true;
-        ev.prompt();
-        ev.userChoice.then(function(res){
-          if (res && res.outcome === 'accepted'){ close(); showToast('바탕화면에 KPPGF 앱을 추가했습니다.'); }
-          else { showToast('설치는 브라우저 메뉴에서 언제든 할 수 있습니다.'); }
-        }).catch(function(){});
-      });
+      go.addEventListener('click', function(){ installNow(); });
     }
     window.addEventListener('appinstalled', function(){
       installed = true;
+      deferred = null;
       if (go) go.hidden = true;
       close();
       showToast('바탕화면에 KPPGF 앱을 추가했습니다.');
+      announce('kppgf:installed');
     });
+
+    /* 다른 스크립트(첫 접속 자동 안내 배너)가 같은 설치 흐름을 쓰도록 열어 둡니다 */
+    window.KPPGFInstall = {
+      open: function(){ open(document.activeElement); },
+      install: installNow,
+      hasPrompt: function(){ return !!deferred; },
+      toast: showToast
+    };
+  }
+})();
+</script>
+<script>
+/* 첫 접속 자동 설치 안내 배너
+   - PWA(홈 화면 앱)로 이미 열려 있으면 절대 띄우지 않습니다.
+   - 1.2초 뒤 하단에 부드럽게 나타나고, 닫기(✕)=3일 · 오늘 그만 보기=당일 자정까지 숨감니다.
+   - 안드로이드(크롬·삼성인터넷): 받아 둔 설치 프롬프트로 바로 설치
+     카카오톡 안: 설치가 막히므로 기존 안내 모달 · 그 밖(iOS 사파리 등): 추가 방법 모달 */
+(function(){
+  var bar = document.getElementById('instBar');
+  if (!bar) return;
+  var doc = document.documentElement;
+  var KEY = 'kppgf_inst_bar_v1';
+  var DELAY = 1200;
+
+  var standalone = false;
+  try{
+    standalone = doc.getAttribute('data-standalone') === 'true' ||
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.navigator.standalone === true;
+  }catch(e){}
+  if (standalone) return;
+
+  function read(){
+    try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return (v && typeof v === 'object') ? v : null; }
+    catch(e){ return null; }
+  }
+  function write(o){
+    try { if (o) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch(e){}
+  }
+
+  var saved = read();
+  if (saved && (saved.done || (saved.until && saved.until > Date.now()))) return;
+
+  var goBtn = document.getElementById('instBarGo');
+  var goTxt = document.getElementById('instBarGoT');
+  var warn  = document.getElementById('instBarW');
+  var xBtn  = document.getElementById('instBarX');
+  var later = document.getElementById('instBarLater');
+  var saga  = document.getElementById('sagaPlayer');
+
+  var isKakao = /KAKAOTALK/i.test(navigator.userAgent || '');
+  var open = false, closed = false, showTimer = null, hideTimer = null;
+
+  function api(){ return window.KPPGFInstall || null; }
+  function hasPrompt(){ var a = api(); return !!(a && a.hasPrompt && a.hasPrompt()); }
+
+  function setMode(){
+    if (isKakao){
+      goTxt.textContent = '설치 방법 보기';
+      warn.hidden = false;
+    } else if (hasPrompt()){
+      goTxt.textContent = '바로 설치하기';
+      warn.hidden = true;
+    } else {
+      goTxt.textContent = '추가 방법 보기';
+      warn.hidden = true;
+    }
+  }
+
+  function liftSaga(on){
+    var h = on ? Math.round(bar.getBoundingClientRect().height) : 0;
+    if (saga) saga.style.bottom = on ? (h + 22) + 'px' : '';
+    if (h){
+      doc.style.setProperty('--instbar-h', h + 'px');
+      if (document.body) document.body.classList.add('has-instbar');
+    } else {
+      doc.style.removeProperty('--instbar-h');
+      if (document.body) document.body.classList.remove('has-instbar');
+    }
+  }
+
+  function show(){
+    if (closed || open) return;
+    var m = document.getElementById('instModal');
+    if (m && !m.hidden) return;                 /* 설치 안내 모달이 열려 있으면 기다립니다 */
+    setMode();
+    bar.hidden = false;
+    open = true;
+    requestAnimationFrame(function(){ bar.classList.add('is-on'); });
+    liftSaga(true);
+  }
+
+  function conceal(stamp){
+    if (closed) return;
+    closed = true; open = false;
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    bar.classList.remove('is-on');
+    hideTimer = setTimeout(function(){ bar.hidden = true; liftSaga(false); }, 340);
+    if (stamp) write(stamp);
+  }
+  function todayEnd(){ var d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }
+  function inDays(n){ return Date.now() + n * 86400000; }
+
+  function openGuide(){
+    conceal({ until: todayEnd() });            /* 안내를 본 날은 다시 띄우지 않습니다 */
+    var a = api();
+    if (a && a.open){ a.open(); return; }
+    var t = document.querySelector('.topbar__inst');
+    if (t) t.click();
+  }
+
+  function install(){
+    var a = api();
+    if (!(a && a.install && hasPrompt())){ openGuide(); return; }
+    goBtn.disabled = true;
+    var p = a.install();
+    (p && p.then ? p : Promise.resolve('none')).then(function(outcome){
+      goBtn.disabled = false;
+      if (outcome === 'accepted') conceal({ done: true });     /* 토스트는 설치 모달 쪽에서 */
+      else if (outcome === 'dismissed') conceal({ until: todayEnd() });
+      else openGuide();
+    }).catch(function(){ goBtn.disabled = false; openGuide(); });
+  }
+
+  goBtn.addEventListener('click', function(){ if (hasPrompt() && !isKakao) install(); else openGuide(); });
+  xBtn.addEventListener('click', function(){ conceal({ until: inDays(3) }); });
+  later.addEventListener('click', function(){ conceal({ until: todayEnd() }); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && open) conceal({ until: inDays(3) });
+  });
+  document.addEventListener('kppgf:installable', function(){ if (open) setMode(); });
+  document.addEventListener('kppgf:installed', function(){ conceal({ done: true }); });
+  window.addEventListener('resize', function(){ if (open) liftSaga(true); });
+
+  /* 검수용 손잡이 */
+  window.KPPGFInstBar = {
+    show: show,
+    mode: function(){
+      return { visible: !!open, button: goTxt.textContent, kakao: isKakao,
+               prompt: hasPrompt(), warn: !warn.hidden };
+    }
+  };
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ showTimer = setTimeout(show, DELAY); });
+  } else {
+    showTimer = setTimeout(show, DELAY);
   }
 })();
 </script>
