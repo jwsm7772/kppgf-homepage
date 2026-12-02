@@ -1653,6 +1653,40 @@ body.adm-role-staff .adm-season{display:none !important}
   body.adm-edit{padding-bottom:176px}
 }
 
+/* ===== 개인정보처리방침 · 계정 관리 (2026-12-02 보안 패치) ===== */
+.pmodal{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,32,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pmodal.on{display:flex}
+.pmodal__panel{width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;background:#fff;color:#1B2739;border-radius:18px;box-shadow:0 30px 80px rgba(6,14,28,.42);overflow:hidden}
+.pmodal__panel--sm{max-width:460px}
+.pmodal__hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:#0E1B2E;color:#fff}
+.pmodal__hd b{font-size:15.5px}
+.pmodal__x{border:0;background:rgba(255,255,255,.12);color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.pmodal__bd{padding:22px;overflow:auto;font-size:13.5px;line-height:1.85;color:#33405A}
+.pmodal__bd h4{margin:22px 0 8px;font-size:13.5px;color:#0E1B2E}
+.pmodal__bd h4:first-child{margin-top:0}
+.pmodal__bd p{margin:0 0 10px}
+.pmodal__bd ul{margin:0 0 12px;padding-left:19px}
+.pmodal__bd li{margin:0 0 5px}
+.pmodal__bd table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.7px}
+.pmodal__bd th,.pmodal__bd td{border:1px solid #E1E6EF;padding:8px 10px;text-align:left;vertical-align:top}
+.pmodal__bd th{background:#F4F6FA;font-weight:700;white-space:nowrap}
+.pmodal__bd .pm-note{margin-top:16px;padding:12px 14px;border-radius:10px;background:#F6F8FC;color:#4A5A75;font-size:12.4px}
+.pmodal__ft{padding:14px 22px;border-top:1px solid #E6EAF1;display:flex;justify-content:flex-end;gap:10px;background:#FBFCFE}
+.pmodal__ok{border:0;border-radius:10px;padding:11px 22px;background:#0E1B2E;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+.pmodal__ok:disabled{opacity:.6;cursor:default}
+.pmodal label.mp-field{display:block;margin:0 0 12px}
+.pmodal label.mp-field span{display:block;font-size:12px;font-weight:700;color:#4A5A75;margin-bottom:6px}
+.pmodal label.mp-field input{width:100%;border:1px solid #D7DEE9;border-radius:10px;padding:11px 12px;font-size:14px}
+.mpacct{display:flex;gap:10px;flex-wrap:wrap;padding:14px 4px 4px}
+.mpacct__btn{border:1px solid #D7DEE9;background:#fff;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;color:#1B2739;cursor:pointer}
+.mpacct__btn:hover{border-color:#0E1B2E}
+.mpacct__btn--danger{color:#B3261E;border-color:#F0D2D0}
+.mpacct__form,.mpacct__danger{margin-top:12px;padding:16px;border:1px solid #E6EAF1;border-radius:12px;background:#FBFCFE}
+.mpacct__danger p{margin:0 0 12px;font-size:12.6px;line-height:1.8;color:#4A5A75}
+.mpacct label.ck{display:flex;align-items:flex-start;gap:8px;margin:4px 0 12px;font-size:12.6px;line-height:1.7;color:#33405A}
+.mp-save--danger{background:#B3261E !important;border-color:#B3261E !important;color:#fff !important}
+.footer__policy{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+
 /* ==========================================================================
    KPPGF · 알림마당 — 대회 및 공지
    - 섹션(#notices) · 분류 탭(전체/연맹공지/대회공지) · 공지 목록 · 상세 모달
@@ -3086,6 +3120,9 @@ body.lsc-lock{overflow:hidden}
     <div class="footer__bot">
       <span>© 2026 (사)대한프로파크골프연맹 KPPGF. All rights reserved.</span>
       <span><b>대구광역시 사단법인 설립 추진</b> · <span data-edit-key="kppgf.footer.note">영남일보 후원 · 상호 협력</span></span>
+      <span style="display:inline-flex;gap:12px;align-items:center">
+        <button type="button" class="footer__policy" data-privacy-open>개인정보처리방침</button>
+      </span>
       <span class="footer__adm">
         <button type="button" class="inst-link" data-install-open aria-haspopup="dialog" aria-controls="instModal"><span aria-hidden="true">📱</span> 앱처럼 바탕화면에 추가</button>
         <button type="button" class="adm-link" id="adminOpen" title="관리자 콘솔 열기 (비밀번호 필요)">관리자 로그인</button>
@@ -3381,7 +3418,7 @@ body.lsc-lock{overflow:hidden}
               <p><b>제1조 (목적)</b> 본 약관은 (사)대한프로파크골프연맹(KPPGF)이 운영하는 공식 홈페이지와 회원 서비스의 이용 조건·절차를 정합니다.</p>
               <p><b>제2조 (회원의 의무)</b> 회원은 본인의 정확한 정보를 입력하고, 계정 정보를 제3자에게 제공해서는 안 됩니다.</p>
               <p><b>제3조 (서비스의 제공)</b> 회원 소식, 대회 접수, 자격·아카데미 안내 등 서비스는 정식 오픈 시 안내되는 범위에서 제공됩니다.</p>
-              <p><b>제4조 (준수)</b> 본 조항은 홈페이지 제작 단계의 예시 약관이며, 법인 설립·정식 오픈 전 법률 검토를 거쳐 확정됩니다.</p>
+              <p><b>제4조 (준수)</b> 회원은 관계 법령과 본 약관을 준수하며, 연맹은 개인정보를 「개인정보처리방침」에 따라 보호합니다.</p>
             </div>
             <div class="terms__row">
               <label class="ck"><input type="checkbox" class="suAgree" id="suAgreePrivacy" /><span class="ck__box"></span><span>[필수] 개인정보 수집·이용 동의</span></label>
@@ -3392,6 +3429,7 @@ body.lsc-lock{overflow:hidden}
               <p><b>이용 목적</b> 회원 식별 및 로그인, 대회 접수·안내, 자격·아카데미 소식 발송, 문의 응대</p>
               <p><b>보유 기간</b> 회원 탈퇴 시까지 (관련 법령에 따라 일정 기간 보관)</p>
               <p><b>동의 거부 권리</b> 필수 항목 동의를 거부할 수 있으나, 이 경우 회원가입이 제한됩니다.</p>
+              <p><b>처리 위탁·국외 이전</b> 서비스 운영을 위해 Supabase, Inc.(미국)에 저장·처리를 위탁합니다. <button type="button" class="terms__view" data-privacy-open>개인정보처리방침 전문 보기</button></p>
             </div>
             <div class="terms__row">
               <label class="ck"><input type="checkbox" class="suAgree" id="suAgreeNews" /><span class="ck__box"></span><span>[선택] 연맹 대회·아카데미 소식 알림 수신</span></label>
@@ -3502,6 +3540,38 @@ body.lsc-lock{overflow:hidden}
           </div>
         </div>
       </form>
+      <div class="mp-entries" id="mpAccount">
+        <div class="mp-entries__hd"><b>계정 관리</b><span>비밀번호 · 탈퇴</span></div>
+        <div class="mpacct">
+          <button type="button" class="mpacct__btn" id="mpPwBtn">비밀번호 변경</button>
+          <button type="button" class="mpacct__btn mpacct__btn--danger" id="mpWithdrawBtn">회원 탈퇴</button>
+          <button type="button" class="mpacct__btn" data-privacy-open>개인정보처리방침</button>
+        </div>
+        <form class="mpacct__form" id="mpPwForm" hidden novalidate>
+          <div class="mp-field"><label for="mpPwCur">현재 비밀번호</label>
+            <input id="mpPwCur" type="password" autocomplete="current-password" placeholder="현재 비밀번호" /></div>
+          <div class="mp-field"><label for="mpPwNew">새 비밀번호 (8자 이상)</label>
+            <input id="mpPwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호" /></div>
+          <div class="mp-field"><label for="mpPwNew2">새 비밀번호 확인</label>
+            <input id="mpPwNew2" type="password" autocomplete="new-password" placeholder="새 비밀번호 한 번 더" /></div>
+          <p class="err" id="mpPwErr"></p>
+          <div class="mp-edit__acts">
+            <button type="button" class="mp-save" id="mpPwSave">비밀번호 저장</button>
+            <button type="button" class="mp-cancel" id="mpPwCancel">취소</button>
+          </div>
+        </form>
+        <div class="mpacct__danger" id="mpWdBox" hidden>
+          <p><b>회원 탈퇴</b> — 탈퇴하면 이름·연락처·주소·생년월일 등 개인정보가 모두 파기됩니다. <b>되돌릴 수 없습니다.</b></p>
+          <div class="mp-field"><label for="mpWdPw">비밀번호 확인</label>
+            <input id="mpWdPw" type="password" autocomplete="current-password" placeholder="현재 비밀번호" /></div>
+          <label class="ck"><input type="checkbox" id="mpWdAgree" /><span class="ck__box"></span><span>위 내용을 확인했으며 탈퇴에 동의합니다</span></label>
+          <p class="err" id="mpWdErr"></p>
+          <div class="mp-edit__acts">
+            <button type="button" class="mp-save mp-save--danger" id="mpWdGo">탈퇴 처리</button>
+            <button type="button" class="mp-cancel" id="mpWdCancel">취소</button>
+          </div>
+        </div>
+      </div>
       <p class="auth-note" id="mpStoreNote"><b>회원 정보 저장</b>회원 정보는 연맹 회원 서버(Supabase)에 안전하게 저장됩니다.</p>
       <div style="margin-top:14px"><button class="auth-submit" type="button" data-authclose="1">홈페이지 계속 보기</button></div>
       <button class="auth-logout" type="button" data-mem="logout">로그아웃</button>
@@ -3615,6 +3685,307 @@ body.lsc-lock{overflow:hidden}
     </form>
   </div>
 </div>
+
+<!-- ===================== 개인정보처리방침 전문 모달 ===================== -->
+<div class="pmodal" id="privacyModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacyModalTitle">
+  <div class="pmodal__panel">
+    <div class="pmodal__hd">
+      <b id="privacyModalTitle">연맹 개인정보처리방침</b>
+      <button type="button" class="pmodal__x" data-privacy-close aria-label="닫기">✕</button>
+    </div>
+    <div class="pmodal__bd">
+      <p><b>사단법인 대한프로파크골프연맹(KPPGF)</b>(이하 "연맹")은 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 이와 관련한 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
+      <p class="pm-note">시행일 2026년 12월 2일 · 버전 v1.0</p>
+
+      <h4>1. 수집하는 개인정보 항목 및 수집 방법</h4>
+      <table>
+        <tr><th>구분</th><th>필수 항목</th><th>선택 항목</th></tr>
+        <tr><td>회원가입</td><td>이름, 휴대폰 번호, 비밀번호, 주소(기본·상세), 성별, 생년월일</td><td>이메일, 소속 클럽·협회, 거주 지역, 보유 등급, 프로필 사진, 소식 알림 수신 여부</td></tr>
+        <tr><td>고객 문의</td><td>이름, 연락처, 문의 내용</td><td>이메일, 제목</td></tr>
+        <tr><td>자격·아카데미 안내</td><td>이름, 연락처</td><td>이메일, 소속</td></tr>
+      </table>
+      <p>수집 방법: 홈페이지 회원가입·문의하기 화면, 전화·문자 상담.</p>
+
+      <h4>2. 개인정보의 처리 목적</h4>
+      <ul>
+        <li>회원 식별·본인 확인 및 로그인 유지</li>
+        <li>연맹 대회·아카데미·자격 제도 안내 및 접수</li>
+        <li>고객 문의 응대 및 공지 전달</li>
+        <li>부정 이용 방지와 서비스 개선을 위한 통계(개인을 식별하지 않는 형태)</li>
+      </ul>
+
+      <h4>3. 개인정보의 보유 및 이용 기간</h4>
+      <p>회원 정보는 <b>회원 탈퇴 시까지</b> 보유·이용하며, 탈퇴하면 지체 없이 파기합니다.</p>
+      <p>다만 관련 법령에 따라 다음 기록은 정해진 기간 동안 보관합니다.</p>
+      <ul>
+        <li>소비자의 불만 또는 분쟁처리에 관한 기록: 3년 (전자상거래법)</li>
+        <li>웹사이트 방문 기록(접속 기록): 3개월 (통신비밀보호법)</li>
+      </ul>
+
+      <h4>4. 개인정보의 파기 절차 및 방법</h4>
+      <ul>
+        <li>파기 사유가 발생하면(탈퇴·보유기간 경과) 지체 없이 파기합니다.</li>
+        <li>전자적 파일: 복구할 수 없는 방법으로 삭제하고, 회원 계정은 이름·연락처·주소·생년월일 등을 비식별화합니다.</li>
+        <li>종이 문서: 분쇄하거나 소각합니다.</li>
+      </ul>
+      <p>회원은 마이페이지의 <b>[회원 탈퇴]</b>에서 직접 탈퇴(파기)할 수 있습니다.</p>
+
+      <h4>5. 개인정보 처리의 위탁 및 국외 이전</h4>
+      <table>
+        <tr><th>수탁자</th><th>위탁 업무</th><th>이전되는 정보</th><th>이전 국가·시기·방법</th></tr>
+        <tr>
+          <td>Supabase, Inc.<br />(데이터베이스·인증)</td>
+          <td>회원 정보·문의·공지 저장 및 처리</td>
+          <td>이름, 휴대폰 번호, 주소, 생년월일, 이메일, 문의 내용</td>
+          <td>미국 등 클라우드 데이터센터 · 서비스 이용 시점에 암호화된 HTTPS 통신으로 전송·보관</td>
+        </tr>
+        <tr>
+          <td>GitHub, Inc.<br />(홈페이지 호스팅)</td>
+          <td>홈페이지 정적 파일 제공</td>
+          <td>방문 기록(IP·접속 시각 등 서버 로그)</td>
+          <td>미국 · 페이지 접속 시점</td>
+        </tr>
+      </table>
+      <p>국외 이전을 원하지 않는 경우 회원가입·서비스 이용을 중단할 수 있으며, 이 경우 회원 서비스는 이용할 수 없습니다.</p>
+
+      <h4>6. 정보주체의 권리·의무 및 행사 방법</h4>
+      <ul>
+        <li>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있습니다(마이페이지 → 회원정보 수정).</li>
+        <li>개인정보의 처리 정지·삭제(탈퇴)를 요구할 수 있습니다(마이페이지 → 회원 탈퇴).</li>
+        <li>비밀번호를 잊은 경우 로그인 화면의 <b>[비밀번호 찾기]</b>로 초기화를 요청할 수 있습니다.</li>
+      </ul>
+
+      <h4>7. 개인정보의 안전성 확보 조치</h4>
+      <ul>
+        <li>비밀번호는 복원할 수 없는 <b>단방향 암호화(bcrypt)</b>로 저장하며 원문을 보관하지 않습니다.</li>
+        <li>로그인 세션은 서버가 발급하는 만료 토큰(14일)으로 관리하고 로그아웃 시 즉시 폐기합니다.</li>
+        <li>로그인 5회 연속 실패 시 15분간 잠금, 관리자 개인정보 조회·다운로드 기록 보관.</li>
+        <li>개인정보가 담긴 데이터베이스는 외부에서 직접 접근할 수 없고, 권한을 확인하는 서버 함수로만 처리합니다.</li>
+      </ul>
+
+      <h4>8. 개인정보 보호책임자 및 고충처리</h4>
+      <p>
+        개인정보 보호책임자: <b>이승민</b> (사단법인 대한프로파크골프연맹 전무이사)<br />
+        연락처: 010-3803-1110 · 홈페이지 [고객지원 · 문의]를 이용해 주세요.<br />
+        개인정보 침해 신고·상담: 개인정보침해신고센터(국번없이 118, privacy.kisa.or.kr), 개인정보 분쟁조정위원회(1833-6972, www.kopico.go.kr)
+      </p>
+
+      <h4>9. 고지의 의무</h4>
+      <p>이 방침의 내용이 추가·삭제·수정될 경우 시행 7일 전부터 홈페이지를 통해 고지합니다. 회원의 권리에 중요한 변경이 있으면 최소 30일 전에 고지합니다.</p>
+      <p class="pm-note">공고일 2026년 12월 2일 · 시행일 2026년 12월 2일</p>
+    </div>
+    <div class="pmodal__ft">
+      <button type="button" class="pmodal__ok" data-privacy-close>확인했습니다</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 비밀번호 찾기 (관리자 초기화 요청) ===================== -->
+<div class="pmodal" id="findPwModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="findPwTitle">
+  <div class="pmodal__panel pmodal__panel--sm">
+    <div class="pmodal__hd">
+      <b id="findPwTitle">비밀번호 찾기</b>
+      <button type="button" class="pmodal__x" data-findpw-close aria-label="닫기">✕</button>
+    </div>
+    <div class="pmodal__bd">
+      <p>가입하신 <b>휴대폰 번호 또는 이메일</b>을 넣어 주세요. 본인 확인 후 운영팀이 <b>임시 비밀번호</b>를 등록된 연락처로 안내드립니다.</p>
+      <label class="mp-field"><span>휴대폰 번호 또는 이메일</span>
+        <input id="fpId" type="text" autocomplete="username" placeholder="010-0000-0000 또는 kppgf@example.com" />
+      </label>
+      <label class="mp-field"><span>이름 (확인용 · 선택)</span>
+        <input id="fpName" type="text" autocomplete="name" placeholder="홍길동" />
+      </label>
+      <p class="err" id="fpErr"></p>
+      <p class="pm-note">보안을 위해 가입 여부와 관계없이 같은 안내가 표시됩니다.</p>
+    </div>
+    <div class="pmodal__ft">
+      <button type="button" class="pmodal__ok" id="fpSend">초기화 요청</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== 보안·개인정보 보호 UI (2026-12-02 1단계 패치) ===================== */
+(function(){
+  'use strict';
+  var LS = 'kppgf_session_v1';
+  function q(s, c){ return (c || document).querySelector(s); }
+  function val(sel){ var el = q(sel); return el ? String(el.value || '') : ''; }
+  function readS(){
+    try { var v = localStorage.getItem(LS) || sessionStorage.getItem(LS); return v ? JSON.parse(v) : null; } catch (e){ return null; }
+  }
+  function writeS(s){
+    try {
+      var store = localStorage.getItem(LS) ? localStorage : sessionStorage;
+      store.setItem(LS, JSON.stringify(s));
+    } catch (e){}
+  }
+  function rpc(name, body){
+    if (!window.KppgfDB || !window.KppgfDB.rpc) return Promise.resolve({ ok: false, offline: true });
+    return window.KppgfDB.rpc(name, body);
+  }
+  function say(msg, sub){
+    if (window.KppgfDB && window.KppgfDB.toast) { window.KppgfDB.toast(msg, sub); return; }
+    var t = document.getElementById('toast');
+    if (!t) return;
+    var m = t.querySelector('.toast__msg') || t;
+    m.textContent = msg;
+    t.classList.add('on');
+    setTimeout(function(){ t.classList.remove('on'); }, 3800);
+  }
+  function openModal(id){
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id){
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('on');
+    m.setAttribute('aria-hidden', 'true');
+    if (!document.querySelector('.pmodal.on')) document.body.style.overflow = '';
+  }
+  window.kppgfOpenPrivacy = function(){ openModal('privacyModal'); };
+  window.kppgfOpenFindPw = function(){ openModal('findPwModal'); setTimeout(function(){ var el = q('#fpId'); if (el) el.focus(); }, 150); };
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-privacy-open]')){ e.preventDefault(); openModal('privacyModal'); return; }
+    if (t.closest('[data-privacy-close]')){ e.preventDefault(); closeModal('privacyModal'); return; }
+    if (t.closest('[data-findpw-close]')){ e.preventDefault(); closeModal('findPwModal'); return; }
+    if (t.classList && t.classList.contains('pmodal')) closeModal(t.id);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    ['privacyModal', 'findPwModal'].forEach(function(id){
+      var m = document.getElementById(id);
+      if (m && m.classList.contains('on')) closeModal(id);
+    });
+  });
+
+  /* 비밀번호 찾기 */
+  var fpSend = q('#fpSend');
+  if (fpSend) fpSend.addEventListener('click', function(){
+    var id = val('#fpId').trim();
+    var err = q('#fpErr');
+    if (!id){ if (err) err.textContent = '휴대폰 번호 또는 이메일을 입력해 주세요'; return; }
+    fpSend.disabled = true; fpSend.textContent = '접수 중…';
+    rpc('kronos_member_reset_request', { p_id: id, p_name: val('#fpName').trim() }).then(function(r){
+      fpSend.disabled = false; fpSend.textContent = '초기화 요청';
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        closeModal('findPwModal');
+        q('#fpId').value = ''; q('#fpName').value = '';
+        say('초기화 요청이 접수되었습니다 (운영팀이 본인 확인 후 임시 비밀번호를 안내드립니다)');
+        return;
+      }
+      if (err) err.textContent = (r && r.offline) ? '지금은 서버에 연결할 수 없습니다.' : '요청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    }).catch(function(){
+      fpSend.disabled = false; fpSend.textContent = '초기화 요청';
+      if (err) err.textContent = '요청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    });
+  });
+
+  /* 마이페이지 — 비밀번호 변경 */
+  var pwBtn = q('#mpPwBtn'), pwForm = q('#mpPwForm'), pwCancel = q('#mpPwCancel');
+  if (pwBtn && pwForm) pwBtn.addEventListener('click', function(){
+    pwForm.hidden = !pwForm.hidden;
+    var wd = q('#mpWdBox'); if (wd) wd.hidden = true;
+    var err = q('#mpPwErr'); if (err) err.textContent = '';
+  });
+  if (pwCancel) pwCancel.addEventListener('click', function(){
+    if (pwForm){ pwForm.hidden = true; pwForm.reset(); }
+    var err = q('#mpPwErr'); if (err) err.textContent = '';
+  });
+  var pwSave = q('#mpPwSave');
+  if (pwSave) pwSave.addEventListener('click', function(){
+    var s = readS(), err = q('#mpPwErr');
+    var put = function(m){ if (err) err.textContent = m; };
+    if (!s || !s.hash){ put('로그인이 필요합니다. 다시 로그인해 주세요.'); return; }
+    var cur = val('#mpPwCur'), n1 = val('#mpPwNew'), n2 = val('#mpPwNew2');
+    if (!cur){ put('현재 비밀번호를 입력해 주세요'); return; }
+    if (n1.length < 8){ put('새 비밀번호를 8자 이상으로 입력해 주세요'); return; }
+    if (n1 !== n2){ put('새 비밀번호가 일치하지 않습니다'); return; }
+    if (n1 === cur){ put('지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요'); return; }
+    put('');
+    pwSave.disabled = true; pwSave.textContent = '변경 중…';
+    rpc('kppgf_member_change_password', { p_id: String(s.phone || s.id || ''), p_hash: cur, p_new_password: n1 }).then(function(r){
+      pwSave.disabled = false; pwSave.textContent = '비밀번호 저장';
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        s.hash = String(d.token || s.hash);
+        writeS(s);
+        if (pwForm){ pwForm.hidden = true; pwForm.reset(); }
+        say('비밀번호를 변경했습니다 (다른 기기의 로그인은 모두 해제되었습니다)');
+        return;
+      }
+      if (d.error === 'NOT_FOUND'){ put('현재 비밀번호가 올바르지 않습니다'); return; }
+      if (d.error === 'TOO_SHORT'){ put('새 비밀번호를 8자 이상으로 입력해 주세요'); return; }
+      put('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }).catch(function(){
+      pwSave.disabled = false; pwSave.textContent = '비밀번호 저장';
+      put('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  });
+
+  /* 마이페이지 — 회원 탈퇴 */
+  var wdBtn = q('#mpWithdrawBtn'), wdBox = q('#mpWdBox'), wdCancel = q('#mpWdCancel');
+  if (wdBtn && wdBox) wdBtn.addEventListener('click', function(){
+    wdBox.hidden = !wdBox.hidden;
+    if (pwForm) pwForm.hidden = true;
+    var err = q('#mpWdErr'); if (err) err.textContent = '';
+  });
+  if (wdCancel) wdCancel.addEventListener('click', function(){
+    if (wdBox) wdBox.hidden = true;
+    var a = q('#mpWdAgree'); if (a) a.checked = false;
+    var p = q('#mpWdPw'); if (p) p.value = '';
+    var err = q('#mpWdErr'); if (err) err.textContent = '';
+  });
+  var wdGo = q('#mpWdGo');
+  if (wdGo) wdGo.addEventListener('click', function(){
+    var s = readS(), err = q('#mpWdErr');
+    var put = function(m){ if (err) err.textContent = m; };
+    if (!s || !s.hash){ put('로그인이 필요합니다. 다시 로그인해 주세요.'); return; }
+    var pw = val('#mpWdPw'), agreed = q('#mpWdAgree');
+    if (!pw){ put('비밀번호를 입력해 주세요'); return; }
+    if (!agreed || !agreed.checked){ put('탈퇴 안내를 확인하고 동의에 체크해 주세요'); return; }
+    put('');
+    wdGo.disabled = true; wdGo.textContent = '처리 중…';
+    rpc('kppgf_member_withdraw', { p_id: String(s.phone || s.id || ''), p_hash: pw, p_reason: 'self' }).then(function(r){
+      wdGo.disabled = false; wdGo.textContent = '탈퇴 처리';
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        try { localStorage.removeItem('kppgf_session_v1'); } catch (e){}
+        try { sessionStorage.removeItem('kppgf_session_v1'); } catch (e){}
+        say('회원 탈퇴가 완료되었습니다 (개인정보가 파기되었습니다)');
+        setTimeout(function(){ location.reload(); }, 1400);
+        return;
+      }
+      if (d.error === 'NOT_FOUND'){ put('비밀번호가 올바르지 않습니다'); return; }
+      put('탈퇴 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    }).catch(function(){
+      wdGo.disabled = false; wdGo.textContent = '탈퇴 처리';
+      put('탈퇴 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  });
+
+  /* 개인정보 CSV 내려받기 감사 기록 */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('button, a');
+    if (!t) return;
+    var label = (t.textContent || '').replace(/\s+/g, ' ');
+    if (!/CSV|엑셀/.test(label)) return;
+    if (!document.body.classList.contains('adm-on')) return;
+    var secret = window.KppgfDB && window.KppgfDB.adminSecret ? window.KppgfDB.adminSecret() : '';
+    if (!secret) return;
+    rpc('kppgf_admin_log_export', { p_password: secret, p_kind: /회원/.test(label) ? 'members' : 'other', p_count: 0 }).catch(function(){});
+  });
+})();
+</script>
+
 
 <!-- ============================ 알림마당 · 공지 상세 ============================ -->
 <div class="nts-scrim" id="ntsScrim"></div>
@@ -4387,8 +4758,8 @@ body.lsc-lock{overflow:hidden}
   var SEASON_LS = 'kppgf_season_theme';
   var MEMBERS_LS = 'kppgf_members_v1';
   var SESSION_LS = 'kppgf_session_v1';
-  var ADMIN_HASH = 'c346abf19084434f630daae00f264ac11ad2062ec86b6d112b4994e5e4dc1484'; /* 대표자 마스터 비밀번호의 sha256 (값은 화면·소스에 노출하지 않습니다) */
-  var STAFF_HASH = '7448477c642e607e214fc8f12e1e68389c59f142459fea8c074b324acb553100'; /* 직원용 실무 비밀번호의 sha256 (DB 미설치 시 이 브라우저에서만) */
+  /* 관리자 비밀번호 해시 상수는 소스에서 완전히 제거했습니다(2026-12-02 보안 패치).
+     관리자 판정은 DB(kppgf_admin_auth)에서만 합니다. */
   var TIMEOUT = 9000;
 
   var $ = function(s, c){ return (c || document).querySelector(s); };
@@ -4697,20 +5068,16 @@ body.lsc-lock{overflow:hidden}
      - 아직 add_kppgf_admin_roles.sql 을 설치하지 않았으면 기존 kronos_admin_check 로 이어가고
        (마스터 전용), 연결이 없으면 이 브라우저의 초기 해시와 비교합니다.
      ================================================================== */
-  function localAdminAuth(hash){
-    var h = String(hash || '').toLowerCase();
-    if (h && h === ADMIN_HASH) return { ok: true, role: 'master', source: 'local' };
-    if (h && h === STAFF_HASH) return { ok: true, role: 'staff', source: 'local' };
-    return { ok: false, error: 'DENIED', source: 'local' };
-  }
   /* 권한 분리 SQL 이전 버전 — kronos_admin_check 는 마스터 비밀번호만 확인합니다. */
   function legacyAdminAuth(hash){
     return rpc('kronos_admin_check', { p_hash: String(hash || '') }).then(function(r){
       if (r.ok && r.data && typeof r.data.ok === 'boolean'){
-        if (!r.data.ok) return { ok: false, error: 'DENIED', source: 'db' };
+        if (!r.data.ok) return { ok: false, error: r.data.error || 'DENIED', source: 'db',
+                                  retryAfter: r.data.retry_after || 0, remaining: r.data.remaining };
         return { ok: true, role: r.data.role === 'staff' ? 'staff' : 'master', source: 'db', legacy: true };
       }
-      if (r.status === 404 || r.status === 400 || r.offline) return localAdminAuth(hash);
+      if (r.status === 404 || r.status === 400) return { ok: false, error: 'NOT_INSTALLED', source: 'db' };
+      if (r.offline) return { ok: false, error: 'OFFLINE', source: 'db' };
       return { ok: false, error: 'SERVER', status: r.status };
     });
   }
@@ -4720,9 +5087,9 @@ body.lsc-lock{overflow:hidden}
       if (r.ok && d.ok === true && (d.role === 'master' || d.role === 'staff')){
         return { ok: true, role: d.role, source: 'db' };
       }
-      if (r.ok && d.ok === false) return { ok: false, error: d.error || 'DENIED', source: 'db' };
+      if (r.ok && d.ok === false) return { ok: false, error: d.error || 'DENIED', source: 'db', retryAfter: d.retry_after || 0, remaining: d.remaining };
       if (r.status === 404 || r.status === 400) return legacyAdminAuth(hash);
-      if (r.offline) return localAdminAuth(hash);
+      if (r.offline) return { ok: false, error: 'OFFLINE', source: 'db' };
       return { ok: false, error: 'SERVER', status: r.status };
     });
   }
@@ -4836,8 +5203,9 @@ body.lsc-lock{overflow:hidden}
   }
   function loginDb(id, hash){
     return rpc('kppgf_member_login', { p_id: String(id || ''), p_hash: String(hash || '') }).then(function(r){
-      if (r.ok && r.data && r.data.ok && r.data.member) return { ok: true, member: mapMember(r.data.member), source: 'db' };
-      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'NOT_FOUND' };
+      var d = r.data || {};
+      if (r.ok && d.ok && d.member) return { ok: true, member: mapMember(d.member), token: String(d.token || ''), expiresAt: d.expires_at || '', source: 'db' };
+      if (r.ok && d.ok === false) return { ok: false, error: d.error || 'NOT_FOUND', retryAfter: d.retry_after || 0, remaining: d.remaining };
       if (r.status === 404 || r.status === 400) return { ok: false, notInstalled: true };
       if (r.offline) return { ok: false, offline: true };
       return { ok: false, error: 'SERVER', status: r.status };
@@ -5098,18 +5466,20 @@ body.lsc-lock{overflow:hidden}
     var pw = pwEl ? pwEl.value : '';
     if (!pw){ adminErr('관리자 비밀번호를 입력해 주세요'); return; }
     if (btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
-    hashPassword(pw).then(function(h){
-      return adminAuth(h).then(function(r){ return { h: h, r: r }; });
-    }).then(function(x){
+    /* 비밀번호는 해시 없이 HTTPS 로 보내고, 서버 bcrypt 로만 검증합니다. */
+    adminAuth(pw).then(function(r){
       if (btn){ btn.disabled = false; btn.textContent = '로그인'; }
-      if (!x.r.ok){
-        adminErr(x.r.error === 'DENIED' ? '비밀번호가 올바르지 않습니다 — 대표자 마스터 또는 직원용 비밀번호를 입력해 주세요'
-                                        : '확인 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요');
+      if (!r.ok){
+        if (r.error === 'LOCKED') adminErr('로그인 시도가 여러 번 실패해 잠겼습니다 — ' + Math.ceil((r.retryAfter || 900) / 60) + '분 뒤 다시 시도해 주세요');
+        else if (r.error === 'OFFLINE') adminErr('지금은 서버에 연결할 수 없습니다 — 관리자 모드는 서버 확인이 필요합니다');
+        else if (r.error === 'NOT_INSTALLED') adminErr('DB에 관리자 확인 함수가 없습니다 — supabase/add_kppgf_admin_roles.sql 을 실행해 주세요');
+        else if (typeof r.remaining === 'number' && r.remaining <= 3) adminErr('비밀번호가 올바르지 않습니다 — ' + r.remaining + '회 더 틀리면 15분 동안 잠깁니다');
+        else adminErr('비밀번호가 올바르지 않습니다 — 대표자 마스터 또는 직원용 비밀번호를 입력해 주세요');
         return;
       }
-      adminHash = x.h;
+      adminHash = pw;
       if (pwEl) pwEl.value = '';
-      enterAdmin(x.r.role);
+      enterAdmin(r.role);
     }).catch(function(){
       if (btn){ btn.disabled = false; btn.textContent = '로그인'; }
       adminErr('확인 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요');
@@ -5197,6 +5567,16 @@ body.lsc-lock{overflow:hidden}
     var found = localFind(session.id || session.phone || '');
     if (found) member = found;
     if (member && member.avatar && session.avatar !== member.avatar){ session.avatar = member.avatar; persistSession(); }
+    /* 예전 저장 방식(64자리 SHA-256) 세션은 서버 세션 토큰(kps_…)으로 조용히 바꿉니다. */
+    if (session && session.hash && /^[0-9a-f]{64}$/i.test(String(session.hash))){
+      var oldHash = session.hash, sid = session.id || session.phone;
+      loginDb(sid, oldHash).then(function(res){
+        if (res && res.ok && res.token){
+          session.hash = res.token;
+          persistSession();
+        }
+      }).catch(function(){});
+    }
     if (session.id && session.hash){
       memberGetDb(session.id, session.hash).then(function(res){
         if (res.ok && res.member){
@@ -5401,9 +5781,15 @@ body.lsc-lock{overflow:hidden}
     if (action === 'mypage'){ openAuth('mypage'); }
   }
   function logout(){
+    var who = session;
     session = null; member = null;
     lsSet(SESSION_LS, null);
     ssSet(SESSION_LS, null);
+    try {
+      if (who && who.hash && /^kps_/.test(String(who.hash))){
+        rpc('kppgf_member_logout', { p_id: String(who.phone || who.id || ''), p_hash: String(who.hash) }).catch(function(){});
+      }
+    } catch (e){}
     renderAuthSlots();
     closeAuth();
     showToast('로그아웃되었습니다', '언제든 다시 로그인할 수 있습니다');
@@ -5559,32 +5945,30 @@ body.lsc-lock{overflow:hidden}
     if (btn){ btn.dataset.label = btn.textContent; btn.disabled = true; btn.textContent = '로그인 중…'; }
     var done = function(){ if (btn){ btn.disabled = false; btn.textContent = btn.dataset.label || '로그인'; } };
 
-    hashPassword(pw).then(function(hash){
-      return loginDb(id, hash).then(function(res){ return { res: res, hash: hash, id: id }; });
-    }).then(function(x){
-      if (x.res.ok){
-        member = x.res.member;
+    /* 비밀번호는 해시하지 않고 그대로 보내고, 서버가 돌려준 세션 토큰만 저장합니다. */
+    loginDb(id, pw).then(function(res){
+      if (res.ok){
+        member = res.member;
         localSaveMember(member);
-        beginSession(member, x.id, x.hash, remember);
+        beginSession(member, id, res.token, remember);
         done();
         finishLogin(false);
         return;
       }
-      /* 서버 미설치 · 오프라인 · 서버에 없는 계정 → 이 브라우저 계정으로 폴백 */
-      var local = localFind(x.id);
-      if (local && local.passwordHash && local.passwordHash === x.hash){
-        member = local;
-        beginSession(local, x.id, x.hash, remember);
-        done();
-        finishLogin(!x.res.ok);
-        return;
-      }
       done();
-      if (x.res.offline){
-        fieldError('liPw', '지금은 회원 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요');
+      if (res.error === 'LOCKED'){
+        fieldError('liPw', '로그인 시도가 여러 번 실패해 잠겼습니다 — ' + Math.ceil((res.retryAfter || 900) / 60) + '분 뒤 다시 시도해 주세요');
         return;
       }
-      fieldError('liPw', x.id.indexOf('@') > -1 ? '이메일 또는 비밀번호가 일치하지 않습니다' : '휴대폰 번호 또는 비밀번호가 일치하지 않습니다');
+      if (res.offline || res.notInstalled){
+        fieldError('liPw', '지금은 연맹 회원 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요');
+        return;
+      }
+      if (typeof res.remaining === 'number' && res.remaining <= 3){
+        fieldError('liPw', (id.indexOf('@') > -1 ? '이메일 또는 비밀번호가 일치하지 않습니다' : '휴대폰 번호 또는 비밀번호가 일치하지 않습니다') + ' — ' + res.remaining + '회 더 틀리면 15분 잠깁니다');
+        return;
+      }
+      fieldError('liPw', id.indexOf('@') > -1 ? '이메일 또는 비밀번호가 일치하지 않습니다' : '휴대폰 번호 또는 비밀번호가 일치하지 않습니다');
     }).catch(function(){
       done();
       showToast('로그인 중 문제가 발생했습니다', '잠시 후 다시 시도해 주세요');
@@ -5650,15 +6034,19 @@ body.lsc-lock{overflow:hidden}
     if (signupBtn){ signupBtn.dataset.label = signupBtn.textContent; signupBtn.disabled = true; signupBtn.textContent = '가입 처리 중…'; }
     var restore = function(){ if (signupBtn){ signupBtn.disabled = false; signupBtn.textContent = signupBtn.dataset.label || '가입하고 시작하기'; } };
 
-    hashPassword(pw).then(function(hash){
-      var payload = {
-        name: name, phone: phone, password_hash: hash,
-        address: address, address_detail: addressDetail,
-        gender: gender, birth: birth, email: email,
-        club: club, region: region, tier: level,
-        agree_marketing: marketing
-      };
-      return signupDb(payload).then(function(res){ return { res: res, hash: hash, payload: payload }; });
+    var payload = {
+      name: name, phone: phone, password: pw,
+      address: address, address_detail: addressDetail,
+      gender: gender, birth: birth, email: email,
+      club: club, region: region, tier: level,
+      agree_marketing: marketing,
+      privacy_agreed: true, terms_agreed: true,
+      privacy_version: '2026-12-02'
+    };
+    signupDb(payload).then(function(res){
+      if (!res.ok) return { res: res, token: '' };
+      /* 가입 직후 같은 비밀번호로 로그인해 세션 토큰만 받습니다(비밀번호 저장 안 함). */
+      return loginDb(phone, pw).then(function(l){ return { res: res, token: (l && l.ok) ? l.token : '' }; });
     }).then(function(x){
       var res = x.res;
       if (!res.ok && (res.error === 'DUPLICATE_PHONE' || res.error === 'DUPLICATE_EMAIL')){
@@ -5688,10 +6076,9 @@ body.lsc-lock{overflow:hidden}
         if (email && localFind(email)){ restore(); fieldError('suEmail', '이미 가입된 이메일입니다'); $('#suEmail').focus(); return; }
       }
 
-      member = res.ok ? res.member : normLocal(x.payload);
-      if (local) member.passwordHash = x.hash;
+      member = res.ok ? res.member : normLocal(payload);
       localSaveMember(member);
-      beginSession(member, phone, x.hash, true);
+      beginSession(member, phone, x.token, true);
       restore();
       fillDone(member);
       setAuthView('done');
@@ -6135,7 +6522,7 @@ body.lsc-lock{overflow:hidden}
   }
   var findPwBtn = $('#findPw');
   if (findPwBtn) findPwBtn.addEventListener('click', function(){
-    showToast('비밀번호 찾기는 준비 중입니다', '정식 오픈 시 가입한 휴대폰 번호로 재설정 안내를 드립니다');
+    if (window.kppgfOpenFindPw) window.kppgfOpenFindPw();
   });
 
   /* ==================================================================
@@ -6392,7 +6779,7 @@ body.lsc-lock{overflow:hidden}
     var n2 = n2El ? n2El.value : '';
     admPwErr('');
     if (!cur){ admPwErr(pwTarget === 'staff' ? '대표자 마스터 비밀번호를 입력해 주세요' : '현재 관리자 비밀번호를 입력해 주세요'); if (curEl) curEl.focus(); return; }
-    if (n1.length < 6){ admPwErr('새 비밀번호를 6자 이상으로 입력해 주세요'); if (n1El) n1El.focus(); return; }
+    if (n1.length < 8){ admPwErr('새 비밀번호를 8자 이상으로 입력해 주세요'); if (n1El) n1El.focus(); return; }
     if (n1 !== n2){ admPwErr('새 비밀번호가 일치하지 않습니다'); if (n2El) n2El.focus(); return; }
     if (pwTarget === 'master' && n1 === cur){ admPwErr('지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요'); if (n1El) n1El.focus(); return; }
 
@@ -6400,22 +6787,24 @@ body.lsc-lock{overflow:hidden}
     if (btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
     var done = function(){ if (btn){ btn.disabled = false; btn.textContent = PW_TEXT[pwTarget].ok; } };
 
-    Promise.all([hashPassword(cur), hashPassword(n1)]).then(function(hs){
-      var call = (pwTarget === 'staff')
-        ? rpc('kppgf_admin_change_password', { p_old_hash: hs[0], p_new_hash: hs[1], p_target: 'staff' })
-        : changeMasterPw(hs[0], hs[1]);
-      return call.then(function(r){ return { r: r, h: hs[1] }; });
-    }).then(function(x){
+    /* 비밀번호는 해시 없이 그대로 보냅니다(서버 bcrypt). */
+    (pwTarget === 'staff'
+      ? rpc('kppgf_admin_change_password', { p_old_hash: cur, p_new_hash: n1, p_target: 'staff', p_actor_hash: adminHash })
+        .then(function(r){
+          if (r.status === 404) return rpc('kronos_admin_change_password', { p_actor_hash: adminHash, p_old_hash: cur, p_new_hash: n1, p_target: 'staff' });
+          return r;
+        })
+      : changeMasterPw(cur, n1)
+    ).then(function(r){
       done();
-      var d = x.r.data || {};
-      if (x.r.ok && d.ok){
+      var d = r.data || {};
+      if (r.ok && d.ok){
         if (pwTarget === 'staff'){
           closePwModal();
           showToast('직원용 실무 비밀번호를 재설정했습니다', '이제 직원은 새 비밀번호로만 관리자 화면에 들어올 수 있습니다');
           return;
         }
-        adminHash = x.h;          /* 현재 세션 해시 갱신 — 다음 저장·명단 조회에 바로 사용 */
-        ADMIN_HASH = x.h;
+        adminHash = n1;          /* 현재 세션 비밀번호 갱신 — 다음 저장·명단 조회에 바로 사용 */
         closePwModal();
         showToast('대표자 마스터 비밀번호를 변경했습니다', '다음부터 새 비밀번호로 관리자 모드에 들어오세요');
         return;
@@ -6425,15 +6814,15 @@ body.lsc-lock{overflow:hidden}
       if (d.error === 'INVALID_HASH'){ admPwErr('새 비밀번호 형식이 올바르지 않습니다'); return; }
       if (d.error === 'INVALID_TARGET'){ admPwErr('변경 대상을 선택해 주세요'); return; }
       if (d.error === 'DUPLICATE_PASSWORD'){ admPwErr('마스터와 직원 비밀번호는 같을 수 없습니다 — 다른 비밀번호를 입력해 주세요'); return; }
-      if (pwTarget === 'staff' && (x.r.status === 404 || x.r.status === 400)){
+      if (pwTarget === 'staff' && (r.status === 404 || r.status === 400)){
         admPwErr('DB에 권한 분리 SQL이 아직 없습니다 — Supabase SQL Editor에서 supabase/add_kppgf_admin_roles.sql을 실행해 주세요');
         return;
       }
-      if (x.r.status === 404 || x.r.status === 400){
+      if (r.status === 404 || r.status === 400){
         admPwErr('DB에 비밀번호 변경 함수가 아직 없습니다 — Supabase에서 supabase/add_kppgf_admin_members.sql을 실행해 주세요');
         return;
       }
-      if (x.r.offline){ admPwErr('지금은 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요'); return; }
+      if (r.offline){ admPwErr('지금은 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요'); return; }
       admPwErr('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요');
     }).catch(function(){
       done();
@@ -6469,9 +6858,8 @@ body.lsc-lock{overflow:hidden}
      ================================================================== */
   window.KppgfDB = {
     config: { url: BASE, key: KEY },
-    adminHashDefault: ADMIN_HASH,
-    staffHashDefault: STAFF_HASH,
     hashPassword: hashPassword,
+    adminSecret: function(){ return adminHash; },
     adminCheck: adminCheck,
     /* 관리자 로그인 판별 — { ok, role:'master'|'staff', source } */
     adminAuth: adminAuth,
@@ -6508,7 +6896,8 @@ body.lsc-lock{overflow:hidden}
     isAdmin: function(){ return adminOn; },
     isEditing: function(){ return adminEdit; },
     isOnline: function(){ return net.online !== false; },
-    session: function(){ return session; }
+    session: function(){ return session; },
+    rpc: rpc
   };
 
   function init(){
@@ -7956,7 +8345,8 @@ body.lsc-lock{overflow:hidden}
     var payload = {
       name: v.name, phone: v.phone, email: v.email,
       category: v.category, title: v.title, content: v.content,
-      hash: (s && s.hash) || ''
+      hash: (s && s.hash) || '',
+      privacy_agreed: true
     };
 
     rpc('kppgf_inquiry_submit', { p: payload }).then(function(r){
@@ -7972,6 +8362,7 @@ body.lsc-lock{overflow:hidden}
         if (code === 'INVALID_TITLE') return formErr('제목을 2자 이상 입력해 주세요.');
         if (code === 'INVALID_CONTENT') return formErr('문의 내용을 5자 이상 입력해 주세요.');
         if (code === 'INVALID_NAME') return formErr('이름을 입력해 주세요.');
+        if (code === 'PRIVACY_REQUIRED') return formErr('개인정보 수집·이용에 동의해 주세요.');
         return formErr('문의를 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
       }
       if (r.status === 404 || r.status === 400 || r.offline || r.status === 0){
