@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light only" />
 <title>(사)대한프로파크골프연맹 | KPPGF — KOREA PROFESSIONAL PARK GOLF FEDERATION</title>
 <meta name="description" content="(사)대한프로파크골프연맹(KPPGF) 공식 홈페이지. 대구광역시 사단법인 설립 추진, 영남일보 후원·상호 협력. 공식 규정집 8편 28장 117조, 3초 구장 룰·벌타 사전, 프로·심판·지도자 자격 체계, 공인 파트너." />
 <meta name="theme-color" content="#0B4433" />
@@ -165,6 +166,9 @@
    Point accent: Federation Gold #B58D3D (엠블럼·배지 한정)
    ========================================================================== */
 :root{
+  /* 삼성 인터넷·안드로이드 웹뷰의 다크 모드 자동 반전 방지 — 이 사이트는 항상 밝은 화면 */
+  color-scheme: light;        /* 구형 브라우저용 */
+  color-scheme: light only;   /* 다크 모드 강제 반전 차단 */
   --forest:#0A4A37;          /* 딥 에메랄드 — 제목·버튼 */
   --forest-2:#0E6B4F;
   --forest-3:#127A56;
@@ -3357,7 +3361,7 @@ body.lsc-lock{overflow:hidden}
         <div class="f2">
           <div class="field">
             <label for="suPw">비밀번호</label>
-            <input id="suPw" type="password" autocomplete="new-password" placeholder="6자 이상" />
+            <input id="suPw" type="password" autocomplete="new-password" placeholder="8자 이상" />
             <p class="err"></p>
           </div>
           <div class="field">
@@ -3674,7 +3678,7 @@ body.lsc-lock{overflow:hidden}
     </div>
     <form id="admPwChangeForm" novalidate>
       <div class="adm-pw-row"><label for="admPwCur" id="admPwCurLab">현재 비밀번호</label><input id="admPwCur" type="password" autocomplete="current-password" placeholder="현재 관리자 비밀번호" /></div>
-      <div class="adm-pw-row"><label for="admPwNew" id="admPwNewLab">새 비밀번호</label><input id="admPwNew" type="password" autocomplete="new-password" placeholder="6자 이상" /></div>
+      <div class="adm-pw-row"><label for="admPwNew" id="admPwNewLab">새 비밀번호</label><input id="admPwNew" type="password" autocomplete="new-password" placeholder="8자 이상" /></div>
       <div class="adm-pw-row"><label for="admPwNew2" id="admPwNew2Lab">새 비밀번호 확인</label><input id="admPwNew2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" /></div>
       <p class="adm-err" id="admPwErr"></p>
       <div class="adm-actions">
@@ -5195,7 +5199,7 @@ body.lsc-lock{overflow:hidden}
   function signupDb(payload){
     return rpc('kppgf_member_signup', { p: payload }).then(function(r){
       if (r.ok && r.data && r.data.ok && r.data.member) return { ok: true, member: mapMember(r.data.member), source: 'db' };
-      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'UNKNOWN' };
+      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'UNKNOWN', reason: r.data.reason || '' };
       if (r.status === 404 || r.status === 400) return { ok: false, notInstalled: true };
       if (r.offline) return { ok: false, offline: true };
       return { ok: false, error: 'SERVER', status: r.status };
@@ -6017,7 +6021,9 @@ body.lsc-lock{overflow:hidden}
     }
     if (!gender){ fieldError('suGenderM', '성별을 선택해 주세요'); fail = fail || $('#suGenderM'); }
     if (email && !isEmail(email)){ fieldError('suEmail', '이메일 형식을 확인해 주세요 (선택 항목입니다)'); fail = fail || $('#suEmail'); }
-    if (pw.length < 6){ fieldError('suPw', '비밀번호를 6자 이상으로 입력해 주세요'); fail = fail || $('#suPw'); }
+    if (pw.length < 8){ fieldError('suPw', '비밀번호를 8자 이상으로 입력해 주세요'); fail = fail || $('#suPw'); }
+    else if (pw.length > 72){ fieldError('suPw', '비밀번호는 72자 이하로 입력해 주세요'); fail = fail || $('#suPw'); }
+    else if (phone && pw.replace(/[^0-9]/g, '') === phone){ fieldError('suPw', '휴대폰 번호와 같은 비밀번호는 사용할 수 없어요'); fail = fail || $('#suPw'); }
     else if (pw !== pw2){ fieldError('suPw2', '비밀번호가 일치하지 않습니다'); fail = fail || $('#suPw2'); }
     if (fail){ fail.focus(); return; }
 
@@ -6060,6 +6066,38 @@ body.lsc-lock{overflow:hidden}
         fieldError('suPhone', '이미 가입된 휴대폰 번호입니다');
         $('#suPhone').focus();
         showToast('이미 가입된 휴대폰 번호입니다', '로그인하거나 다른 번호로 가입해 주세요');
+        return;
+      }
+      if (!res.ok && res.error === 'WEAK_PASSWORD'){
+        restore();
+        var pwMsg = '사용할 수 없는 비밀번호예요 — 다른 비밀번호를 입력해 주세요';
+        if (res.reason === 'TOO_SHORT') pwMsg = '비밀번호를 8자 이상으로 입력해 주세요';
+        else if (res.reason === 'TOO_LONG') pwMsg = '비밀번호는 72자 이하로 입력해 주세요';
+        else if (res.reason === 'PHONE') pwMsg = '휴대폰 번호와 같은 비밀번호는 사용할 수 없어요';
+        fieldError('suPw', pwMsg);
+        $('#suPw').focus();
+        showToast(pwMsg, '다른 비밀번호를 입력해 주세요');
+        return;
+      }
+      if (!res.ok && res.error === 'INVALID_PHONE'){
+        restore();
+        fieldError('suPhone', '휴대폰 번호를 정확히 입력해 주세요 (010-0000-0000)');
+        $('#suPhone').focus();
+        showToast('휴대폰 번호를 확인해 주세요', '010-0000-0000 형식으로 다시 입력해 주세요');
+        return;
+      }
+      if (!res.ok && res.error === 'INVALID_NAME'){
+        restore();
+        fieldError('suName', '이름을 입력해 주세요');
+        $('#suName').focus();
+        showToast('이름을 입력해 주세요', '가입자 성함을 정확히 적어 주세요');
+        return;
+      }
+      if (!res.ok && res.error === 'PRIVACY_REQUIRED'){
+        restore();
+        $('#termsWarn').classList.add('on');
+        if (authBody) authBody.scrollTop = authBody.scrollHeight;
+        showToast('개인정보 수집·이용 동의가 필요합니다', '필수 약관에 동의해야 가입할 수 있습니다');
         return;
       }
       if (!res.ok && !res.offline && !res.notInstalled){
