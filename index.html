@@ -432,8 +432,10 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;line-h
 
 /* ② 엠블럼 위 산타모자 — 흰 헤더에서도 또렷하게 보이도록 얇은 진홍 테두리 + 옅은 그림자 */
 .brand__logo{position:relative;display:flex;flex:none}
-.xmas-hat{display:none;position:absolute;right:-6px;top:-7px;width:26px;height:22px;z-index:3;
-  transform:rotate(-13deg);transform-origin:60% 82%;pointer-events:none;
+/* 2026-12-04: 산타모자 방향 수정 — 왼쪽(뽀글이)이 높고 오른쪽(챙)이 낮게.
+   엠블럼 오른쪽 끝(연맹 로고 끝부분)에 챙이 걸치고 뽀글이 왼쪽 위로 흘러내립니다. */
+.xmas-hat{display:none;position:absolute;right:-9px;top:-4px;width:24px;height:20px;z-index:3;
+  transform:rotate(36deg);transform-origin:45% 85%;pointer-events:none;
   filter:drop-shadow(0 1px 1.5px rgba(6,43,33,.26))}
 .season-xmas .xmas-hat{display:block}
 .xmas-hat svg{display:block;width:100%;height:100%;overflow:visible}
@@ -1135,7 +1137,7 @@ body.mnav-open .sfont, body.mnav-open .totop{display:none}
   .xmas-badge{font-size:calc(9.8px * var(--kppgf-fs, 1));letter-spacing:.05em;gap:7px;padding:6px 13px 6px 11px;margin-top:16px}
   .xmas-badge__tree{font-size:calc(12px * var(--kppgf-fs, 1))}
   .xmas-badge b{letter-spacing:.1em}
-  .xmas-hat{width:23px;height:19px;right:-5px;top:-6px}
+  .xmas-hat{width:21px;height:18px;right:-8px;top:-3px}
   .proj__nav{grid-template-columns:1fr}
   .proj-item{grid-template-columns:1fr;gap:6px}
   .letter__head{padding:14px 18px}
@@ -2325,7 +2327,7 @@ body.lsc-lock{overflow:hidden}
       <span class="brand__logo">
         <img class="brand__mark" src="assets/img/kppgf_seal.png" alt="대한프로파크골프연맹 엠블럼" />
         <!-- 시즌 스페셜 테마(크리스마스)에서만 엠블럼 위에 앉는 산타모자 -->
-        <span class="xmas-hat" aria-hidden="true"><svg viewBox="0 0 24 20" fill="none"><path d="M3.6 16.6C5.6 9.8 8.6 4.4 13.4 2.3c1.9-.8 3.9-.2 4.8 1.4.8 1.4.5 3-.6 4.4l-1.4 1.8c3 .1 4.6 2.6 4.2 4.6-.2 1-1 1.8-2.1 1.9L3.6 16.6z" fill="#C0392B" stroke="#7E241C" stroke-width="0.8" stroke-linejoin="round"/><path d="M3.9 16.7h16.6" stroke="#D9CFB8" stroke-width="4.2" stroke-linecap="round"/><path d="M3.9 16.7h16.6" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><circle cx="16.9" cy="3.4" r="2.8" fill="#FFFFFF" stroke="#D9CFB8" stroke-width="0.9"/></svg></span>
+        <span class="xmas-hat" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 24 20" fill="none" style="overflow:visible"><path d="M3.6 16.6C5.6 9.8 8.6 4.4 13.4 2.3c1.9-.8 3.9-.2 4.8 1.4.8 1.4.5 3-.6 4.4l-1.4 1.8c3 .1 4.6 2.6 4.2 4.6-.2 1-1 1.8-2.1 1.9L3.6 16.6z" fill="#C0392B" stroke="#7E241C" stroke-width="0.7" stroke-linejoin="round"/><path d="M3.9 16.65h16.3" stroke="#D9CFB8" stroke-width="4.2" stroke-linecap="round"/><path d="M3.9 16.65h16.3" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><circle cx="17.8" cy="10.6" r="2.4" fill="#FFFFFF" stroke="#D9CFB8" stroke-width="0.8"/></svg></span>
       </span>
       <span class="brand__txt">
         <b>(사)대한프로파크골프연맹</b>
