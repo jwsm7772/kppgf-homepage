@@ -2290,6 +2290,126 @@ body.lsc-lock{overflow:hidden}
   .inq-card__act button{flex:1}
 }
 
+/* ==========================================================================
+   2026-12-05 개편 · 연맹 비전 12장 슬라이드 / 요약 인포그래픽 / 확대 뷰어
+   — 순백 바탕 · 큰 글씨 · 큰 버튼 (어르신 가독성 우선)
+   ========================================================================== */
+
+/* ---------- ① 자주 찾는 메뉴 안쪽 · 12장 전체 보기 버튼 ---------- */
+.deck-cta{display:flex;align-items:center;gap:14px;width:100%;max-width:880px;margin:12px auto 4px;
+  padding:12px 16px;border-radius:14px;color:#fff;text-align:left;
+  background:linear-gradient(135deg,#0A4A37 0%,#127A56 62%,#1B8461 100%);
+  box-shadow:0 18px 34px -26px rgba(6,43,33,.95);transition:transform .2s,box-shadow .2s}
+.deck-cta:hover{transform:translateY(-2px);box-shadow:0 24px 42px -26px rgba(6,43,33,1)}
+.deck-cta:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.deck-cta__ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);
+  display:grid;place-items:center;font-size:calc(22px * var(--kppgf-fs, 1));line-height:1;flex:none}
+.deck-cta__t{flex:1;min-width:0}
+.deck-cta .cta-s{display:none}
+.deck-cta__t b{display:block;font-size:calc(15.5px * var(--kppgf-fs, 1));font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.deck-cta__t small{display:block;margin-top:2px;font-size:calc(11.5px * var(--kppgf-fs, 1));
+  color:rgba(255,255,255,.8);line-height:1.45;letter-spacing:-.01em}
+.deck-cta__go{flex:none;display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  background:#fff;color:#0A4A37;font-size:calc(13px * var(--kppgf-fs, 1));font-weight:800;padding:10px 15px;white-space:nowrap}
+
+/* ---------- ② 요약 인포그래픽 (자주 찾는 메뉴 바로 아래) ---------- */
+.summary{padding:52px 0 6px}
+.summary__pc{display:block}
+.summary__mo{display:none}
+
+/* ---------- ③ 슬라이드 카드 (누르면 확대) ---------- */
+.deck{margin-top:4px}
+.deck__grid{display:grid;grid-template-columns:1fr;gap:20px}
+.deck__grid--2{grid-template-columns:repeat(2,1fr)}
+.deck__grid--3{grid-template-columns:repeat(3,1fr)}
+.deck__row-gap{margin-top:20px}
+.shot{position:relative;display:block;width:100%;padding:0;overflow:hidden;cursor:zoom-in;
+  background:#fff;border:1px solid #E2E8F0;border-radius:16px;
+  box-shadow:0 22px 46px -38px rgba(6,43,33,.55);transition:border-color .2s,box-shadow .2s,transform .2s}
+.shot:hover{border-color:#BFD8CC;box-shadow:0 26px 52px -34px rgba(6,43,33,.6);transform:translateY(-2px)}
+.shot:focus-visible{outline:3px solid var(--forest-3);outline-offset:3px}
+.shot img{display:block;width:100%;height:auto}
+.shot__zoom{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;
+  padding:7px 12px;border-radius:999px;background:rgba(10,74,55,.92);color:#fff;
+  font-size:calc(11.5px * var(--kppgf-fs, 1));font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.9);pointer-events:none}
+
+/* ---------- ④ 12장 확대 뷰어 ---------- */
+.deck-modal{position:fixed;inset:0;z-index:140;display:none;flex-direction:column;background:#fff}
+.deck-modal.on{display:flex}
+.deck-modal__bar{flex:none;display:flex;align-items:center;gap:10px;height:58px;padding:0 14px;border-bottom:1px solid #E2E8F0;background:#fff}
+.deck-modal__title{font-size:calc(14px * var(--kppgf-fs, 1));font-weight:800;color:#0A4A37;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-modal__count{margin-left:auto;flex:none;font-size:calc(14px * var(--kppgf-fs, 1));font-weight:800;color:#0A4A37;
+  background:#F1F5F9;border-radius:999px;padding:6px 13px;font-variant-numeric:tabular-nums}
+.deck-modal__x{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:20px;color:#0F172A;background:#F1F5F9;transition:background .2s}
+.deck-modal__x:hover{background:#E2E8F0}
+.deck-modal__stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.deck-modal__frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;touch-action:none;cursor:zoom-in}
+.deck-modal__frame img{max-width:100%;max-height:100%;width:auto;height:auto;
+  transform-origin:center center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.deck-modal__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:56px;height:56px;
+  border-radius:50%;background:#fff;border:1px solid #CBD5E1;box-shadow:0 14px 30px -20px rgba(6,43,33,.9);
+  display:grid;place-items:center;font-size:27px;line-height:1;color:#0A4A37;transition:background .2s,border-color .2s}
+.deck-modal__nav:hover{background:#F1F5F9;border-color:#0A4A37}
+.deck-modal__nav--prev{left:14px}
+.deck-modal__nav--next{right:14px}
+.deck-modal__foot{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #E2E8F0;background:#fff}
+.deck-modal__zbtn{height:44px;min-width:54px;padding:0 14px;border-radius:10px;border:1px solid #CBD5E1;
+  background:#fff;font-size:calc(14px * var(--kppgf-fs, 1));font-weight:800;color:#0A4A37}
+.deck-modal__zbtn:hover{background:#F1F5F9}
+.deck-modal__hint{margin-left:4px;font-size:calc(11.5px * var(--kppgf-fs, 1));color:#475569;letter-spacing:-.01em}
+
+@media (max-width:1100px){
+  .deck__grid--3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .deck-cta{padding:11px 13px;gap:11px;margin-top:10px}
+  .deck-cta__ico{width:40px;height:40px;font-size:calc(19px * var(--kppgf-fs, 1))}
+  .deck-cta__t b{font-size:calc(14px * var(--kppgf-fs, 1))}
+  .deck-cta__t small{font-size:calc(10.5px * var(--kppgf-fs, 1))}
+  .deck-cta__go{padding:9px 12px;font-size:calc(12px * var(--kppgf-fs, 1))}
+  .summary{padding:40px 0 4px}
+  .summary__pc{display:none}
+  .summary__mo{display:grid;gap:14px}
+  .deck__grid,.deck__grid--2,.deck__grid--3{grid-template-columns:1fr;gap:14px}
+  .deck__row-gap{margin-top:14px}
+  .shot{border-radius:14px}
+  .shot__zoom{right:8px;bottom:8px;padding:6px 10px;font-size:calc(11px * var(--kppgf-fs, 1))}
+  .deck-modal__bar{height:54px;padding:0 10px;gap:8px}
+  .deck-modal__title{font-size:calc(12.5px * var(--kppgf-fs, 1))}
+  .deck-modal__count{font-size:calc(12.5px * var(--kppgf-fs, 1));padding:5px 10px}
+  .deck-modal__x{width:42px;height:42px;font-size:18px}
+  .deck-modal__nav{width:46px;height:46px;font-size:23px}
+  .deck-modal__nav--prev{left:6px}
+  .deck-modal__nav--next{right:6px}
+  .deck-modal__foot{flex-wrap:wrap;row-gap:6px}
+  .deck-modal__hint{display:block;order:3;width:100%;text-align:center;margin:0;
+    font-size:calc(10.5px * var(--kppgf-fs, 1));color:#475569}
+}
+/* 모바일 요약 카드: 사진 위 배지를 빼고 카드 아래 안내 줄로 */
+.shot__cap{display:none}
+@media (max-width:860px){
+  .summary__mo .shot__zoom{display:none}
+  .shot__cap{display:block;margin:2px 4px 0;font-size:calc(11.5px * var(--kppgf-fs, 1));font-weight:800;color:#0B7A57;text-align:right}
+  .summary__mo{gap:18px}
+}
+@media (max-width:520px){
+  /* 아주 좁은 화면: 버튼 문구가 3~4줄로 늘어나지 않게 */
+  .deck-cta__t small{display:none}
+  .deck-cta__t b{font-size:calc(13px * var(--kppgf-fs, 1));line-height:1.3}
+  .deck-cta .cta-l{display:none}
+  .deck-cta .cta-s{display:inline}
+  .deck-cta__go{padding:8px 11px;font-size:calc(11.5px * var(--kppgf-fs, 1))}
+  .deck-cta{gap:9px;padding:10px 11px}
+  .deck-cta__ico{width:36px;height:36px;font-size:calc(17px * var(--kppgf-fs, 1))}
+}
+/* 연맹 소개 — 문구 삭제 후 인용구를 위로 당겨 빈 공간 정리 */
+#about .masthead{margin-bottom:30px}
+
 </style>
 <!-- 시즌 스페셜 테마 — 첫 화면부터 관리자 설정(크리스마스 / 일반)대로 그립니다. 저장값이 없으면 크리스마스 ON -->
 <script>
@@ -2488,6 +2608,39 @@ body.lsc-lock{overflow:hidden}
           <span class="qnav__ico" aria-hidden="true">⚡&#xFE0F;</span><b>전자 스코어링</b>
         </a>
       </nav>
+
+      <button type="button" class="deck-cta" data-open="deck" data-index="0">
+        <span class="deck-cta__ico" aria-hidden="true">📊</span>
+        <span class="deck-cta__t">
+          <b><span class="cta-l">연맹 비전·운영체계 12장 한눈에 보기</span><span class="cta-s">연맹 비전 12장 한눈에 보기</span></b>
+          <small>설립 비전부터 자격 체계·경기 운영 표준까지 12장으로</small>
+        </span>
+        <span class="deck-cta__go">전체 보기 <span aria-hidden="true">→</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 연맹 비전 요약 인포그래픽 ===================== -->
+<section class="summary" id="summary" aria-label="연맹 설립 비전과 자격·운영 체계 한눈에 보기">
+  <div class="wrap">
+    <!-- PC · 태블릿: 가로형 1장 전체 배치 -->
+    <button type="button" class="shot summary__pc" data-open="summary" data-index="0" aria-label="연맹 비전 요약 인포그래픽 크게 보기">
+      <img src="assets/img/kppgf_summary.webp" alt="(사)대한프로파크골프연맹 비전과 자격 및 운영 체계 — 연맹 설립 비전과 주요 추진 과제, 자격 구분 기준 안내, 자격 체계 및 경기 운영 표준" width="2048" height="1143" loading="lazy" decoding="async" />
+      <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
+    </button>
+    <!-- 모바일: 왼쪽 칼럼 / 오른쪽 칼럼을 2장으로 나눠 크게 -->
+    <div class="summary__mo">
+      <button type="button" class="shot" data-open="summary-mo" data-index="0" aria-label="연맹 설립 비전과 주요 추진 과제, 자격 구분 기준 안내 크게 보기">
+        <img src="assets/img/summary_mobile_1.webp" alt="연맹 설립 비전 및 주요 추진 과제 — 열린 체육 환경 조성·세대통합과 사회환원·산업 연계와 전문화, 자격 구분 기준 안내 표" width="1010" height="1079" loading="lazy" decoding="async" />
+        <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
+      </button>
+      <span class="shot__cap">🔍 눌러서 크게 보기</span>
+      <button type="button" class="shot" data-open="summary-mo" data-index="1" aria-label="자격 체계 및 경기 운영 표준 크게 보기">
+        <img src="assets/img/summary_mobile_2.webp" alt="자격 체계 및 경기 운영 표준 — 프로 표준 4-4-1 코스, 실시간 스코어링 시스템, 투명한 툴 체계 구축" width="1024" height="991" loading="lazy" decoding="async" />
+        <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
+      </button>
+      <span class="shot__cap">🔍 눌러서 크게 보기</span>
     </div>
   </div>
 </section>
@@ -2500,7 +2653,6 @@ body.lsc-lock{overflow:hidden}
         <span class="eyebrow">연맹 소개</span>
         <h2>대한민국 파크골프의<br />공정한 프로화를 위하여</h2>
       </div>
-      <p>3대가 즐기는 생활체육을, 공정한 프로스포츠로.</p>
     </div>
 
     <div class="lead">
@@ -2521,180 +2673,42 @@ body.lsc-lock{overflow:hidden}
       </div>
     </div>
 
-    <div class="proj">
-      <div class="proj__body">
-        <article class="proj-item rv" id="proj-a">
-          <span class="proj-item__no">(가)</span>
-          <div>
-            <h4>파크골프 · 스크린파크골프 보급</h4>
-            <p>누구나 참여하는 생활체육 기반을 넓힙니다.</p>
-          </div>
-        </article>
-        <article class="proj-item rv" id="proj-b">
-          <span class="proj-item__no">(나)</span>
-          <div>
-            <h4>전문인력 육성 및 자격제도</h4>
-            <p>프로·지도자·심판·경기운영요원을 교육하고 자격을 운영합니다.</p>
-            <span class="note">프로는 전국대회 입상자 · 심판·지도자는 문체부 인가 후 발급</span>
-          </div>
-        </article>
-        <article class="proj-item rv" id="proj-c">
-          <span class="proj-item__no">(다)</span>
-          <div>
-            <h4>국내외 대회 개최·운영</h4>
-            <p>프로·아마추어 대회로 공정한 경기 무대를 만듭니다.</p>
-          </div>
-        </article>
-        <article class="proj-item rv" id="proj-d">
-          <span class="proj-item__no">(라)</span>
-          <div>
-            <h4>사회환원 — 한마음장애인파크골프대회</h4>
-            <p>무장애 스포츠 환경을 조성합니다.</p>
-          </div>
-        </article>
-        <article class="proj-item rv" id="proj-e">
-          <span class="proj-item__no">(마)</span>
-          <div>
-            <h4>국내외 교류·협력</h4>
-            <p>관련 기관·해외 단체와 교류전을 엽니다.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <div class="outcome rv">
-      <h3>생활체육에서<br />프로스포츠로<small>기대 효과</small></h3>
-      <div>
-        <p data-edit-key="kppgf.about.effect">생활체육이 프로스포츠가 되면, 새로운 일자리와 스포츠 산업이 함께 자랍니다.</p>
-        <div class="outcome__keys"><span>생활체육</span><span>전문 프로스포츠</span><span>신규 일자리 창출</span></div>
-      </div>
-    </div>
-
-    <div class="facts rv">
-      <div class="fact">
-        <small>설립 주체</small>
-        <b>대구광역시 사단법인 설립 추진<em>대한민국 대구광역시</em></b>
-        <p>대구광역시에서 사단법인 설립을 추진합니다.</p>
-        <span class="tag">설립 추진</span>
-      </div>
-      <div class="fact">
-        <small>후원 · 협력</small>
-        <b>영남일보<em>지역 대표 언론사</em></b>
-        <p>영남일보의 후원과 상호 협력으로 출발합니다.</p>
-        <span class="tag">후원 · 상호 협력</span>
-      </div>
-    </div>
-
-    <div class="vision rv" style="margin-top:40px">
-      <div>
-        <span class="vision__label">설립 목적</span>
-        <b>전문화와<br />지속 가능한 발전</b>
-      </div>
-      <div>
-        <p>보급·교육·자격·대회·국제교류로 파크골프의 전문화를 이끕니다.</p>
-        <div class="outcome__keys" style="margin-top:12px"><span>보급·대중화</span><span>교육·자격 체계</span><span>전문인력 양성</span><span>대회·국제교류</span></div>
-        <details class="more">
-          <summary>설립 목적 전문 보기</summary>
-          <div class="more__body">
-            <p data-edit-key="kppgf.about.purpose">본 법인은 파크골프 및 스크린파크골프의 보급과 체계적인 교육·자격 체계 확립을 통해 국민건강 증진에 기여하고, 프로선수·지도자·심판 등 전문인력 양성, 학술·산업 연구, 대회 활성화 및 국제교류를 추진함으로써 파크골프의 전문화와 지속 가능한 발전을 도모하는 것을 목적으로 합니다.</p>
-          </div>
-        </details>
+    <div class="deck rv">
+      <div class="deck__grid deck__grid--2">
+        <button type="button" class="shot" data-open="deck" data-index="1" aria-label="2장 · 기존 파크골프의 한계와 KPPGF의 혁신 — 누구나 공정하게 참여할 수 있는 열린 프로스포츠 환경">
+          <img src="assets/slides/slide_02.webp" alt="기존 파크골프의 한계와 KPPGF의 혁신 — 누구나 공정하게 참여할 수 있는 열린 프로스포츠 환경" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
+        <button type="button" class="shot" data-open="deck" data-index="2" aria-label="3장 · 파크골프의 전문화와 지속 가능한 발전 — 프로화·표준화·전문화 3대 과제">
+          <img src="assets/slides/slide_03.webp" alt="파크골프의 전문화와 지속 가능한 발전 — 프로화·표준화·전문화 3대 과제" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===================== PLAN ===================== -->
-<section class="sec sec--mist" id="plan">
+<section class="sec sec--mist" id="plan" aria-label="사업 계획">
   <div class="wrap">
-    <div class="masthead rv">
-      <div class="masthead__t">
-        <span class="eyebrow">사업 계획</span>
-        <h2>파크골프의 프로화로,<br />세계적인 프로 단체를 향해</h2>
+    <h2 class="sr-only">사업 계획</h2>
+    <div class="deck rv">
+      <div class="deck__grid deck__grid--2">
+        <button type="button" class="shot" data-open="deck" data-index="7" aria-label="8장 · Core System 3 — 3대 세대통합 파크골프 축제">
+          <img src="assets/slides/slide_08.webp" alt="Core System 3 — 3대 세대통합 파크골프 축제" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
+        <button type="button" class="shot" data-open="deck" data-index="8" aria-label="9장 · Inclusive Growth — 모두의 에어웨이, 그리고 생태계 확장">
+          <img src="assets/slides/slide_09.webp" alt="Inclusive Growth — 모두의 에어웨이, 그리고 생태계 확장" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
       </div>
-      <p>종주국 일본을 넘어, 세계적인 프로 단체로.</p>
-    </div>
-
-    <div class="vision rv" style="background:#fff">
-      <div>
-        <span class="vision__label">추진 방향</span>
-        <b>프로화 · 표준화<br />전문화</b>
+      <div class="deck__row-gap">
+        <button type="button" class="shot" data-open="deck" data-index="10" aria-label="11장 · Masterplan — KPPGF 연간 마스터플랜 청사진">
+          <img src="assets/slides/slide_11.webp" alt="Masterplan — KPPGF 연간 마스터플랜 청사진" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
       </div>
-      <p>연계·양성·표준화로 파크골프 산업의 기준을 세웁니다.</p>
-    </div>
-
-    <ol class="tasks">
-      <li class="rv">
-        <div class="task__hd"><span>과제 1</span><b>프로화 및 글로벌 경쟁력</b></div>
-        <div class="task__bd">
-          <p>초·중·고·대학 연맹과 연계해 프로·심판을 양성하고, 시설·장비 표준을 연구합니다.</p>
-        </div>
-      </li>
-      <li class="rv">
-        <div class="task__hd"><span>과제 2</span><b>청년·미래세대 저변 확대</b></div>
-        <div class="task__bd">
-          <p>대학·청년층 보급 프로그램으로 세대 간 진입 장벽을 낮춥니다.</p>
-        </div>
-      </li>
-      <li class="rv">
-        <div class="task__hd"><span>과제 3</span><b>3대 통합 체육 사업</b></div>
-        <div class="task__bd">
-          <p>지자체·대학·언론과 함께 전국 규모의 3대 가족 대회를 엽니다.</p>
-        </div>
-      </li>
-      <li class="rv">
-        <div class="task__hd"><span>과제 4</span><b>사회환원 — 한마음장애인파크골프대회</b></div>
-        <div class="task__bd">
-          <p>무장애 스포츠 환경을 위한 대회를 운영합니다.</p>
-        </div>
-      </li>
-    </ol>
-
-    <div class="annual">
-      <div class="annual__hd rv">
-        <h3>연간 주요 사업계획</h3>
-        <span>대회 · 자격 · 세대통합 · 사회환원</span>
-      </div>
-      <div class="tours rv">
-        <article class="tour">
-          <span class="tour__label">필드 대회</span>
-          <h4>필드 파크골프 전국대회</h4>
-          <div class="tour__meta"><span>스마트 스코어링</span><span>4일 경기</span><span>전국 규모</span></div>
-        </article>
-        <article class="tour">
-          <span class="tour__label">스크린 대회</span>
-          <h4>스크린 파크골프 전국대회</h4>
-          <div class="tour__meta"><span>예선</span><span>본선</span><span>스크린 보급</span></div>
-        </article>
-      </div>
-      <details class="more">
-        <summary>연간 사업계획 표로 보기</summary>
-      <div class="tbl-wrap rv">
-        <table>
-          <caption>연간 주요 사업계획 요약 <small>(사)대한프로파크골프연맹 법인 운영 사항</small></caption>
-          <thead><tr><th scope="col">사업 분류</th><th scope="col">주요 내용 및 추진 방향</th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row">1. 대회 개최 사업</th>
-              <td>필드 파크골프 전국대회(4일 경기) · 스크린 파크골프 전국대회(예선/본선) · 지자체 및 스폰서 연계를 통한 지역 경제 활성화 및 스포츠 마케팅</td>
-            </tr>
-            <tr>
-              <th scope="row">2. 자격 검정 및 교육</th>
-              <td>대회 상위 성적자 및 전문 인력 대상 프로·심판·지도자 자격증 검정 및 보수 교육 실시</td>
-            </tr>
-            <tr>
-              <th scope="row">3. 세대통합 및 홍보</th>
-              <td>3대 가족 파크골프 축제, 청년·대학생 아카데미 운영 · 언론사 홍보 및 대외 협력 네트워크 구축</td>
-            </tr>
-            <tr>
-              <th scope="row">4. 사회환원 사업</th>
-              <td>한마음장애인파크골프대회 개최 — 장애인 체육 활동 활성화 및 건강 증진, 무장애 스포츠 환경 조성</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      </details>
-      <p class="sec-note">확정 일정은 대회 요강과 공지를 통해 안내합니다.</p>
     </div>
   </div>
 </section>
@@ -2751,90 +2765,15 @@ body.lsc-lock{overflow:hidden}
 </section>
 
 <!-- ===================== QUALIFICATION ===================== -->
-<section class="sec sec--sage" id="qualification">
+<section class="sec sec--sage" id="qualification" aria-label="자격과 아카데미">
   <div class="wrap">
-    <div class="masthead rv">
-      <div class="masthead__t">
-        <span class="eyebrow">자격과 교육</span>
-        <h2>자격의 기준을<br />분명하게 나눕니다</h2>
-      </div>
-      <p data-edit-key="kppgf.qual.desc">프로는 연맹 자체 인증, 심판·지도자는 문체부 민간자격 인가 후 발급입니다.</p>
-    </div>
-
-    <div class="steps">
-      <article class="step rv">
-        <div class="step__top">
-          <span class="step__stage">1단계 · 대회 검증</span>
-          <span class="q-badge q-badge--live">연맹 인증</span>
-        </div>
-        <span class="step__code" style="display:block;margin-top:8px">프로 인증</span>
-        <h3>프로(PRO) 인증서</h3>
-        <p>전국대회 순위권 입상자에게 연맹이 직접 인증합니다.</p>
-        <div class="step__flow"><b>전국대회 참가</b><i>→</i><b>순위권 입상</b><i>→</i><b>프로 인증서</b></div>
-      </article>
-
-      <article class="step rv">
-        <div class="step__top">
-          <span class="step__stage">2단계 · 인가 후 발급</span>
-          <span class="q-badge q-badge--wait">인가 후 발급</span>
-        </div>
-        <span class="step__code" style="display:block;margin-top:8px">심판 · 지도자</span>
-        <h3>심판 · 지도자 자격증</h3>
-        <p>문체부 민간자격 인가 후 교육·검정을 거쳐 발급합니다.</p>
-        <div class="step__flow"><b>민간자격 인가</b><i>→</i><b>교육·검정</b><i>→</i><b>자격증 발급</b></div>
-      </article>
-
-      <article class="step rv">
-        <div class="step__top">
-          <span class="step__stage">3단계 · 지도자 양성</span>
-          <span class="q-badge q-badge--wait">운영 준비</span>
-        </div>
-        <span class="step__code" style="display:block;margin-top:8px">아카데미</span>
-        <h3>지도자 아카데미</h3>
-        <p>이론·실기 교육을 갖춘 지도자 아카데미를 준비합니다.</p>
-        <div class="step__flow"><b>이론</b><i>→</i><b>실기</b><i>→</i><b>현장 교육</b></div>
-      </article>
-    </div>
-
-    <details class="more">
-      <summary>자격 구분 표로 보기</summary>
-    <div class="tbl-wrap qtable rv">
-      <table>
-        <caption>자격 구분 안내 <small>연맹 자체 인증 · 민간자격 구분</small></caption>
-        <thead>
-          <tr><th scope="col">자격</th><th scope="col">발급 주체 · 근거</th><th scope="col">현재 상태</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>프로(PRO) 인증서</b><span>연맹 자체 인증</span></td>
-            <td>연맹 주최 전국대회 순위권 입상</td>
-            <td class="st st--now">전국대회 입상 시 발급</td>
-          </tr>
-          <tr>
-            <td><b>심판 자격증</b><span>민간자격</span></td>
-            <td>문화체육관광부(한국직업능력연구원 PQI) 민간자격 등록</td>
-            <td class="st st--wait">인가 후 발급 예정</td>
-          </tr>
-          <tr>
-            <td><b>지도자 자격증</b><span>민간자격</span></td>
-            <td>문화체육관광부(한국직업능력연구원 PQI) 민간자격 등록</td>
-            <td class="st st--wait">인가 후 발급 예정</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    </details>
-
-    <div class="qnotice rv">
-      <span class="qnotice__ico">i</span>
-      <div>
-        <b>심판·지도자 자격증은 민간자격 등록 인가 전까지 발급하지 않습니다.</b>
-        <details class="more">
-          <summary>발급 기준 자세히 보기</summary>
-          <div class="more__body">
-            <p>연맹은 인가 전 자격증 발급을 안내하지 않으며, 인가 완료 후 공지되는 정식 절차에 따라서만 발급합니다. 프로(PRO) 인증서는 민간자격이 아닌 연맹 자체 인증으로, 연맹 주최 전국대회 입상자에게 발급됩니다.</p>
-          </div>
-        </details>
+    <h2 class="sr-only">자격과 아카데미</h2>
+    <div class="deck rv">
+      <div class="deck__grid">
+        <button type="button" class="shot" data-open="deck" data-index="3" aria-label="4장 · Core System 1 — 자격의 기준을 분명하게 나눕니다 (프로·심판·지도자)">
+          <img src="assets/slides/slide_04.webp" alt="Core System 1 — 자격의 기준을 분명하게 나눕니다 (프로·심판·지도자)" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2849,6 +2788,19 @@ body.lsc-lock{overflow:hidden}
         <h2>3초 룰 사전과<br />공식 규정집을 한곳에</h2>
       </div>
       <p>현장에서 3초, 모든 판정의 근거는 규정집 원문입니다.</p>
+    </div>
+
+    <div class="deck rv" style="margin-bottom:36px">
+      <div class="deck__grid deck__grid--2">
+        <button type="button" class="shot" data-open="deck" data-index="4" aria-label="5장 · The Standard — 판정의 기준, 현장에서 3초면 충분합니다">
+          <img src="assets/slides/slide_05.webp" alt="The Standard — 판정의 기준, 현장에서 3초면 충분합니다" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
+        <button type="button" class="shot" data-open="deck" data-index="6" aria-label="7장 · The Stage — 변별력과 공정성의 설계, 4-4-1 시스템">
+          <img src="assets/slides/slide_07.webp" alt="The Stage — 변별력과 공정성의 설계, 4-4-1 시스템" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
+      </div>
     </div>
 
     <div class="rules rv">
@@ -2929,6 +2881,15 @@ body.lsc-lock{overflow:hidden}
       <p>공인구·용구·대회 운영을 함께하는 공식 파트너.</p>
     </div>
 
+    <div class="deck rv" style="margin-bottom:36px">
+      <div class="deck__grid">
+        <button type="button" class="shot" data-open="deck" data-index="9" aria-label="10장 · Official Partners — 연맹의 기준을 현장에 구현하는 파트너">
+          <img src="assets/slides/slide_10.webp" alt="Official Partners — 연맹의 기준을 현장에 구현하는 파트너" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
+      </div>
+    </div>
+
     <div class="partners">
       <article class="pt rv">
         <div class="pt__media">
@@ -2986,43 +2947,19 @@ body.lsc-lock{overflow:hidden}
 </section>
 
 <!-- ===================== CHAMPIONSHIP ===================== -->
-<section class="sec sec--paper" id="championship">
+<section class="sec sec--paper" id="championship" aria-label="전국대회">
   <div class="wrap">
-    <div class="masthead rv">
-      <div class="masthead__t">
-        <span class="eyebrow">전국대회</span>
-        <h2>전국대회와<br />스마트 전자 스코어링</h2>
+    <h2 class="sr-only">전국대회</h2>
+    <div class="deck rv">
+      <div class="deck__grid">
+        <button type="button" class="shot" data-open="deck" data-index="5" aria-label="6장 · Core System 2 — 스마트 스코어링 기반 전국대회 운영">
+          <img src="assets/slides/slide_06.webp" alt="Core System 2 — 스마트 스코어링 기반 전국대회 운영" width="1376" height="768" loading="lazy" decoding="async" />
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+        </button>
       </div>
-      <p>프로 인증의 첫 무대, 기록은 본부로 바로 이어집니다.</p>
     </div>
 
-    <div class="flow rv" aria-label="스마트 전자 스코어링 흐름">
-      <div class="flow__step"><span class="flow__dot"></span><b>참가 등록</b><p>선수 등록 · 배번</p></div>
-      <div class="flow__step"><span class="flow__dot"></span><b>조 편성</b><p>코스 · 티오프</p></div>
-      <div class="flow__step"><span class="flow__dot"></span><b>홀별 기록</b><p>타수 · 마커 확인</p></div>
-      <div class="flow__step"><span class="flow__dot"></span><b>본부 전송</b><p>전자 기록 전송</p></div>
-      <div class="flow__step"><span class="flow__dot"></span><b>기록 확정</b><p>백카운트 · 확정</p></div>
-    </div>
-
-    <div class="feat-list rv">
-      <div class="feat">
-        <span class="feat__ck" aria-hidden="true">✓</span>
-        <div><b>연맹 주최 전국대회</b><p>연맹이 직접 주최하는 전국 규모 대회입니다.</p></div>
-      </div>
-      <div class="feat">
-        <span class="feat__ck" aria-hidden="true">✓</span>
-        <div><b>프로 인증 연계</b><p>순위권 입상자는 프로(PRO) 인증 대상입니다.</p></div>
-      </div>
-      <div class="feat">
-        <span class="feat__ck" aria-hidden="true">✓</span>
-        <div><b>표준 규정 적용</b><p>규정집과 경기위원 판정으로 운영합니다.</p></div>
-      </div>
-      <div class="feat">
-        <span class="feat__ck" aria-hidden="true">✓</span>
-        <div><b>스마트 전자 스코어링</b><p>홀 단위 기록을 본부에서 실시간 확인합니다.</p></div>
-      </div>
-    </div>
-    <div class="champ-cta rv">
+    <div class="champ-cta rv" style="margin-top:36px">
       <div class="champ-cta__txt">
         <span class="champ-cta__kicker">KRONOS · 공식 운영 파트너</span>
         <b>스마트 전자 스코어링은 크로노스 시스템으로 운영됩니다</b>
@@ -3036,7 +2973,6 @@ body.lsc-lock{overflow:hidden}
         <small class="champ-cta__url">kronosparkgolf.com/#scoring</small>
       </div>
     </div>
-    <p class="sec-note">대회 일정·참가 신청은 공지로 안내하며, 실제 운영은 대회 요강을 따릅니다.</p>
   </div>
 </section>
 
@@ -9659,6 +9595,214 @@ body.lsc-lock{overflow:hidden}
   window.KXRegion = { data: DATA, all: ALL, fill: fill, set: set, province: province, norm: norm, resolve: resolve, open: open };
 })();
 
+</script>
+<!-- ===================== 12장 슬라이드 확대 뷰어 ===================== -->
+<div class="deck-modal" id="deckModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="deckModalTitle">
+  <div class="deck-modal__bar">
+    <b class="deck-modal__title" id="deckModalTitle">연맹 비전·운영체계</b>
+    <span class="deck-modal__count" id="deckModalCount">1 / 12</span>
+    <button type="button" class="deck-modal__x" id="deckModalClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="deck-modal__stage">
+    <button type="button" class="deck-modal__nav deck-modal__nav--prev" id="deckModalPrev" aria-label="이전 장">‹</button>
+    <div class="deck-modal__frame" id="deckModalFrame">
+      <img id="deckModalImg" src="assets/slides/slide_01.webp" alt="" />
+    </div>
+    <button type="button" class="deck-modal__nav deck-modal__nav--next" id="deckModalNext" aria-label="다음 장">›</button>
+  </div>
+  <div class="deck-modal__foot">
+    <button type="button" class="deck-modal__zbtn" id="deckZoomOut" aria-label="축소">−</button>
+    <button type="button" class="deck-modal__zbtn" id="deckZoomReset">맞춤</button>
+    <button type="button" class="deck-modal__zbtn" id="deckZoomIn" aria-label="확대">＋</button>
+    <span class="deck-modal__hint">손가락으로 확대 · 좌우로 넘기기</span>
+  </div>
+</div>
+
+<script>
+/* 12장 슬라이드 · 요약 인포그래픽 확대 뷰어 (2026-12-05 개편) */
+(function(){
+  var SLIDES = [
+    {src:'assets/slides/slide_01.webp', alt:'표지 — 파크골프의 프로화를, 규정과 품격으로'},
+    {src:'assets/slides/slide_02.webp', alt:'기존 파크골프의 한계와 KPPGF의 혁신'},
+    {src:'assets/slides/slide_03.webp', alt:'파크골프의 전문화와 지속 가능한 발전 — 3대 과제'},
+    {src:'assets/slides/slide_04.webp', alt:'Core System 1 — 자격의 기준을 분명하게 나눕니다'},
+    {src:'assets/slides/slide_05.webp', alt:'The Standard — 판정의 기준, 현장에서 3초면 충분합니다'},
+    {src:'assets/slides/slide_06.webp', alt:'Core System 2 — 스마트 스코어링 기반 전국대회 운영'},
+    {src:'assets/slides/slide_07.webp', alt:'The Stage — 변별력과 공정성의 설계, 4-4-1 시스템'},
+    {src:'assets/slides/slide_08.webp', alt:'Core System 3 — 3대 세대통합 파크골프 축제'},
+    {src:'assets/slides/slide_09.webp', alt:'Inclusive Growth — 모두의 에어웨이, 그리고 생태계 확장'},
+    {src:'assets/slides/slide_10.webp', alt:'Official Partners — 연맹의 기준을 현장에 구현하는 파트너'},
+    {src:'assets/slides/slide_11.webp', alt:'Masterplan — KPPGF 연간 마스터플랜 청사진'},
+    {src:'assets/slides/slide_12.webp', alt:'Conclusion — 신뢰받는 무대를 향하여'}
+  ];
+  var G = {
+    deck: {title:'연맹 비전·운영체계 12장', items:SLIDES},
+    summary: {title:'연맹 비전 한눈에 보기', items:[
+      {src:'assets/img/kppgf_summary.webp', alt:'(사)대한프로파크골프연맹 비전과 자격 및 운영 체계'}
+    ]},
+    'summary-mo': {title:'연맹 비전 한눈에 보기', items:[
+      {src:'assets/img/summary_mobile_1.webp', alt:'연맹 설립 비전 및 주요 추진 과제, 자격 구분 기준 안내'},
+      {src:'assets/img/summary_mobile_2.webp', alt:'자격 체계 및 경기 운영 표준'}
+    ]}
+  };
+  var modal = document.getElementById('deckModal');
+  if (!modal) return;
+  var img = document.getElementById('deckModalImg');
+  var frame = document.getElementById('deckModalFrame');
+  var titleEl = document.getElementById('deckModalTitle');
+  var countEl = document.getElementById('deckModalCount');
+  var btnPrev = document.getElementById('deckModalPrev');
+  var btnNext = document.getElementById('deckModalNext');
+  var btnClose = document.getElementById('deckModalClose');
+
+  var list = SLIDES, idx = 0, title = '';
+  var scale = 1, tx = 0, ty = 0, MAX = 5;
+  var lastFocus = null;
+  var drag = null, pinch = null;
+  var touchStart = null;
+
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function apply(){
+    img.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+    frame.style.cursor = scale > 1.01 ? 'grab' : 'zoom-in';
+  }
+  function bound(){
+    var w = img.clientWidth, h = img.clientHeight;
+    var mx = Math.max(0, (w * (scale - 1)) / 2), my = Math.max(0, (h * (scale - 1)) / 2);
+    tx = clamp(tx, -mx, mx); ty = clamp(ty, -my, my);
+  }
+  function reset(){ scale = 1; tx = 0; ty = 0; apply(); }
+  function zoomTo(ns, cx, cy){
+    ns = clamp(ns, 1, MAX);
+    if (cx === undefined){ cx = 0; cy = 0; }
+    var k = ns / scale;
+    tx = cx - (cx - tx) * k;
+    ty = cy - (cy - ty) * k;
+    scale = ns;
+    if (scale <= 1.001){ tx = 0; ty = 0; scale = 1; }
+    bound(); apply();
+  }
+  function show(n){
+    idx = ((n % list.length) + list.length) % list.length;
+    var it = list[idx];
+    img.src = it.src;
+    img.alt = it.alt || '';
+    countEl.textContent = (idx + 1) + ' / ' + list.length;
+    countEl.hidden = list.length < 2;
+    btnPrev.hidden = btnNext.hidden = list.length < 2;
+    reset();
+  }
+  function open(type, n){
+    var g = G[type] || G.deck;
+    list = g.items; title = g.title;
+    titleEl.textContent = title;
+    lastFocus = document.activeElement;
+    modal.classList.add('on');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    show(n || 0);
+    if (btnClose && btnClose.focus) btnClose.focus();
+  }
+  function close(){
+    modal.classList.remove('on');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    reset();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* 열기 버튼 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      open(btn.getAttribute('data-open'), parseInt(btn.getAttribute('data-index') || '0', 10));
+    });
+  });
+  btnClose.addEventListener('click', close);
+  btnPrev.addEventListener('click', function(){ show(idx - 1); });
+  btnNext.addEventListener('click', function(){ show(idx + 1); });
+  document.getElementById('deckZoomIn').addEventListener('click', function(){ zoomTo(scale * 1.5); });
+  document.getElementById('deckZoomOut').addEventListener('click', function(){ zoomTo(scale / 1.5); });
+  document.getElementById('deckZoomReset').addEventListener('click', reset);
+
+  /* 키보드 */
+  document.addEventListener('keydown', function(e){
+    if (!modal.classList.contains('on')) return;
+    if (e.key === 'Escape'){ close(); }
+    else if (e.key === 'ArrowLeft'){ show(idx - 1); }
+    else if (e.key === 'ArrowRight'){ show(idx + 1); }
+    else if (e.key === '+' || e.key === '='){ zoomTo(scale * 1.4); }
+    else if (e.key === '-'){ zoomTo(scale / 1.4); }
+  });
+
+  /* 더블클릭 · 휠 */
+  img.addEventListener('dblclick', function(e){
+    e.preventDefault();
+    if (scale > 1.01) reset(); else zoomTo(2.5);
+  });
+  frame.addEventListener('wheel', function(e){
+    if (!modal.classList.contains('on')) return;
+    e.preventDefault();
+    var r = frame.getBoundingClientRect();
+    zoomTo(scale * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+  }, {passive:false});
+
+  /* 마우스 드래그 */
+  frame.addEventListener('mousedown', function(e){
+    if (scale <= 1.01) return;
+    drag = {x:e.clientX, y:e.clientY, tx:tx, ty:ty};
+    frame.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function(e){
+    if (!drag) return;
+    tx = drag.tx + (e.clientX - drag.x);
+    ty = drag.ty + (e.clientY - drag.y);
+    bound(); apply();
+  });
+  window.addEventListener('mouseup', function(){
+    if (drag){ drag = null; frame.style.cursor = scale > 1.01 ? 'grab' : 'zoom-in'; }
+  });
+
+  /* 터치: 한 손가락 = 넘기기/이동, 두 손가락 = 확대 */
+  function dist(t){
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  frame.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2){
+      pinch = {d:dist(e.touches), s:scale};
+      touchStart = null;
+      e.preventDefault();
+    } else if (e.touches.length === 1){
+      touchStart = {x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now()};
+      if (scale > 1.01) drag = {x:e.touches[0].clientX, y:e.touches[0].clientY, tx:tx, ty:ty};
+    }
+  }, {passive:false});
+  frame.addEventListener('touchmove', function(e){
+    if (e.touches.length === 2 && pinch){
+      e.preventDefault();
+      zoomTo(pinch.s * (dist(e.touches) / pinch.d));
+    } else if (drag && e.touches.length === 1){
+      e.preventDefault();
+      tx = drag.tx + (e.touches[0].clientX - drag.x);
+      ty = drag.ty + (e.touches[0].clientY - drag.y);
+      bound(); apply();
+    }
+  }, {passive:false});
+  frame.addEventListener('touchend', function(e){
+    if (pinch){ pinch = null; return; }
+    if (drag){ drag = null; return; }
+    if (touchStart && scale <= 1.01){
+      var dt = e.changedTouches[0];
+      var dx = dt.clientX - touchStart.x, dy = dt.clientY - touchStart.y;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4){
+        show(dx < 0 ? idx + 1 : idx - 1);
+      }
+    }
+    touchStart = null;
+  });
+})();
 </script>
 </body>
 </html>
