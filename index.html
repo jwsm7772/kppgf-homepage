@@ -2329,10 +2329,12 @@ body.lsc-lock{overflow:hidden}
 .shot:hover{border-color:#BFD8CC;box-shadow:0 26px 52px -34px rgba(6,43,33,.6);transform:translateY(-2px)}
 .shot:focus-visible{outline:3px solid var(--forest-3);outline-offset:3px}
 .shot img{display:block;width:100%;height:auto}
-.shot__zoom{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;
-  padding:7px 12px;border-radius:999px;background:rgba(10,74,55,.92);color:#fff;
-  font-size:calc(11.5px * var(--kppgf-fs, 1));font-weight:800;letter-spacing:-.01em;
-  box-shadow:0 8px 18px -12px rgba(0,0,0,.9);pointer-events:none}
+/* 확대 안내는 사진 위가 아니라 카드 아래 흰 줄에 둡니다 — 슬라이드 내용을 가리지 않도록 */
+.shot__zoom{display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 12px 11px;border-top:1px solid #E9F0EE;background:#F8FBFA;color:#0B7A57;
+  font-size:calc(12px * var(--kppgf-fs, 1));font-weight:800;letter-spacing:-.01em;
+  transition:background .2s,color .2s}
+.shot:hover .shot__zoom{background:#EEF7F2;color:#08543D}
 
 /* ---------- ④ 12장 확대 뷰어 ---------- */
 .deck-modal{position:fixed;inset:0;z-index:140;display:none;flex-direction:column;background:#fff}
@@ -2378,7 +2380,7 @@ body.lsc-lock{overflow:hidden}
   .deck__grid,.deck__grid--2,.deck__grid--3{grid-template-columns:1fr;gap:14px}
   .deck__row-gap{margin-top:14px}
   .shot{border-radius:14px}
-  .shot__zoom{right:8px;bottom:8px;padding:6px 10px;font-size:calc(11px * var(--kppgf-fs, 1))}
+  .shot__zoom{padding:9px 10px 10px;font-size:calc(11.5px * var(--kppgf-fs, 1))}
   .deck-modal__bar{height:54px;padding:0 10px;gap:8px}
   .deck-modal__title{font-size:calc(12.5px * var(--kppgf-fs, 1))}
   .deck-modal__count{font-size:calc(12.5px * var(--kppgf-fs, 1));padding:5px 10px}
@@ -2390,11 +2392,8 @@ body.lsc-lock{overflow:hidden}
   .deck-modal__hint{display:block;order:3;width:100%;text-align:center;margin:0;
     font-size:calc(10.5px * var(--kppgf-fs, 1));color:#475569}
 }
-/* 모바일 요약 카드: 사진 위 배지를 빼고 카드 아래 안내 줄로 */
-.shot__cap{display:none}
+/* 요약 카드도 슬라이드 카드와 같은 '카드 아래 안내 줄'을 쓰므로 별도 캡션은 두지 않습니다 */
 @media (max-width:860px){
-  .summary__mo .shot__zoom{display:none}
-  .shot__cap{display:block;margin:2px 4px 0;font-size:calc(11.5px * var(--kppgf-fs, 1));font-weight:800;color:#0B7A57;text-align:right}
   .summary__mo{gap:18px}
 }
 @media (max-width:520px){
@@ -2635,12 +2634,10 @@ body.lsc-lock{overflow:hidden}
         <img src="assets/img/summary_mobile_1.webp" alt="연맹 설립 비전 및 주요 추진 과제 — 열린 체육 환경 조성·세대통합과 사회환원·산업 연계와 전문화, 자격 구분 기준 안내 표" width="1010" height="1079" loading="lazy" decoding="async" />
         <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
       </button>
-      <span class="shot__cap">🔍 눌러서 크게 보기</span>
       <button type="button" class="shot" data-open="summary-mo" data-index="1" aria-label="자격 체계 및 경기 운영 표준 크게 보기">
         <img src="assets/img/summary_mobile_2.webp" alt="자격 체계 및 경기 운영 표준 — 프로 표준 4-4-1 코스, 실시간 스코어링 시스템, 투명한 툴 체계 구축" width="1024" height="991" loading="lazy" decoding="async" />
         <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
       </button>
-      <span class="shot__cap">🔍 눌러서 크게 보기</span>
     </div>
   </div>
 </section>
@@ -2677,11 +2674,11 @@ body.lsc-lock{overflow:hidden}
       <div class="deck__grid deck__grid--2">
         <button type="button" class="shot" data-open="deck" data-index="1" aria-label="2장 · 기존 파크골프의 한계와 KPPGF의 혁신 — 누구나 공정하게 참여할 수 있는 열린 프로스포츠 환경">
           <img src="assets/slides/slide_02.webp" alt="기존 파크골프의 한계와 KPPGF의 혁신 — 누구나 공정하게 참여할 수 있는 열린 프로스포츠 환경" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
         <button type="button" class="shot" data-open="deck" data-index="2" aria-label="3장 · 파크골프의 전문화와 지속 가능한 발전 — 프로화·표준화·전문화 3대 과제">
           <img src="assets/slides/slide_03.webp" alt="파크골프의 전문화와 지속 가능한 발전 — 프로화·표준화·전문화 3대 과제" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
       </div>
     </div>
@@ -2696,17 +2693,17 @@ body.lsc-lock{overflow:hidden}
       <div class="deck__grid deck__grid--2">
         <button type="button" class="shot" data-open="deck" data-index="7" aria-label="8장 · Core System 3 — 3대 세대통합 파크골프 축제">
           <img src="assets/slides/slide_08.webp" alt="Core System 3 — 3대 세대통합 파크골프 축제" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
         <button type="button" class="shot" data-open="deck" data-index="8" aria-label="9장 · Inclusive Growth — 모두의 에어웨이, 그리고 생태계 확장">
           <img src="assets/slides/slide_09.webp" alt="Inclusive Growth — 모두의 에어웨이, 그리고 생태계 확장" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
       </div>
       <div class="deck__row-gap">
         <button type="button" class="shot" data-open="deck" data-index="10" aria-label="11장 · Masterplan — KPPGF 연간 마스터플랜 청사진">
           <img src="assets/slides/slide_11.webp" alt="Masterplan — KPPGF 연간 마스터플랜 청사진" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
       </div>
     </div>
@@ -2772,7 +2769,7 @@ body.lsc-lock{overflow:hidden}
       <div class="deck__grid">
         <button type="button" class="shot" data-open="deck" data-index="3" aria-label="4장 · Core System 1 — 자격의 기준을 분명하게 나눕니다 (프로·심판·지도자)">
           <img src="assets/slides/slide_04.webp" alt="Core System 1 — 자격의 기준을 분명하게 나눕니다 (프로·심판·지도자)" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
       </div>
     </div>
@@ -2794,11 +2791,11 @@ body.lsc-lock{overflow:hidden}
       <div class="deck__grid deck__grid--2">
         <button type="button" class="shot" data-open="deck" data-index="4" aria-label="5장 · The Standard — 판정의 기준, 현장에서 3초면 충분합니다">
           <img src="assets/slides/slide_05.webp" alt="The Standard — 판정의 기준, 현장에서 3초면 충분합니다" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
         <button type="button" class="shot" data-open="deck" data-index="6" aria-label="7장 · The Stage — 변별력과 공정성의 설계, 4-4-1 시스템">
           <img src="assets/slides/slide_07.webp" alt="The Stage — 변별력과 공정성의 설계, 4-4-1 시스템" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
       </div>
     </div>
@@ -2885,7 +2882,7 @@ body.lsc-lock{overflow:hidden}
       <div class="deck__grid">
         <button type="button" class="shot" data-open="deck" data-index="9" aria-label="10장 · Official Partners — 연맹의 기준을 현장에 구현하는 파트너">
           <img src="assets/slides/slide_10.webp" alt="Official Partners — 연맹의 기준을 현장에 구현하는 파트너" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
       </div>
     </div>
@@ -2954,7 +2951,7 @@ body.lsc-lock{overflow:hidden}
       <div class="deck__grid">
         <button type="button" class="shot" data-open="deck" data-index="5" aria-label="6장 · Core System 2 — 스마트 스코어링 기반 전국대회 운영">
           <img src="assets/slides/slide_06.webp" alt="Core System 2 — 스마트 스코어링 기반 전국대회 운영" width="1376" height="768" loading="lazy" decoding="async" />
-          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          <span class="shot__zoom"><span aria-hidden="true">🔍</span> 눌러서 크게 보기</span>
         </button>
       </div>
     </div>
