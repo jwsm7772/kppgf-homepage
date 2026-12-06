@@ -7634,8 +7634,8 @@ function qualLoadAssets(type){
   return qualFontsReady().then(function(){
     var dir = 'assets/certs/';
     return Promise.all([
-      qualLoadImage(dir + 'base_' + type + '.png'),
-      qualLoadImage(dir + 'text_' + type + '.png')
+      qualLoadImage(dir + 'base_' + type + '.webp'),
+      qualLoadImage(dir + 'text_' + type + '.webp')
     ]).then(function(imgs){
       qualAssets[type] = { base: imgs[0], text: imgs[1] };
       return qualAssets[type];
