@@ -1687,6 +1687,131 @@ body.adm-role-staff .adm-season{display:none !important}
   .adm-table--members{min-width:1000px}
 }
 
+<!--QUAL-CSS-START-->
+/* ============================ 자격 명단 · 인증서 발급 ============================ */
+@font-face{font-family:"KPPGF Cert";src:url("assets/certs/fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"KPPGF Cert";src:url("assets/certs/fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"KPPGF Cert";src:url("assets/certs/fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+.qual-modal{z-index:242}
+.qual-tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 4px;background:#FCFDFC}
+.qual-tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 14px;border-radius:12px;
+  border:1px solid rgba(12,46,35,.12);background:#fff;text-align:left;transition:.18s}
+.qual-tab b{font-family:var(--serif);font-size:calc(14px * var(--kppgf-fs, 1));color:#0E4D3A;font-weight:700}
+.qual-tab span{font-size:calc(10.8px * var(--kppgf-fs, 1));color:#6B8378;font-weight:600;letter-spacing:.02em}
+.qual-tab:hover{border-color:rgba(20,107,79,.34);background:#F4FAF6}
+.qual-tab.on{background:linear-gradient(135deg,#0E4D3A,#146B4F);border-color:#0E4D3A;box-shadow:0 6px 16px -8px rgba(14,77,58,.6)}
+.qual-tab.on b{color:#fff}
+.qual-tab.on span{color:#A9E3C6}
+
+.qual-bar{gap:8px}
+.qual-selcount{font-size:calc(11.4px * var(--kppgf-fs, 1));font-weight:800;color:#0E4D3A;background:#E3F2EA;
+  border:1px solid rgba(20,107,79,.18);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.qual-btn--soft{background:linear-gradient(135deg,#F3F8F5,#E7F1EB);color:#0E4D3A;border:1px solid rgba(20,107,79,.22)}
+.qual-btn--add{background:linear-gradient(135deg,#B58D3D,#8A6A2A)}
+.qual-range{flex:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 16px;background:#F7FAF8;border-bottom:1px solid rgba(12,46,35,.07)}
+.qual-range label{font-size:calc(10px * var(--kppgf-fs, 1));letter-spacing:.13em;text-transform:uppercase;color:#41645A;font-weight:800}
+.qual-range input{flex:1 1 260px;min-width:170px;height:34px;border:1px solid rgba(12,46,35,.14);border-radius:8px;padding:0 11px;
+  font-size:calc(12px * var(--kppgf-fs, 1));font-family:var(--sans);background:#fff;color:var(--ink)}
+.qual-range input:focus{outline:none;border-color:var(--forest-3);box-shadow:0 0 0 3px rgba(27,132,97,.14)}
+.qual-range button{height:34px;padding:0 12px;border-radius:8px;background:#0E4D3A;color:#fff;
+  font-size:calc(11.6px * var(--kppgf-fs, 1));font-weight:700;white-space:nowrap}
+.qual-range button.ghost{background:#fff;color:#41645A;border:1px solid rgba(12,46,35,.18)}
+.qual-range__hint{font-size:calc(10.8px * var(--kppgf-fs, 1));color:#7A8C81}
+.qual-actions{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px 0}
+.qual-act{height:40px;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#146B4F,#0E4D3A);color:#fff;
+  font-size:calc(12.2px * var(--kppgf-fs, 1));font-weight:800;white-space:nowrap;transition:.18s}
+.qual-act:hover{filter:brightness(1.06)}
+.qual-act:disabled{opacity:.45;cursor:not-allowed}
+.qual-act--pdf{background:linear-gradient(135deg,#B58D3D,#8A6A2A)}
+.qual-act--soft{background:#fff;color:#0E4D3A;border:1px solid rgba(20,107,79,.26)}
+.qual-busy{font-size:calc(11.4px * var(--kppgf-fs, 1));font-weight:700;color:#0E4D3A}
+.qual-busy.on::before{content:"⏳ "}
+.qual-modal .adm-data__body{margin-top:12px}
+
+.qual-table{min-width:960px;table-layout:fixed}
+.qual-table th,.qual-table td{padding:8px 7px;overflow:hidden;text-overflow:ellipsis}
+.qual-table td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:calc(11px * var(--kppgf-fs, 1));color:#3B4A41}
+.qual-table tr.on{background:#EAF6EF !important}
+.qual-name{font-weight:800;color:#0E4D3A;text-decoration:underline;text-underline-offset:2px;font-size:calc(12.4px * var(--kppgf-fs, 1))}
+.qual-name:hover{color:#B58D3D}
+.qual-st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:calc(10.4px * var(--kppgf-fs, 1));font-weight:800;
+  background:#F3F0E4;color:#7A5A1E;border:1px solid #E8DFC4}
+.qual-st.is-ok{background:#E3F2EA;color:#12633F;border-color:#BFE3D0}
+.qual-del{font-size:calc(10.8px * var(--kppgf-fs, 1));font-weight:700;color:#9A3B3B;padding:3px 7px;border-radius:6px}
+.qual-del:hover{background:#FBEDED}
+
+/* 미리보기 */
+.qual-prev{position:fixed;z-index:246;left:50%;top:50%;width:min(760px,calc(100vw - 24px));max-height:94vh;
+  display:flex;flex-direction:column;overflow:hidden;background:#FCFDFC;border:1px solid rgba(20,107,79,.26);border-radius:16px;
+  box-shadow:0 50px 110px -40px rgba(0,0,0,.82);opacity:0;pointer-events:none;visibility:hidden;
+  transform:translate(-50%,-46%) scale(.985);transition:opacity .24s,transform .3s cubic-bezier(.2,.9,.3,1),visibility .24s}
+.qual-prev.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.qual-prev__body{flex:1;overflow:auto;padding:14px 16px;background:#EEF3F0;display:flex;justify-content:center}
+.qual-prev-img{width:100%;max-width:560px;height:auto;display:block;background:#fff;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.4);border-radius:2px}
+.qual-prev__ft{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;background:#FCFDFC;border-top:1px solid rgba(12,46,35,.08)}
+.qual-loading{padding:60px 10px;color:#5E7368;font-size:calc(12.4px * var(--kppgf-fs, 1))}
+
+/* 전화 접수 등록 */
+.qual-add{z-index:244;width:min(720px,calc(100vw - 24px));max-height:92vh;overflow:auto;display:block}
+#qualAddScrim{z-index:243}
+#qualPrevScrim{z-index:245}
+.qual-add__body{padding:16px 18px 18px}
+.qual-add__intro{margin:0 0 12px;font-size:calc(11.8px * var(--kppgf-fs, 1));line-height:1.7;color:#41645A}
+.qual-add__search input{width:100%;height:44px;border:1px solid rgba(12,46,35,.16);border-radius:10px;padding:0 14px;
+  font-size:calc(13px * var(--kppgf-fs, 1));font-family:var(--sans);background:#fff}
+.qual-add__hits{margin:10px 0 14px;display:grid;gap:6px;max-height:190px;overflow:auto}
+.qual-hint{font-size:calc(11.6px * var(--kppgf-fs, 1));color:#7A8C81;line-height:1.6}
+.qual-hit{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;background:#F4FAF6;
+  border:1px solid rgba(20,107,79,.14);text-align:left;transition:.16s}
+.qual-hit:hover{background:#E7F3EC;border-color:rgba(20,107,79,.34)}
+.qual-hit b{font-size:calc(12.6px * var(--kppgf-fs, 1));color:#0E4D3A}
+.qual-hit span{font-size:calc(11.2px * var(--kppgf-fs, 1));color:#5E7368}
+.qual-picked{padding:9px 12px;border-radius:9px;background:#E7F3EC;border:1px solid #BFE3D0;
+  font-size:calc(11.8px * var(--kppgf-fs, 1));color:#12633F}
+.qual-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:12px}
+.qual-form label{display:grid;gap:5px}
+.qual-form label span{font-size:calc(10px * var(--kppgf-fs, 1));letter-spacing:.11em;text-transform:uppercase;color:var(--forest-2);font-weight:800}
+.qual-form input,.qual-form select,.qual-field input,.qual-field select{height:42px;border:1px solid rgba(12,46,35,.14);
+  border-radius:9px;padding:0 12px;font-size:calc(12.8px * var(--kppgf-fs, 1));font-family:var(--sans);background:#fff;color:var(--ink);width:100%}
+.qual-form input:focus,.qual-form select:focus,.qual-field input:focus,.qual-field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(181,141,61,.16)}
+.qual-check{display:flex;align-items:center;gap:8px;font-size:calc(11.8px * var(--kppgf-fs, 1));color:#41645A;margin:2px 0 10px}
+.qual-check input{width:16px;height:16px}
+
+/* 회원 신청 */
+.qual-apply{width:min(460px,calc(100vw - 28px));z-index:242}
+.qual-apply .adm-modal__bd p{margin:0 0 12px}
+.qual-field{display:grid;gap:5px;margin-bottom:9px}
+.qual-field span{font-size:calc(10px * var(--kppgf-fs, 1));letter-spacing:.11em;text-transform:uppercase;color:var(--forest-2);font-weight:800}
+.qual-field input[readonly]{background:#F3F6F4;color:#5E7368}
+.qual-okbox{margin-top:12px;padding:12px 14px;border-radius:10px;background:#E7F3EC;border:1px solid #BFE3D0}
+.qual-okbox b{display:block;font-size:calc(12.6px * var(--kppgf-fs, 1));color:#0E4D3A;margin-bottom:5px}
+.qual-okbox p{margin:0 0 4px;font-size:calc(11.6px * var(--kppgf-fs, 1));color:#2F5346}
+body.adm-role-staff #qualAddBtn{display:none !important}
+
+/* 자격 카드 신청 버튼 */
+.lic-apply{margin-top:12px;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px;border-radius:10px;
+  background:linear-gradient(135deg,#146B4F,#0E4D3A);color:#fff;font-size:calc(12.4px * var(--kppgf-fs, 1));font-weight:800;
+  box-shadow:0 8px 18px -10px rgba(14,77,58,.75);transition:.18s}
+.lic-apply:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.lic-card--ref .lic-apply,.lic-card--ins .lic-apply{background:linear-gradient(135deg,#B58D3D,#8A6A2A);
+  box-shadow:0 8px 18px -10px rgba(138,106,42,.8)}
+
+@media (max-width:760px){
+  .qual-tabs{padding:10px 12px 2px;gap:6px}
+  .qual-tab{padding:9px 10px}
+  .qual-tab b{font-size:calc(12.4px * var(--kppgf-fs, 1))}
+  .adm-data.qual-modal{width:calc(100vw - 12px);max-height:94vh}
+  .qual-range{padding:8px 12px}
+  .qual-range input{flex:1 1 100%}
+  .qual-actions{padding:9px 12px 0;gap:6px}
+  .qual-act{flex:1 1 calc(50% - 6px);height:38px;padding:0 10px;font-size:calc(11.6px * var(--kppgf-fs, 1))}
+  .qual-form{grid-template-columns:1fr}
+  .qual-prev{width:calc(100vw - 14px)}
+}
+
+<!--QUAL-CSS-END-->
 /* ============================ 반응형 ============================ */
 @media (max-width:1180px){
   .nav{gap:0}
@@ -3017,6 +3142,7 @@ body.lsc-lock{overflow:hidden}
               <li>연맹 공식 프로 선수 이력 등재 및 공인 파트너 제휴 혜택</li>
             </ul>
             <p class="lic-card__note">※ 상금·시상 규모와 적용 방식은 대회 요강 기준입니다.</p>
+            <button type="button" class="lic-apply" data-cert-apply="PRO">프로(PRO) 인증서 신청 <span aria-hidden="true">→</span></button>
           </article>
 
           <article class="lic-card lic-card--ref">
@@ -3051,6 +3177,7 @@ body.lsc-lock{overflow:hidden}
               <li>공인 심판 활동 경력 공식 관리 및 전국 단위 대회 배정 연계</li>
             </ul>
             <p class="lic-card__note">※ 문체부 민간자격 등록 인가 후 시행 · 인가 전에는 발급하지 않습니다.</p>
+            <button type="button" class="lic-apply" data-cert-apply="REF">심판(REF) 자격증 신청 <span aria-hidden="true">→</span></button>
           </article>
 
           <article class="lic-card lic-card--ins">
@@ -3086,6 +3213,7 @@ body.lsc-lock{overflow:hidden}
               <li>매년 보수교육을 통한 지속적 역량·자격 관리</li>
             </ul>
             <p class="lic-card__note">※ 문체부 민간자격 등록 인가 후 시행 · 인가 전에는 발급하지 않습니다.</p>
+            <button type="button" class="lic-apply" data-cert-apply="INS">지도자(INS) 자격증 신청 <span aria-hidden="true">→</span></button>
           </article>
 
         </div>
@@ -3983,6 +4111,124 @@ body.lsc-lock{overflow:hidden}
   </div>
 </div>
 
+<!--QUAL-HTML-START-->
+<!-- ============================ 자격 명단 (프로 · 심판 · 지도자) ============================ -->
+<div class="adm-scrim adm-scrim--top" id="qualScrim"></div>
+<div class="adm-data qual-modal" id="qualModal" role="dialog" aria-modal="true" aria-labelledby="qualTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="qualTitle">자격 명단 · 인증서 발급</b><span>KPPGF ADMIN · QUALIFICATIONS</span></div>
+    <button class="adm-x" id="qualClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="qual-tabs" id="qualTabs" role="tablist" aria-label="자격 구분"></div>
+  <div class="adm-data__bar qual-bar">
+    <input id="qualSearch" type="search" placeholder="이름 · 자격번호 · 연락처 · 지역 검색" aria-label="자격 명단 검색" />
+    <span class="adm-data__count" id="qualCount">—</span>
+    <span class="qual-selcount" id="qualSelCount">선택 0명</span>
+    <button type="button" class="adm-data__dl qual-btn--add" id="qualAddBtn" title="연맹 회원을 찾아 전화 접수로 등록합니다">＋ 전화 접수 등록</button>
+    <button type="button" class="adm-data__dl qual-btn--soft" id="qualXlsBtn" title="현재 탭 명단을 회원번호 순으로 엑셀(CSV)로 내려받습니다">엑셀 내려받기</button>
+  </div>
+  <div class="qual-range">
+    <label for="qualRange">번호·이름 지정</label>
+    <input id="qualRange" type="text" placeholder="예: 1-10  또는  1,2,8,9,17,29  또는  홍길동" aria-label="번호나 이름으로 인쇄 대상 지정" />
+    <button type="button" id="qualRangeApply">선택 적용</button>
+    <button type="button" class="ghost" id="qualRangeClear">선택 해제</button>
+    <span class="qual-range__hint">체크박스로 골라도 됩니다</span>
+  </div>
+  <p class="adm-data__note" id="qualNote"></p>
+  <div class="qual-actions">
+    <button type="button" class="qual-act" id="qualPrintBtn" title="선택한 회원의 인증서를 인쇄 대화상자로 넘깁니다">🖨 선택 인쇄</button>
+    <button type="button" class="qual-act qual-act--pdf" id="qualPdfBtn" title="선택한 회원 전체를 A4 300dpi 다중 페이지 PDF 한 파일로 내려받습니다">📄 인쇄소 PDF 내보내기</button>
+    <button type="button" class="qual-act qual-act--soft" id="qualIssueBtn" title="선택한 회원을 발급완료로 바꿉니다" disabled>✅ 발급 처리</button>
+    <span class="qual-busy" id="qualBusy"></span>
+  </div>
+  <div class="adm-data__body" id="qualBody"></div>
+</div>
+
+<!-- ============================ 인증서 미리보기 (이름 클릭) ============================ -->
+<div class="adm-scrim adm-scrim--top" id="qualPrevScrim"></div>
+<div class="qual-prev" id="qualPrev" role="dialog" aria-modal="true" aria-labelledby="qualPrevCap" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="qualPrevCap">인증서 미리보기</b><span>KPPGF · CERTIFICATE PREVIEW</span></div>
+    <button class="adm-x" id="qualPrevClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="qual-prev__body" id="qualPrevCanvas"></div>
+  <div class="qual-prev__ft">
+    <button type="button" class="adm-cancel" id="qualPrevClose2">닫기</button>
+    <button type="button" class="adm-ok" id="qualPrevPrint">🖨 이 인증서 인쇄</button>
+  </div>
+</div>
+
+<!-- ============================ 전화 접수 등록 ============================ -->
+<div class="adm-scrim adm-scrim--top" id="qualAddScrim"></div>
+<div class="adm-data qual-add" id="qualAdd" role="dialog" aria-modal="true" aria-labelledby="qualAddTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="qualAddTitle">전화 접수 등록</b><span>KPPGF · PHONE APPLICATION</span></div>
+    <button class="adm-x" id="qualAddClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="qual-add__body">
+    <p class="qual-add__intro">연맹 회원을 이름·연락처로 찾아 클릭하면 <b>성명·연락처·생년월일·지역</b>이 자동으로 채워집니다. 영문 성명은 로마자 자동 변환값이니 필요하면 고쳐 주세요.</p>
+    <div class="qual-add__search">
+      <input id="qnSearch" type="search" placeholder="회원 이름 또는 연락처 검색" aria-label="회원 검색" />
+    </div>
+    <div class="qual-add__hits" id="qnResults"><div class="qual-hint">회원 이름이나 연락처를 입력하면 연맹 회원 명단에서 찾아 드립니다.</div></div>
+    <form id="qualAddForm" novalidate>
+      <div class="qual-form">
+        <label><span>자격 구분</span>
+          <select id="qnType">
+            <option value="PRO">프로페셔널 (PRO) 인증서</option>
+            <option value="REF">파크골프 심판 (REF) 자격증</option>
+            <option value="INS">파크골프 지도자 (INS) 자격증</option>
+          </select>
+        </label>
+        <label><span>성명 (한글)</span><input id="qnName" type="text" placeholder="홍길동" autocomplete="off" /></label>
+        <label><span>영문 성명</span><input id="qnEn" type="text" placeholder="HONG GILDONG" autocomplete="off" /></label>
+        <label><span>생년월일</span><input id="qnBirth" type="text" placeholder="1965-03-12" autocomplete="off" /></label>
+        <label><span>연락처</span><input id="qnPhone" type="text" placeholder="010-0000-0000" autocomplete="off" /></label>
+        <label><span>거주 지역</span><input id="qnRegion" type="text" placeholder="대구" autocomplete="off" /></label>
+      </div>
+      <label class="qual-check"><input id="qnIssue" type="checkbox" checked /> <span>등록과 동시에 <b>발급완료</b>로 표시 (발급일 오늘)</span></label>
+      <p class="adm-err" id="qnErr"></p>
+      <div class="adm-actions">
+        <button type="button" class="adm-cancel" id="qualAddCancel">취소</button>
+        <button type="submit" class="adm-ok" id="qnOk">명단에 등록</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================ 회원 본인 자격 신청 ============================ -->
+<div class="adm-scrim adm-scrim--top" id="certApplyScrim"></div>
+<div class="adm-modal qual-apply" id="certApply" role="dialog" aria-modal="true" aria-labelledby="caTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="caTitle">자격 신청</b><span>KPPGF · CERTIFICATE APPLICATION</span></div>
+    <button class="adm-x" id="certApplyClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="adm-modal__bd">
+    <p>연맹 회원으로 로그인되어 있습니다. 아래 내용을 확인하고 신청하면 <b>접수번호</b>가 바로 발급되며, 연맹 확인 후 인증서가 발급됩니다.</p>
+    <form id="certApplyForm" novalidate>
+      <label class="qual-field"><span>자격 구분</span>
+        <select id="caType">
+          <option value="PRO">프로페셔널 (PRO) 인증서</option>
+          <option value="REF">파크골프 심판 (REF) 자격증</option>
+          <option value="INS">파크골프 지도자 (INS) 자격증</option>
+        </select>
+      </label>
+      <label class="qual-field"><span>성명</span><input id="caName" type="text" readonly aria-readonly="true" /></label>
+      <label class="qual-field"><span>영문 성명 (인증서에 인쇄됩니다)</span><input id="caEn" type="text" placeholder="HONG GILDONG" autocomplete="off" /></label>
+      <label class="qual-field"><span>연락처</span><input id="caPhone" type="text" readonly aria-readonly="true" /></label>
+      <label class="qual-field"><span>생년월일</span><input id="caBirth" type="text" readonly aria-readonly="true" placeholder="마이페이지에서 등록" /></label>
+      <p class="adm-err" id="caErr"></p>
+      <div class="adm-actions">
+        <button type="button" class="adm-cancel" id="certApplyCancel">닫기</button>
+        <button type="submit" class="adm-ok" id="caOk">자격 신청하기</button>
+      </div>
+      <div class="qual-okbox" id="caOkBox" style="display:none"></div>
+    </form>
+  </div>
+</div>
+
+<!--QUAL-HTML-END-->
+
 <!-- ============================ ADMIN · 관리자 편집 모드 ============================ -->
 <div class="adm-scrim" id="admScrim"></div>
 <div class="adm-modal" id="admModal" role="dialog" aria-modal="true" aria-labelledby="admTitle" aria-hidden="true">
@@ -4016,6 +4262,7 @@ body.lsc-lock{overflow:hidden}
     <button type="button" class="adm-save adm-edit-only" id="admSave">모두 저장</button>
     <button type="button" class="adm-revert adm-edit-only" id="admRevert" title="저장하지 않은 수정을 원래 문구로 되돌립니다">원래대로</button>
     <button type="button" class="adm-tool" id="admMembers" title="연맹 가입 회원 전체 명단 · 엑셀(CSV) 다운로드">👥 회원 명단 · 엑셀</button>
+    <button type="button" class="adm-tool" id="admQuals" title="프로페셔널·심판·지도자 자격 명단 · v7 인증서 발급 · 일괄 인쇄·PDF">🎓 자격 명단 · 인증서</button>
     <button type="button" class="adm-tool" id="admInquiries" title="접수된 문의 확인 · 답변 작성">💬 문의 관리</button>
     <button type="button" class="adm-tool" id="admNotices" title="대회 및 공지 작성 · 수정 · 삭제">📢 공지 관리</button>
     <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경">🔑 비밀번호 변경</button>
@@ -7273,6 +7520,873 @@ body.lsc-lock{overflow:hidden}
   /* ==================================================================
      내보내기 · 시작
      ================================================================== */
+/*QUAL-JS-START*/
+/* ==================================================================
+   자격 명단 (프로페셔널 PRO · 심판 REF · 지도자 INS)
+   v7 공식 양식 대입 · 개별/일괄 인쇄 · 인쇄소 제출용 A4 300dpi 다중 페이지 PDF
+   ================================================================== */
+var QUAL_TYPES = [
+  { key: 'PRO', label: '프로페셔널', full: '프로페셔널 인증서' },
+  { key: 'REF', label: '심판', full: '파크골프 심판 자격증' },
+  { key: 'INS', label: '지도자', full: '파크골프 지도자 자격증' }
+];
+var QUAL_MAP = { PRO: QUAL_TYPES[0], REF: QUAL_TYPES[1], INS: QUAL_TYPES[2] };
+var qualState = { items: [], type: 'PRO', query: '', sel: {}, busy: false, loaded: false };
+var qualAddMember = null;
+var qualAssets = {};
+var QUAL_MM = 300 / 25.4;      /* 300dpi: 1mm = 11.811px */
+var QUAL_PT = 300 / 72;        /* 1pt  = 4.1667px */
+var QUAL_W = 2480, QUAL_H = 3508;
+var qualCertCache = {};
+
+function qualTypeLabel(t){ return (QUAL_MAP[t] || { label: t }).label; }
+function qualToday(){
+  var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return { iso: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()),
+           kr: d.getFullYear() + '년 ' + p(d.getMonth() + 1) + '월 ' + p(d.getDate()) + '일' };
+}
+function qualKrDate(iso){
+  if (!iso) return qualToday().kr;
+  var m = String(iso).slice(0, 10).split('-');
+  if (m.length !== 3) return qualToday().kr;
+  return m[0] + '년 ' + m[1] + '월 ' + m[2] + '일';
+}
+function qualBadge(it){
+  return it.status === 'issued'
+    ? '<span class="qual-st is-ok">발급완료</span>'
+    : '<span class="qual-st">접수</span>';
+}
+function qualErrText(r, d){
+  d = d || (r && r.data) || {};
+  if (d.error === 'DENIED') return '관리자 비밀번호가 확인되지 않았습니다 — 관리자 모드를 다시 열어 주세요';
+  if (d.error === 'DUPLICATE') return '이미 같은 구분으로 접수된 연락처입니다';
+  if (d.error === 'INVALID_PHONE') return '연락처는 숫자 10~11자리로 입력해 주세요';
+  if (d.error === 'INVALID_BIRTH') return '생년월일 형식을 확인해 주세요';
+  if (d.error === 'INVALID_NAME') return '성명을 확인해 주세요';
+  if (d.error === 'NOT_FOUND') return '해당 명단을 찾지 못했습니다 — 새로 고침 후 다시 시도해 주세요';
+  if (d.error === 'NEED_LOGIN') return '회원 로그인이 필요합니다';
+  if (r && r.status === 404) return 'DB에 자격 명단 함수가 아직 없습니다 — Supabase SQL Editor에서 supabase/add_kppgf_qualifications.sql 을 실행해 주세요';
+  if (r && r.offline) return '지금은 서버에 연결할 수 없습니다 — 잠시 후 다시 시도해 주세요';
+  return '처리하지 못했습니다 — 잠시 후 다시 시도해 주세요';
+}
+
+/* ------------------------------------------------ 한글 → 로마자 (기본값) */
+var ROMAN_INIT = ['G','KK','N','D','TT','R','M','B','PP','S','SS','','J','JJ','CH','K','T','P','H'];
+var ROMAN_MED = ['A','AE','YA','YAE','EO','E','YEO','YE','O','WA','WAE','OE','YO','U','WEO','WE','WI','YU','EU','UI','I'];
+var ROMAN_FIN = ['','G','KK','GS','N','NJ','NH','D','L','LG','LM','LB','LS','LT','LP','LH','M','B','BS','S','SS','NG','J','CH','K','T','P','H'];
+var ROMAN_SURNAME = {
+  '이':'LEE','김':'KIM','박':'PARK','최':'CHOI','정':'JUNG','강':'KANG','조':'CHO','윤':'YOON','장':'JANG','임':'LIM',
+  '한':'HAN','오':'OH','서':'SEO','신':'SHIN','권':'KWON','황':'HWANG','안':'AHN','송':'SONG','류':'RYU','유':'YU',
+  '전':'JEON','홍':'HONG','고':'KO','문':'MOON','손':'SOHN','양':'YANG','배':'BAE','백':'BAEK','허':'HEO','남':'NAM',
+  '심':'SIM','노':'NOH','하':'HA','곽':'KWAK','성':'SUNG','차':'CHA','주':'JOO','우':'WOO','구':'KOO','민':'MIN',
+  '진':'JIN','지':'JI','엄':'EOM','채':'CHAE','원':'WON','천':'CHUN','방':'BANG','공':'KONG','현':'HYUN','함':'HAM',
+  '변':'BYUN','염':'YEOM','여':'YEO','추':'CHU','도':'DO','소':'SO','석':'SEOK','선':'SUN','설':'SEOL','마':'MA',
+  '길':'GIL','연':'YEON','위':'WI','표':'PYO','명':'MYUNG','기':'KI','반':'BAN','라':'RA','왕':'WANG','금':'KEUM',
+  '옥':'OK','육':'YUK','인':'IN','맹':'MAENG','제':'JE','모':'MO','탁':'TAK','국':'KOOK','어':'EO','은':'EUN','편':'PYEON'
+};
+function romanizeHangul(text){
+  var s = String(text || '').replace(/\s+/g, '');
+  var out = [], i;
+  for (i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i);
+    if (c < 0xAC00 || c > 0xD7A3){ out.push(s.charAt(i)); continue; }
+    var idx = c - 0xAC00;
+    var fin = idx % 28, med = Math.floor(idx / 28) % 21, init = Math.floor(idx / 588);
+    var syl = (ROMAN_INIT[init] || '') + (ROMAN_MED[med] || '') + (ROMAN_FIN[fin] || '');
+    out.push(syl);
+  }
+  return out;
+}
+function romanizeName(name){
+  var parts = String(name || '').trim().split(/\s+/);
+  var clean = parts.join('');
+  var syl = romanizeHangul(clean);
+  if (!syl.length) return '';
+  var first = clean.charAt(0);
+  if (ROMAN_SURNAME[first]) syl[0] = ROMAN_SURNAME[first];
+  var words = syl.map(function(x){ return String(x).toUpperCase(); });
+  if (words.length === 1) return words[0];
+  return words[0] + ' ' + words.slice(1).join(' ');
+}
+function qualNameSpaced(name){
+  return String(name || '').replace(/\s+/g, '').split('').join(' ');
+}
+
+/* ------------------------------------------------ 인증서 자산 (베이스 + 고정 문구) */
+function qualLoadImage(src){
+  return new Promise(function(resolve, reject){
+    var im = new Image();
+    im.onload = function(){ resolve(im); };
+    im.onerror = function(){ reject(new Error('IMAGE ' + src)); };
+    im.src = src;
+  });
+}
+function qualFontsReady(){
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  var txt = '가나다라마바사아자차카타파하 이승민 0123456789 KPPGF';
+  return Promise.all([
+    document.fonts.load('400 100px "KPPGF Cert"', txt),
+    document.fonts.load('600 100px "KPPGF Cert"', txt),
+    document.fonts.load('700 100px "KPPGF Cert"', txt)
+  ]).catch(function(){});
+}
+function qualLoadAssets(type){
+  if (qualAssets[type]) return Promise.resolve(qualAssets[type]);
+  return qualFontsReady().then(function(){
+    var dir = 'assets/certs/';
+    return Promise.all([
+      qualLoadImage(dir + 'base_' + type + '.png'),
+      qualLoadImage(dir + 'text_' + type + '.png')
+    ]).then(function(imgs){
+      qualAssets[type] = { base: imgs[0], text: imgs[1] };
+      return qualAssets[type];
+    });
+  });
+}
+
+/* ------------------------------------------------ 텍스트 엔진 (v7 좌표 그대로) */
+function qualFont(weight, pt){
+  return weight + ' ' + (pt * QUAL_PT) + 'px "KPPGF Cert", "Pretendard Variable", "Pretendard", sans-serif';
+}
+function qualMetrics(ctx, str, trackPx){
+  var chars = String(str).split('');
+  if (!chars.length) return null;
+  var ws = [], asc = 0, desc = 0, i;
+  for (i = 0; i < chars.length; i++){
+    var m = ctx.measureText(chars[i]);
+    ws.push(m.width);
+    if (m.actualBoundingBoxAscent > asc) asc = m.actualBoundingBoxAscent;
+    if (m.actualBoundingBoxDescent > desc) desc = m.actualBoundingBoxDescent;
+  }
+  var total = 0;
+  for (i = 0; i < ws.length; i++) total += ws[i];
+  total += trackPx * Math.max(0, ws.length - 1);
+  var m0 = ctx.measureText(chars[0]);
+  var mN = ctx.measureText(chars[chars.length - 1]);
+  var left = m0.actualBoundingBoxLeft || 0;
+  var right = mN.actualBoundingBoxRight || 0;
+  var inkW = (total - ws[ws.length - 1]) + right + left;
+  return { chars: chars, ws: ws, total: total, asc: asc, desc: desc, left: left, right: right, inkW: inkW };
+}
+/* o: {pt, track, weight, color, x, y, align} — x·y 는 mm, y 는 잉크 세로 중심 */
+function qualDrawLine(ctx, str, o){
+  if (!str) return null;
+  ctx.save();
+  ctx.font = qualFont(o.weight || 700, o.pt);
+  ctx.fillStyle = o.color || '#000';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  var tr = (o.track || 0) * QUAL_MM;
+  var m = qualMetrics(ctx, str, tr);
+  if (!m) { ctx.restore(); return null; }
+  var penX;
+  if (o.align === 'left') penX = o.x * QUAL_MM + m.left;
+  else if (o.align === 'right') penX = o.x * QUAL_MM - m.inkW + m.left;
+  else penX = o.x * QUAL_MM - m.inkW / 2 + m.left;
+  var base = o.y * QUAL_MM + (m.asc - m.desc) / 2;
+  var x = penX;
+  for (var i = 0; i < m.chars.length; i++){
+    ctx.fillText(m.chars[i], x, base);
+    x += m.ws[i] + tr;
+  }
+  ctx.restore();
+  return { inkW: m.inkW / QUAL_MM, left: (penX - m.left) / QUAL_MM };
+}
+function qualMeasure(ctx, str, weight, pt, track){
+  ctx.save();
+  ctx.font = qualFont(weight, pt);
+  var m = qualMetrics(ctx, str, (track || 0) * QUAL_MM);
+  ctx.restore();
+  return m ? m.inkW / QUAL_MM : 0;
+}
+
+/* ------------------------------------------------ 인증서 1장 그리기 */
+function qualDrawCert(ctx, it){
+  var a = qualAssets[it.cert_type];
+  if (!a) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, QUAL_W, QUAL_H);
+  ctx.drawImage(a.base, 0, 0, QUAL_W, QUAL_H);
+  ctx.drawImage(a.text, 0, 0, QUAL_W, QUAL_H);
+
+  /* 자격번호 */
+  qualDrawLine(ctx, '제 ' + it.cert_no + ' 호',
+    { pt: 15, track: 0.45, weight: 700, color: '#0C3A2A', x: 105, y: 140.5 });
+  /* 성명 · 영문명 */
+  qualDrawLine(ctx, qualNameSpaced(it.name_kr),
+    { pt: 36, track: 2.6, weight: 700, color: '#0D0D0D', x: 105, y: 154 });
+  qualDrawLine(ctx, String(it.name_en || romanizeName(it.name_kr)).toUpperCase(),
+    { pt: 13.2, track: 1.8, weight: 700, color: '#0D0D0D', x: 105, y: 163.4 });
+  /* 생년월일 — 라벨 + 값 한 덩어리로 가운데 정렬 */
+  var birth = it.birth_date ? qualKrDate(it.birth_date) : '';
+  if (birth){
+    var wl = qualMeasure(ctx, '생년월일', 600, 12.2, 1.0);
+    var wv = qualMeasure(ctx, birth, 700, 13.6, 0.6);
+    var gap = 4.8;
+    var start = 105 - (wl + gap + wv) / 2;
+    qualDrawLine(ctx, '생년월일', { pt: 12.2, track: 1.0, weight: 600, color: '#4A4A4A', x: start, y: 177.2, align: 'left' });
+    qualDrawLine(ctx, birth, { pt: 13.6, track: 0.6, weight: 700, color: '#121212', x: start + wl + gap, y: 177.2, align: 'left' });
+  }
+  /* 발급일 */
+  qualDrawLine(ctx, qualKrDate(it.issued_at ? String(it.issued_at).slice(0, 10) : qualToday().iso),
+    { pt: 14.4, track: 1.3, weight: 700, color: '#141414', x: 105, y: 226 });
+}
+function qualCanvasFor(it){
+  return qualLoadAssets(it.cert_type).then(function(){
+    var cv = document.createElement('canvas');
+    cv.width = QUAL_W; cv.height = QUAL_H;
+    var ctx = cv.getContext('2d');
+    qualDrawCert(ctx, it);
+    return cv;
+  });
+}
+function qualJpegFor(it, quality){
+  return qualCanvasFor(it).then(function(cv){
+    return new Promise(function(resolve){
+      cv.toBlob(function(b){
+        if (!b){ resolve(null); return; }
+        var fr = new FileReader();
+        fr.onload = function(){
+          var durl = String(fr.result);
+          resolve({ dataUrl: durl, bytes: qualB64ToBytes(durl.split(',')[1] || '') });
+        };
+        fr.readAsDataURL(b);
+      }, 'image/jpeg', quality || 0.94);
+    });
+  });
+}
+function qualB64ToBytes(b64){
+  var bin = atob(b64), out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* ------------------------------------------------ 인쇄 (브라우저 인쇄 · PDF 저장) */
+function qualPrintDataUrls(urls, title){
+  if (!urls.length){ showToast('인쇄할 인증서가 없습니다', '명단에서 인원을 선택해 주세요'); return; }
+  var iframe = document.createElement('iframe');
+  iframe.setAttribute('aria-hidden', 'true');
+  iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;';
+  document.body.appendChild(iframe);
+  var doc = iframe.contentDocument || iframe.contentWindow.document;
+  doc.open();
+  doc.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title || 'KPPGF 자격증') + '</title>' +
+    '<style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;background:#fff}' +
+    'img{display:block;width:210mm;height:297mm;page-break-after:always;break-after:page}' +
+    'img:last-of-type{page-break-after:auto;break-after:auto}</style></head><body>' +
+    urls.map(function(u){ return '<img src="' + u + '" alt="KPPGF 자격증">'; }).join('') +
+    '</body></html>');
+  doc.close();
+  var fired = false;
+  var fire = function(){
+    if (fired) return;
+    fired = true;
+    setTimeout(function(){
+      try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch (e){}
+      setTimeout(function(){ if (iframe.parentNode) iframe.parentNode.removeChild(iframe); }, 60000);
+    }, 350);
+  };
+  var imgs = doc.images || [];
+  var left = imgs.length;
+  if (!left) { fire(); return; }
+  for (var i = 0; i < imgs.length; i++){
+    if (imgs[i].complete) { if (--left === 0) fire(); }
+    else imgs[i].addEventListener('load', function(){ if (--left === 0) fire(); });
+  }
+  setTimeout(fire, 4000);   /* 이미지가 늦어도 4초 뒤 인쇄 */
+}
+
+/* ------------------------------------------------ 인쇄소 제출용 다중 페이지 PDF */
+function qualPdfFromJpegs(images, pageW, pageH){
+  var enc = new TextEncoder();
+  var parts = [], off = 0, offsets = [];
+  function push(x){
+    var b = (typeof x === 'string') ? enc.encode(x) : x;
+    parts.push(b); off += b.length;
+  }
+  function obj(n, body){ offsets[n] = off; push(n + ' 0 obj\n' + body + '\nendobj\n'); }
+  push('%PDF-1.4\n');
+  push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  var n = images.length;
+  var kids = [];
+  for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>');
+  var content = 'q ' + pageW.toFixed(2) + ' 0 0 ' + pageH.toFixed(2) + ' 0 0 cm /Im0 Do Q';
+  for (var p = 0; p < n; p++){
+    var base = 3 + p * 3;
+    obj(base, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW.toFixed(2) + ' ' + pageH.toFixed(2) +
+      '] /Resources << /XObject << /Im0 ' + (base + 2) + ' 0 R >> >> /Contents ' + (base + 1) + ' 0 R >>');
+    obj(base + 1, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+    offsets[base + 2] = off;
+    push((base + 2) + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + QUAL_W + ' /Height ' + QUAL_H +
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + images[p].length + ' >>\nstream\n');
+    push(images[p]);
+    push('\nendstream\nendobj\n');
+  }
+  var total = 3 + n * 3;
+  var xref = off;
+  var x = 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+  for (var k = 1; k < total; k++){
+    var v = String(offsets[k] || 0);
+    while (v.length < 10) v = '0' + v;
+    x += v + ' 00000 n \n';
+  }
+  push(x);
+  push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+function qualSaveBlob(blob, filename){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); try { URL.revokeObjectURL(url); } catch (e){} }, 4000);
+}
+
+/* ------------------------------------------------ 선택·범위 계산 */
+function qualSelectedItems(){
+  return qualState.items.filter(function(it){ return qualState.sel[it.id]; });
+}
+function qualTypeItems(type){
+  return qualState.items.filter(function(it){ return it.cert_type === type; });
+}
+function qualParseRange(text, type){
+  var raw = String(text || '').replace(/[~～]/g, '-').split(/[,\s]+/).filter(Boolean);
+  var pool = qualTypeItems(type);
+  var picked = {}, names = [], unknown = [];
+  raw.forEach(function(tok){
+    var mm = tok.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (mm){
+      var a = parseInt(mm[1], 10), b = parseInt(mm[2], 10);
+      if (a > b){ var tmp = a; a = b; b = tmp; }
+      for (var n = a; n <= b; n++){
+        var f = pool.filter(function(it){ return it.seq_no === n; })[0];
+        if (f) picked[f.id] = true;
+      }
+      return;
+    }
+    if (/^\d+$/.test(tok)){
+      var s = parseInt(tok, 10);
+      var hit = pool.filter(function(it){ return it.seq_no === s || String(it.seq_no) === tok; })[0];
+      if (hit) picked[hit.id] = true; else unknown.push(tok);
+      return;
+    }
+    var q = tok.replace(/\s+/g, '').toLowerCase();
+    var byName = pool.filter(function(it){
+      return String(it.name_kr || '').replace(/\s+/g, '').toLowerCase().indexOf(q) > -1;
+    });
+    if (byName.length){ byName.forEach(function(it){ picked[it.id] = true; }); names.push(tok); }
+    else unknown.push(tok);
+  });
+  return { picked: picked, count: Object.keys(picked).length, unknown: unknown };
+}
+
+/* ------------------------------------------------ 관리자 자격 모달 */
+function qualTabCount(type){
+  var n = qualTypeItems(type).length;
+  var issued = qualTypeItems(type).filter(function(it){ return it.status === 'issued'; }).length;
+  return n ? n + '명 · 발급 ' + issued : '0명';
+}
+function qualRenderTabs(){
+  var box = $('#qualTabs');
+  if (!box) return;
+  box.innerHTML = QUAL_TYPES.map(function(t){
+    var on = qualState.type === t.key ? ' on' : '';
+    return '<button type="button" class="qual-tab' + on + '" role="tab" aria-selected="' + (on ? 'true' : 'false') +
+      '" data-type="' + t.key + '"><b>' + t.label + '</b><span>' + t.key + ' · ' + qualTabCount(t.key) + '</span></button>';
+  }).join('');
+}
+function qualFiltered(){
+  var q = norm(qualState.query);
+  return qualTypeItems(qualState.type).filter(function(it){
+    if (!q) return true;
+    return [it.name_kr, it.name_en, it.cert_no, it.phone, it.region].some(function(v){
+      return norm(v).indexOf(q) > -1;
+    });
+  });
+}
+function qualNote(html){
+  var el = $('#qualNote');
+  if (!el) return;
+  el.innerHTML = html || '';
+  el.classList.toggle('on', !!html);
+}
+function qualRenderList(){
+  var body = $('#qualBody');
+  if (!body) return;
+  var rows = qualFiltered();
+  var all = qualTypeItems(qualState.type);
+  var cnt = $('#qualCount');
+  if (cnt) cnt.textContent = rows.length + '명' + (rows.length !== all.length ? ' / 전체 ' + all.length + '명' : '');
+  var selN = qualSelectedItems().length;
+  var selEl = $('#qualSelCount');
+  if (selEl) selEl.textContent = '선택 ' + selN + '명';
+  var issueBtn = $('#qualIssueBtn');
+  if (issueBtn) issueBtn.disabled = !selN;
+  var anyBtn = document.querySelectorAll('#qualPrintBtn,#qualPdfBtn,#qualXlsBtn');
+  for (var i = 0; i < anyBtn.length; i++) anyBtn[i].disabled = !rows.length;
+  if (!rows.length){
+    body.innerHTML = '<div class="adm-empty"><b>' + qualTypeLabel(qualState.type) + ' 명단이 비어 있습니다</b>' +
+      '홈페이지에서 회원이 신청하거나, <b>전화 접수 등록</b>으로 회원을 찾아 한 번에 등록할 수 있습니다.</div>';
+    return;
+  }
+  body.innerHTML = '<table class="adm-table qual-table"><colgroup>' +
+    ['30','52','128','78','118','74','96','64','54','62','78','96'].map(function(w){ return '<col style="width:' + w + 'px">'; }).join('') +
+    '</colgroup><thead><tr>' +
+    '<th><input type="checkbox" id="qualAll" aria-label="전체 선택"></th>' +
+    ['번호','자격번호','성명','영문명','생년월일','연락처','지역','접수','상태','발급일',''].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+    '</tr></thead><tbody>' + rows.map(function(it){
+      var on = qualState.sel[it.id] ? ' class="on"' : '';
+      return '<tr' + on + ' data-id="' + it.id + '">' +
+        '<td><input type="checkbox" class="qual-ck" data-id="' + it.id + '"' + (qualState.sel[it.id] ? ' checked' : '') + ' aria-label="선택"></td>' +
+        '<td class="num"><b>' + it.seq_no + '</b></td>' +
+        '<td class="mono">' + esc(it.cert_no) + '</td>' +
+        '<td><button type="button" class="qual-name" data-preview="' + it.id + '" title="클릭하면 이 회원의 인증서를 바로 미리보기·인쇄합니다">' + esc(it.name_kr) + '</button></td>' +
+        '<td>' + esc(it.name_en || '—') + '</td>' +
+        '<td>' + esc(it.birth_date || '—') + '</td>' +
+        '<td>' + esc(fmtPhone(it.phone) || '—') + '</td>' +
+        '<td>' + esc(it.region || '—') + '</td>' +
+        '<td>' + (it.source === 'web' ? '홈페이지' : '전화') + '</td>' +
+        '<td>' + qualBadge(it) + '</td>' +
+        '<td>' + (it.issued_at ? esc(admDate(it.issued_at)) : '—') + '</td>' +
+        '<td><button type="button" class="qual-del" data-del="' + it.id + '" title="이 접수를 삭제합니다">삭제</button></td>' +
+        '</tr>';
+    }).join('') + '</tbody></table>';
+  var allCk = $('#qualAll');
+  if (allCk){
+    allCk.checked = rows.length > 0 && rows.every(function(it){ return qualState.sel[it.id]; });
+    allCk.addEventListener('change', function(){
+      rows.forEach(function(it){ if (allCk.checked) qualState.sel[it.id] = true; else delete qualState.sel[it.id]; });
+      qualRenderList();
+    });
+  }
+  $$('#qualBody .qual-ck').forEach(function(ck){
+    ck.addEventListener('change', function(){
+      var id = ck.getAttribute('data-id');
+      if (ck.checked) qualState.sel[id] = true; else delete qualState.sel[id];
+      qualRenderList();
+    });
+  });
+  $$('#qualBody [data-preview]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var it = qualState.items.filter(function(x){ return String(x.id) === b.getAttribute('data-preview'); })[0];
+      if (it) qualPreview(it);
+    });
+  });
+  $$('#qualBody [data-del]').forEach(function(b){
+    b.addEventListener('click', function(){ qualDelete(b.getAttribute('data-del')); });
+  });
+}
+function qualSetBusy(on, msg){
+  qualState.busy = on;
+  var el = $('#qualBusy');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('on', !!on);
+}
+function qualLoad(force){
+  if (qualState.loaded && !force){ qualRenderTabs(); qualRenderList(); return Promise.resolve(); }
+  qualSetBusy(true, '자격 명단을 불러오는 중…');
+  qualNote('');
+  return rpc('kppgf_admin_qual_list', { p_password: adminHash }).then(function(r){
+    var d = r.data || {};
+    qualSetBusy(false, '');
+    if (r.ok && d.ok){
+      qualState.items = Array.isArray(d.items) ? d.items : [];
+      qualState.loaded = true;
+      qualRenderTabs(); qualRenderList();
+      return;
+    }
+    qualState.items = [];
+    qualRenderTabs(); qualRenderList();
+    if (d.error === 'DENIED') qualNote('<b>관리자 비밀번호가 확인되지 않았습니다.</b> 관리자 모드를 다시 열어 주세요.');
+    else if (r.status === 404 || r.status === 400) qualNote('<b>DB에 자격 명단 함수가 아직 없습니다 (SQL 설치 필요).</b> Supabase SQL Editor에서 <code>supabase/add_kppgf_qualifications.sql</code>을 실행해 주세요.');
+    else if (r.offline) qualNote('<b>서버에 연결할 수 없습니다.</b> 네트워크를 확인한 뒤 다시 열어 주세요.');
+    else qualNote('<b>자격 명단을 불러오지 못했습니다.</b> 잠시 후 다시 시도해 주세요.');
+  });
+}
+function qualOpen(){
+  if (!adminOn) return;
+  var m = $('#qualModal'), sc = $('#qualScrim');
+  if (!m) return;
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+  if (sc) sc.classList.add('on');
+  qualState.query = '';
+  var se = $('#qualSearch'); if (se) se.value = '';
+  var rg = $('#qualRange'); if (rg) rg.value = '';
+  qualRenderTabs(); qualRenderList();
+  qualLoad(true);
+  setTimeout(function(){ if (se) se.focus(); }, 160);
+}
+function qualClose(){
+  var m = $('#qualModal'), sc = $('#qualScrim');
+  if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+  if (sc) sc.classList.remove('on');
+}
+function qualPreview(it){
+  var m = $('#qualPrev'), sc = $('#qualPrevScrim');
+  if (!m) return;
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+  if (sc) sc.classList.add('on');
+  var cap = $('#qualPrevCap');
+  if (cap) cap.innerHTML = '<b>' + esc(it.name_kr) + '</b> · ' + esc(QUAL_MAP[it.cert_type].full) + ' · ' + esc(it.cert_no);
+  var host = $('#qualPrevCanvas');
+  if (host) host.innerHTML = '<div class="qual-loading">인증서를 그리는 중…</div>';
+  qualCanvasFor(it).then(function(cv){
+    cv.className = 'qual-prev-img';
+    if (host){ host.innerHTML = ''; host.appendChild(cv); }
+    $('#qualPrev').setAttribute('data-id', it.id);
+  }).catch(function(){
+    if (host) host.innerHTML = '<div class="adm-empty">인증서 이미지를 불러오지 못했습니다</div>';
+  });
+}
+function qualPreviewClose(){
+  var m = $('#qualPrev'), sc = $('#qualPrevScrim');
+  if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+  if (sc) sc.classList.remove('on');
+}
+function qualPrintOne(){
+  var id = $('#qualPrev') ? $('#qualPrev').getAttribute('data-id') : '';
+  var it = qualState.items.filter(function(x){ return String(x.id) === id; })[0];
+  if (!it) return;
+  qualJpegFor(it).then(function(j){ if (j) qualPrintDataUrls([j.dataUrl], 'KPPGF ' + it.name_kr + ' ' + QUAL_MAP[it.cert_type].full); });
+}
+function qualPrintSelected(){
+  var list = qualSelectedItems();
+  if (!list.length){ showToast('인쇄할 회원을 먼저 선택해 주세요', '체크박스 또는 번호 지정(예: 1-10, 3)을 사용하세요'); return; }
+  qualPrintBatch(list, false);
+}
+function qualPrintBatch(list, asPdf){
+  if (qualState.busy) return;
+  var urls = [], i = 0;
+  qualSetBusy(true, '0 / ' + list.length + '장 준비 중…');
+  function step(){
+    if (i >= list.length){
+      qualSetBusy(false, '');
+      if (asPdf){ qualSavePdfFromUrls(list, urls); return; }
+      qualPrintDataUrls(urls, 'KPPGF 자격증 ' + QUAL_MAP[list[0].cert_type].full);
+      showToast(list.length + '장을 인쇄 창으로 넘겼습니다', '인쇄 대화상자에서 [인쇄] 또는 [PDF로 저장]을 고르세요');
+      return;
+    }
+    var it = list[i++];
+    qualJpegFor(it).then(function(j){
+      if (j) urls.push(j);
+      qualSetBusy(true, i + ' / ' + list.length + '장 준비 중…');
+      setTimeout(step, 0);
+    }).catch(function(){ qualSetBusy(true, i + ' / ' + list.length + '장 준비 중…'); setTimeout(step, 0); });
+  }
+  step();
+}
+function qualSavePdfFromUrls(list, urls){
+  var bytes = urls.map(function(u){ return u.bytes; });
+  var blob = qualPdfFromJpegs(bytes, 595.28, 841.89);
+  var t = list[0] ? list[0].cert_type : 'PRO';
+  qualSaveBlob(blob, 'KPPGF_' + t + '_2027_자격증_' + list.length + '매_' + ymdNow() + '.pdf');
+  showToast(list.length + '쪽 PDF를 내려받았습니다', 'A4 300dpi · 인쇄소에 그대로 넘기면 됩니다');
+}
+function qualExportPdf(){
+  var list = qualSelectedItems();
+  if (!list.length){ showToast('PDF로 만들 회원을 먼저 선택해 주세요', '체크박스 또는 번호 지정(예: 1-10, 3)을 사용하세요'); return; }
+  qualPrintBatch(list, true);
+}
+function qualExportExcel(){
+  var rows = qualFiltered();
+  if (!rows.length){ showToast('내려받을 명단이 없습니다', ''); return; }
+  var head = ['회원번호','자격구분','자격번호','성명','영문성명','생년월일','연락처','거주지역','접수경로','상태','발급일','등록일'];
+  var body = rows.map(function(it){
+    return [it.seq_no, QUAL_MAP[it.cert_type].label, it.cert_no, it.name_kr, it.name_en || '',
+            it.birth_date || '', fmtPhone(it.phone) || '', it.region || '',
+            it.source === 'web' ? '홈페이지' : '전화',
+            it.status === 'issued' ? '발급완료' : '접수',
+            it.issued_at ? admDate(it.issued_at) : '', admDate(it.created_at)];
+  });
+  downloadCSV('KPPGF_' + qualState.type + '_자격명단_' + ymdNow() + '.csv', head, body);
+  showToast(rows.length + '명 명단을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
+}
+function qualApplyRange(){
+  var el = $('#qualRange');
+  var res = qualParseRange(el ? el.value : '', qualState.type);
+  if (!res.count){
+    showToast('지정한 번호의 회원을 찾지 못했습니다', '예: 1-10 또는 1,2,8,9,17,29 (이름도 됩니다)');
+    return;
+  }
+  Object.keys(res.picked).forEach(function(id){ qualState.sel[id] = true; });
+  qualRenderList();
+  showToast(res.count + '명을 선택했습니다', res.unknown.length ? '찾지 못한 입력: ' + res.unknown.join(', ') : '바로 인쇄하거나 PDF로 내보내세요');
+}
+function qualClearSel(){
+  qualState.sel = {};
+  qualRenderList();
+}
+function qualIssueSelected(){
+  var list = qualSelectedItems();
+  if (!list.length) return;
+  var ids = list.map(function(it){ return it.id; });
+  rpc('kppgf_admin_qual_issue', { p_password: adminHash, p_ids: ids }).then(function(r){
+    var d = r.data || {};
+    if (r.ok && d.ok){
+      list.forEach(function(it){ it.status = 'issued'; it.issued_at = it.issued_at || new Date().toISOString(); });
+      qualRenderTabs(); qualRenderList();
+      showToast(d.issued + '명을 발급완료로 바꿨습니다', '발급일이 오늘로 기록됩니다');
+      return;
+    }
+    showToast('발급 처리하지 못했습니다', qualErrText(r, d));
+  });
+}
+function qualDelete(id){
+  var it = qualState.items.filter(function(x){ return String(x.id) === String(id); })[0];
+  if (!it) return;
+  if (!window.confirm(it.name_kr + ' (' + it.cert_no + ') 접수를 명단에서 삭제할까요?\n삭제하면 되돌릴 수 없습니다.')) return;
+  rpc('kppgf_admin_qual_delete', { p_password: adminHash, p_id: Number(id) }).then(function(r){
+    var d = r.data || {};
+    if (r.ok && d.ok){
+      qualState.items = qualState.items.filter(function(x){ return String(x.id) !== String(id); });
+      delete qualState.sel[id];
+      qualRenderTabs(); qualRenderList();
+      showToast('삭제했습니다', d.deleted || '');
+      return;
+    }
+    showToast('삭제하지 못했습니다', qualErrText(r, d));
+  });
+}
+
+/* ------------------------------------------------ 전화 접수 등록 */
+function qualAddOpen(){
+  if (!adminOn) return;
+  var m = $('#qualAdd'), sc = $('#qualAddScrim');
+  if (!m) return;
+  qualAddMember = null;
+  ['#qnName','#qnEn','#qnBirth','#qnPhone','#qnRegion','#qnSearch'].forEach(function(s){ var el = $(s); if (el) el.value = ''; });
+  var t = $('#qnType'); if (t) t.value = qualState.type;
+  var iss = $('#qnIssue'); if (iss) iss.checked = true;
+  var err = $('#qnErr'); if (err){ err.textContent = ''; err.classList.remove('on'); }
+  var list = $('#qnResults'); if (list) list.innerHTML = '<div class="qual-hint">회원 이름이나 연락처를 입력하면 연맹 회원 명단에서 찾아 드립니다.</div>';
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+  if (sc) sc.classList.add('on');
+  setTimeout(function(){ var s = $('#qnSearch'); if (s) s.focus(); }, 160);
+}
+function qualAddClose(){
+  var m = $('#qualAdd'), sc = $('#qualAddScrim');
+  if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+  if (sc) sc.classList.remove('on');
+}
+function qualSearchMembers(){
+  var q = norm($('#qnSearch') ? $('#qnSearch').value : '');
+  var box = $('#qnResults');
+  if (!box) return;
+  if (!q){ box.innerHTML = '<div class="qual-hint">회원 이름이나 연락처를 입력하면 연맹 회원 명단에서 찾아 드립니다.</div>'; return; }
+  if (adminData.members && adminData.members.length){
+    qualPaintMemberHits(adminData.members.filter(function(m){
+      return [m.name, m.phone, m.region, m.club].some(function(v){ return norm(v).indexOf(q) > -1; });
+    }).slice(0, 20));
+    return Promise.resolve();
+  }
+  box.innerHTML = '<div class="qual-hint">연맹 회원 명단을 불러오는 중…</div>';
+  return rpc('kppgf_admin_list_members', { p_password: adminHash }).then(function(r){
+    var d = r.data || {};
+    if (r.ok && d.ok){
+      adminData.members = Array.isArray(d.members) ? d.members : [];
+      qualPaintMemberHits(adminData.members.filter(function(m){
+        return [m.name, m.phone, m.region, m.club].some(function(v){ return norm(v).indexOf(q) > -1; });
+      }).slice(0, 20));
+      return;
+    }
+    box.innerHTML = '<div class="qual-hint">회원 명단을 불러오지 못했습니다 — 회원 정보를 직접 입력해 등록할 수 있습니다.</div>';
+  });
+}
+function qualPaintMemberHits(hits){
+  var box = $('#qnResults');
+  if (!box) return;
+  if (!hits.length){ box.innerHTML = '<div class="qual-hint">일치하는 회원이 없습니다. 아래에 직접 입력해 등록할 수 있습니다.</div>'; return; }
+  box.innerHTML = hits.map(function(m, i){
+    return '<button type="button" class="qual-hit" data-i="' + i + '"><b>' + esc(m.name) + '</b><span>' +
+      esc(fmtPhone(m.phone)) + (m.region ? ' · ' + esc(m.region) : '') + (m.birth ? ' · ' + esc(m.birth) : '') + '</span></button>';
+  }).join('');
+  $$('#qnResults .qual-hit').forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = hits[Number(b.getAttribute('data-i'))];
+      qualPickMember(m);
+    });
+  });
+}
+function qualPickMember(m){
+  if (!m) return;
+  qualAddMember = m;
+  var set = function(sel, v){ var el = $(sel); if (el) el.value = v || ''; };
+  set('#qnName', m.name);
+  set('#qnPhone', fmtPhone(m.phone));
+  set('#qnBirth', m.birth || '');
+  set('#qnRegion', m.region || '');
+  set('#qnEn', romanizeName(m.name));
+  var box = $('#qnResults');
+  if (box) box.innerHTML = '<div class="qual-picked">✅ <b>' + esc(m.name) + '</b> 회원을 선택했습니다 — 영문 성명은 필요하면 고쳐 주세요.</div>';
+  showToast(m.name + ' 회원 정보를 채웠습니다', '영문 성명(로마자)은 자동 변환값입니다 — 필요하면 수정하세요');
+}
+function qualAddSubmit(){
+  var err = $('#qnErr');
+  var errShow = function(msg){ if (err){ err.textContent = msg; err.classList.add('on'); } };
+  if (err){ err.textContent = ''; err.classList.remove('on'); }
+  var type = $('#qnType') ? $('#qnType').value : qualState.type;
+  var name = ($('#qnName') ? $('#qnName').value : '').trim();
+  var en = ($('#qnEn') ? $('#qnEn').value : '').trim();
+  var birth = ($('#qnBirth') ? $('#qnBirth').value : '').trim();
+  var phone = digits($('#qnPhone') ? $('#qnPhone').value : '');
+  var region = ($('#qnRegion') ? $('#qnRegion').value : '').trim();
+  var issue = $('#qnIssue') ? $('#qnIssue').checked : true;
+  if (!name){ errShow('성명을 입력해 주세요'); return; }
+  if (phone && (phone.length < 10 || phone.length > 11)){ errShow('연락처는 숫자 10~11자리로 입력해 주세요'); return; }
+  var btn = $('#qnOk');
+  if (btn){ btn.disabled = true; btn.textContent = '등록 중…'; }
+  rpc('kppgf_admin_qual_add', {
+    p_password: adminHash, p_type: type, p_name_kr: name,
+    p_name_en: en || romanizeName(name), p_birth: birth || null,
+    p_phone: phone, p_region: region, p_source: 'phone', p_issue: !!issue,
+    p_member_id: qualAddMember ? qualAddMember.phone : null
+  }).then(function(r){
+    if (btn){ btn.disabled = false; btn.textContent = '명단에 등록'; }
+    var d = r.data || {};
+    if (r.ok && d.ok && d.item){
+      qualState.items.push(d.item);
+      qualState.type = d.item.cert_type;
+      qualRenderTabs(); qualRenderList();
+      qualAddClose();
+      showToast(d.item.name_kr + ' · ' + d.item.cert_no + ' 등록 완료', '명단 표에서 이름을 누르면 바로 미리보기·인쇄됩니다');
+      return;
+    }
+    errShow(qualErrText(r, d));
+  }).catch(function(){
+    if (btn){ btn.disabled = false; btn.textContent = '명단에 등록'; }
+    errShow('등록하지 못했습니다 — 잠시 후 다시 시도해 주세요');
+  });
+}
+
+/* ------------------------------------------------ 회원 본인 신청 (홈페이지) */
+function qualApplyOpen(type){
+  var s = session;
+  if (!s || !s.hash){
+    showToast('회원 로그인 후 신청할 수 있습니다', '로그인하시면 이름·연락처가 자동으로 채워집니다');
+    if (typeof openAuth === 'function') openAuth('login');
+    return;
+  }
+  var m = $('#certApply'), sc = $('#certApplyScrim');
+  if (!m) return;
+  var sel = $('#caType'); if (sel) sel.value = type || 'PRO';
+  var name = s.name || '';
+  var set = function(id, v){ var el = $(id); if (el) el.value = v || ''; };
+  set('#caName', name);
+  set('#caEn', romanizeName(name));
+  set('#caPhone', fmtPhone(s.phone || ''));
+  set('#caBirth', s.birth || '');
+  set('#caRegion', '');
+  var err = $('#caErr'); if (err){ err.textContent = ''; err.classList.remove('on'); }
+  var okbox = $('#caOkBox'); if (okbox){ okbox.style.display = 'none'; okbox.innerHTML = ''; }
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+  if (sc) sc.classList.add('on');
+}
+function qualApplyClose(){
+  var m = $('#certApply'), sc = $('#certApplyScrim');
+  if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+  if (sc) sc.classList.remove('on');
+}
+function qualApplySubmit(){
+  var s = session;
+  var err = $('#caErr');
+  var errShow = function(msg){ if (err){ err.textContent = msg; err.classList.add('on'); } };
+  if (err){ err.textContent = ''; err.classList.remove('on'); }
+  if (!s || !s.hash){ errShow('회원 로그인이 필요합니다'); return; }
+  var type = $('#caType') ? $('#caType').value : 'PRO';
+  var en = ($('#caEn') ? $('#caEn').value : '').trim();
+  var btn = $('#caOk');
+  if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
+  rpc('kppgf_qual_apply', { p_id: s.id || s.phone || '', p_token: s.hash, p_type: type, p_name_en: en }).then(function(r){
+    if (btn){ btn.disabled = false; btn.textContent = '자격 신청하기'; }
+    var d = r.data || {};
+    if (r.ok && d.ok && d.item){
+      var ok = $('#caOkBox');
+      if (ok){
+        ok.style.display = 'block';
+        ok.innerHTML = '<b>' + (d.already ? '이미 접수된 자격입니다' : '접수되었습니다') + '</b>' +
+          '<p>' + esc(QUAL_MAP[d.item.cert_type].full) + ' · 접수번호 <b>' + esc(d.item.cert_no) + '</b></p>' +
+          '<p class="qual-hint">연맹 확인 후 발급되면 관리자가 인증서를 출력해 드립니다.</p>';
+      }
+      showToast(d.already ? '이미 접수된 자격입니다' : '자격 신청이 접수되었습니다', '접수번호 ' + d.item.cert_no);
+      return;
+    }
+    errShow(qualErrText(r, d));
+  }).catch(function(){
+    if (btn){ btn.disabled = false; btn.textContent = '자격 신청하기'; }
+    errShow('접수하지 못했습니다 — 잠시 후 다시 시도해 주세요');
+  });
+}
+
+/* ------------------------------------------------ 연결 */
+function qualWire(){
+  var b = $('#admQuals'); if (b) b.addEventListener('click', qualOpen);
+  var c = $('#qualClose'); if (c) c.addEventListener('click', qualClose);
+  var sc = $('#qualScrim'); if (sc) sc.addEventListener('click', qualClose);
+  var se = $('#qualSearch');
+  if (se) se.addEventListener('input', function(){ qualState.query = se.value; qualRenderList(); });
+  var dl = $('#qualXlsBtn'); if (dl) dl.addEventListener('click', qualExportExcel);
+  var pb = $('#qualPrintBtn'); if (pb) pb.addEventListener('click', qualPrintSelected);
+  var pdf = $('#qualPdfBtn'); if (pdf) pdf.addEventListener('click', qualExportPdf);
+  var ib = $('#qualIssueBtn'); if (ib) ib.addEventListener('click', qualIssueSelected);
+  var add = $('#qualAddBtn'); if (add) add.addEventListener('click', qualAddOpen);
+  var ra = $('#qualRangeApply'); if (ra) ra.addEventListener('click', qualApplyRange);
+  var rc = $('#qualRangeClear'); if (rc) rc.addEventListener('click', qualClearSel);
+  var rng = $('#qualRange');
+  if (rng) rng.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); qualApplyRange(); } });
+  var tabs = $('#qualTabs');
+  if (tabs) tabs.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-type]') : null;
+    if (!t) return;
+    qualState.type = t.getAttribute('data-type');
+    var rg = $('#qualRange'); if (rg) rg.value = '';
+    qualRenderTabs(); qualRenderList();
+  });
+  var pv = $('#qualPrevClose'); if (pv) pv.addEventListener('click', qualPreviewClose);
+  var psc = $('#qualPrevScrim'); if (psc) psc.addEventListener('click', qualPreviewClose);
+  var pp = $('#qualPrevPrint'); if (pp) pp.addEventListener('click', qualPrintOne);
+  var ac = $('#qualAddClose'); if (ac) ac.addEventListener('click', qualAddClose);
+  var asc = $('#qualAddScrim'); if (asc) asc.addEventListener('click', qualAddClose);
+  var qs = $('#qnSearch');
+  if (qs){
+    var tmr = null;
+    qs.addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(qualSearchMembers, 220); });
+  }
+  var qf = $('#qualAddForm');
+  if (qf) qf.addEventListener('submit', function(e){ e.preventDefault(); qualAddSubmit(); });
+  var qn = $('#qnName');
+  if (qn) qn.addEventListener('blur', function(){
+    var en = $('#qnEn');
+    if (en && !en.value.trim()) en.value = romanizeName(qn.value);
+  });
+  var cc = $('#certApplyClose'); if (cc) cc.addEventListener('click', qualApplyClose);
+  var csc = $('#certApplyScrim'); if (csc) csc.addEventListener('click', qualApplyClose);
+  var cf = $('#certApplyForm');
+  if (cf) cf.addEventListener('submit', function(e){ e.preventDefault(); qualApplySubmit(); });
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-cert-apply]') : null;
+    if (!t) return;
+    e.preventDefault();
+    qualApplyOpen(t.getAttribute('data-cert-apply'));
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var q = $('#qualModal'), p = $('#qualPrev'), a = $('#qualAdd'), ca = $('#certApply');
+    if (ca && ca.classList.contains('on')){ qualApplyClose(); return; }
+    if (a && a.classList.contains('on')){ qualAddClose(); return; }
+    if (p && p.classList.contains('on')){ qualPreviewClose(); return; }
+    if (q && q.classList.contains('on')) qualClose();
+  });
+}
+
+/*QUAL-JS-END*/
+
   window.KppgfDB = {
     config: { url: BASE, key: KEY },
     hashPassword: hashPassword,
@@ -7297,6 +8411,12 @@ body.lsc-lock{overflow:hidden}
         return { ok: false, error: 'SERVER', status: r.status };
       });
     },
+    /* 자격 명단 · v7 인증서 (검증·확장용 공개 핸들) */
+    cert: {
+      render: qualCanvasFor, jpeg: qualJpegFor, pdf: qualPdfFromJpegs,
+      preview: qualPreview, state: qualState, romanize: romanizeName,
+      open: qualOpen
+    },
     loadContent: loadContent,
     applyMap: applyMap,
     season: { isOn: function(){ return document.documentElement.classList.contains('season-xmas'); }, set: paintSeason },
@@ -7320,6 +8440,7 @@ body.lsc-lock{overflow:hidden}
   function init(){
     wireAdmin();
     wireAdminData();
+    qualWire();
     loadContent();
     loadMemberForSession();
     renderAuthSlots();

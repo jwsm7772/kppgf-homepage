@@ -5,7 +5,7 @@
  * - 그 밖의 외부 요청(Supabase API 등): 손대지 않고 그대로 통과
  * - 캐시 이름을 올리면 이전 캐시는 활성화 때 자동 삭제됩니다.
  */
-const CACHE = 'kppgf-shell-v13';
+const CACHE = 'kppgf-shell-v14';
 const SHELL = [
   '/',
   '/index.html',
