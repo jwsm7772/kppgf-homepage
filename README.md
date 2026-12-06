@@ -19,7 +19,8 @@ documents/kppgf-homepage/
 │   ├── add_kppgf_admin_members.sql  관리자 회원 명단·비밀번호 변경 함수 (추가 설치)
 │   ├── add_kppgf_admin_roles.sql    관리자 권한 분리 — 대표자 마스터 / 직원용 실무 (추가 설치 · 마지막 실행)
 │   ├── add_kppgf_member_avatar.sql  회원 프로필 사진(avatar_url) 컬럼·RPC (추가 설치)
-│   └── add_kppgf_inquiries.sql      고객 문의 표·RPC 4개 (추가 설치 → 문의 DB 개통)
+│   ├── add_kppgf_inquiries.sql      고객 문의 표·RPC 4개 (추가 설치 → 문의 DB 개통)
+│   └── add_admin_sms_logs.sql       관리자 안내 문자 발송 이력 표·RPC 2개 (추가 설치 → 문자 이력 저장)
 ├── CNAME                      ← kppgf.org
 ├── .nojekyll
 ├── manifest.json              ← 홈 화면 앱(PWA) 매니페스트 (사이트 루트 필수)
@@ -41,6 +42,8 @@ documents/kppgf-homepage/
     ├── replace_professional_emblem.py  신형 PROFESSIONAL 엠블럼으로 이미지 5종 일괄 재생성
     ├── check_professional_emblem.py    엠블럼 반영 상태(해시·깨진 이미지·콘솔·스크린샷) 검증
     ├── check_sql.py           supabase/*.sql 문법·PL/pgSQL 검사 (pglast)
+    ├── check_sms_ui.py        관리자 안내 문자 발송(그룹/선택·템플릿·이력) Playwright 검증
+    ├── check_sms_sql.py       문자 이력 SQL 문법·동작 검증
     ├── check_admin_ui.py      관리자 콘솔(편집 잠금·3개 메뉴)·명단·비밀번호 변경 검증
     ├── check_admin_roles.py   관리자 권한 분리(마스터/직원 로그인·메뉴 제한·역할별 저장) 검증
     ├── check_notices_inquiry.py  알림마당(공지 탭·상세·관리자 공지 CRUD) · 문의 3면 검증
