@@ -8071,7 +8071,8 @@ function qualPrintBatch(list, asPdf){
       return;
     }
     var it = list[i++];
-    qualJpegFor(it).then(function(j){
+    /* 40장이 넘으면 JPEG 품질을 살짝 낮춰 PDF 용량·메모리를 줄입니다(300dpi 유지) */
+    qualJpegFor(it, list.length > 40 ? 0.88 : 0.94).then(function(j){
       if (j) urls.push(j);
       qualSetBusy(true, i + ' / ' + list.length + '장 준비 중…');
       setTimeout(step, 0);
