@@ -1035,8 +1035,9 @@ body.has-instbar.saga-open .totop{bottom:calc(var(--instbar-h, 0px) + 206px)}
 }
 /* 모바일 메뉴를 열었을 때는 편의 버튼을 숨겨 메뉴를 가리지 않게 */
 body.mnav-open .sfont, body.mnav-open .totop{display:none}
-/* 태블릿 폭에서 큰 글씨를 켜면 상단 메뉴가 넘칠 수 있어 햄버거 메뉴로 */
-@media (max-width:1240px){
+/* 큰 글씨를 켜면 상단 메뉴가 넘칠 수 있어 햄버거 메뉴로 (2026-12-07: 1260~1400px 에서
+   [규정집 열람] 버튼이 화면 밖으로 밀려나던 문제 — 노트북 해상도까지 안전하게 덮도록 넓힘) */
+@media (max-width:1459px){
   html.bigfont .nav{display:none}
   html.bigfont .menu-btn{display:inline-flex}
 }
@@ -12122,6 +12123,221 @@ function smsWireMembers(){
     }
     touchStart = null;
   });
+})();
+</script>
+<!-- pickle-back-history -->
+<script id="pickle-back-history">
+/* ============================================================================
+   휴대폰 '뒤로 가기' 버튼 지원 (2026-12-07)
+   · 모달·라이트박스·드로어·관리자 패널이 열릴 때 히스토리 한 칸을 쌓고,
+     폰의 뒤로 가기를 누르면 사이트 밖으로 나가지 않고 열린 창을 하나 닫습니다.
+   · 화면 안 ×·배경 클릭으로 닫았을 때는 쌓아 둔 기록을 함께 되돌려
+     다음 뒤로 가기가 꼬이지 않게 합니다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__pickleBack) return;
+
+  var SPECS = [{"sel": "#authModal", "close": "#authClose"}, {"sel": "#privacyModal", "close": "[data-privacy-close]"}, {"sel": "#findPwModal", "close": "[data-findpw-close]"}, {"sel": "#instModal", "close": ".inst__x"}, {"sel": "#pcLayer", "close": "#pcClose"}, {"sel": "#lscModal", "close": "#lscClose"}, {"sel": "#deckModal", "close": "#deckModalClose"}, {"sel": "#ntsModal", "close": "#ntsMClose"}, {"sel": "#qualModal", "close": "#qualClose"}, {"sel": "#qualPrev", "close": "#qualPrevClose"}, {"sel": "#qualAdd", "close": "#qualAddClose"}, {"sel": "#certApply", "close": "#certApplyClose"}, {"sel": "#smsModal", "close": "#smsClose"}, {"sel": "#ntsAdm", "close": "#ntsAdmClose"}, {"sel": "#inqAdm", "close": "#inqAdmClose"}, {"sel": "#admModal", "close": "#admClose"}, {"sel": "#admPwModal", "close": "#admPwClose"}, {"sel": "#admData", "close": "#admDataClose"}, {"sel": ".kxrg", "close": ".kxrg__x"}, {"sel": "#mobileNav", "cls": "open", "close": "#menuBtn"}];
+  var KEY = '__pickleOverlay';
+  var stack = [];
+  var skipPop = 0;
+  var pendingBack = 0;
+  var closingOwn = [];
+  var hooks = [];
+  var queued = false;
+  var COMBINED = SPECS.map(function (s) { return s.sel; }).join(',');
+
+  function all(sel, root) {
+    try { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+    catch (e) { return []; }
+  }
+
+  function isOpen(el, sp) {
+    if (!el || !el.isConnected || el.hidden) return false;
+    if (sp.cls) return el.classList.contains(sp.cls);
+    var aria = el.getAttribute('aria-hidden');
+    if (aria === 'true') return false;
+    /* aria-hidden 을 쓰지 않는 창은 화면에 그려졌는지로 판단합니다 */
+    if (aria === 'false') return true;
+    var cs = window.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    return true;
+  }
+
+  function clickClose(o) {
+    var el = o.el, sp = o.sp, btn = null;
+    if (!isOpen(el, sp)) return;
+    if (sp.close) {
+      try { btn = el.querySelector(sp.close); } catch (e) { btn = null; }
+      if (!btn) {
+        try {
+          var out = document.querySelector(sp.close);
+          if (out && out !== el && !el.contains(out)) btn = out;
+        } catch (e) { btn = null; }
+      }
+    }
+    if (!btn) {
+      btn = el.querySelector('.adm-x, .pmodal__x, .scpv-x, .krs-lb__x, .cert-close-x, .smsx__x, .auth-x, .deck-modal__x, .krx-sheet__x, .dna-cmodal__x, [aria-label*="\uB2EB\uAE30"]');
+    }
+    if (btn) {
+      try { btn.click(); return; } catch (e) {}
+    }
+    /* 마지막 수단 — 닫기 버튼을 못 찾았을 때 */
+    el.classList.remove('on');
+    el.classList.remove('open');
+    if (sp.cls === 'open') {
+      try { el.hidden = true; } catch (e) {}
+    } else if (!sp.cls) {
+      el.setAttribute('aria-hidden', 'true');
+    }
+    if (!document.querySelector('[aria-hidden="false"][role="dialog"]')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function pushEntry() {
+    try {
+      history.pushState({ __pickleOverlay: String(Date.now()) }, '', location.href);
+    } catch (e) {}
+  }
+
+  function queue() {
+    if (queued) return;
+    queued = true;
+    if (window.requestAnimationFrame) requestAnimationFrame(sync);
+    else setTimeout(sync, 16);
+  }
+
+  function sync() {
+    queued = false;
+    var found = [];
+    for (var i = 0; i < SPECS.length; i++) {
+      var sp = SPECS[i], list = all(sp.sel);
+      for (var j = 0; j < list.length; j++) {
+        if (isOpen(list[j], sp)) found.push({ el: list[j], sp: sp });
+      }
+    }
+
+    /* 닫힌 창 정리 */
+    var removed = [];
+    stack = stack.filter(function (o) {
+      for (var k = 0; k < found.length; k++) if (found[k].el === o.el) return true;
+      removed.push(o);
+      return false;
+    });
+    var backtrack = 0;
+    removed.forEach(function (o) {
+      var ix = closingOwn.indexOf(o.el);
+      if (ix >= 0) { closingOwn.splice(ix, 1); return; }
+      /* 안의 링크를 눌러 다른 곳으로 이동하며 닫힌 경우에는 기록을 건드리지 않습니다 */
+      if (o.href && o.href !== location.href) return;
+      skipPop++;
+      backtrack++;
+      try { history.back(); } catch (e) { skipPop--; }
+    });
+    if (backtrack) {
+      pendingBack += backtrack;
+      setTimeout(queue, 350); /* popstate 가 오지 않는 예외 상황 대비 */
+      return;
+    }
+
+    /* 새로 열린 창 */
+    found.forEach(function (f) {
+      for (var k = 0; k < stack.length; k++) if (stack[k].el === f.el) return;
+      f.href = location.href;
+      stack.push(f);
+      pushEntry();
+    });
+  }
+
+  function closeTop() {
+    var o = stack[stack.length - 1];
+    if (!o) return false;
+    closingOwn.push(o.el);
+    clickClose(o);
+    queue();
+    return true;
+  }
+
+  window.addEventListener('popstate', function (e) {
+    if (skipPop > 0) {
+      skipPop--;
+      if (pendingBack > 0) pendingBack--;
+      queue();
+      return;
+    }
+    if (stack.length) { closeTop(); return; }
+    for (var i = hooks.length - 1; i >= 0; i--) {
+      try { if (hooks[i]()) return; } catch (err) {}
+    }
+    /* 이미 닫힌 창의 남은 기록을 만나면 조용히 한 칸 더 되돌립니다 */
+    if (e.state && e.state[KEY]) {
+      skipPop++;
+      try { history.back(); } catch (err) { skipPop--; }
+    }
+  });
+
+  function relevant(m) {
+    if (!m.target || m.target.nodeType !== 1) return false;
+    if (m.type === 'attributes') {
+      if (m.attributeName === 'style') return false;
+      var t = m.target;
+      try {
+        if (t.matches && t.matches(COMBINED)) return true;
+        if (t.closest && t.closest(COMBINED)) return true;
+      } catch (e) {}
+      return false;
+    }
+    var nodes = m.addedNodes || [];
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n || n.nodeType !== 1) continue;
+      try {
+        if (n.matches && n.matches(COMBINED)) return true;
+        if (n.querySelector && n.querySelector(COMBINED)) return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (relevant(list[i])) { queue(); return; }
+      }
+    });
+    mo.observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['class', 'aria-hidden', 'hidden']
+    });
+  }
+
+  /* 다시 앞으로 돌아왔을 때(pageshow) 상태 초기화 */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) { stack = []; skipPop = 0; pendingBack = 0; closingOwn = []; queue(); }
+  });
+
+  /* 이 모듈보다 먼저 등록된 뒤로 가기 훅(예: DNA 테스트)을 이어받습니다 */
+  if (window.__pickleHooks && window.__pickleHooks.length) {
+    for (var hi = 0; hi < window.__pickleHooks.length; hi++) {
+      if (typeof window.__pickleHooks[hi] === 'function') hooks.push(window.__pickleHooks[hi]);
+    }
+  }
+
+  window.__pickleBack = {
+    push: function () {
+      if (skipPop > 0 || pendingBack > 0) setTimeout(pushEntry, 520);
+      else pushEntry();
+    },
+    register: function (fn) { if (typeof fn === 'function') hooks.push(fn); },
+    isOpen: function () { return stack.length > 0; },
+    debug: function () { return { stack: stack.map(function (o) { return o.sp.sel; }) }; }
+  };
+
+  queue();
 })();
 </script>
 </body>
