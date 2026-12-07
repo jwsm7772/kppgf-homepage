@@ -2684,6 +2684,24 @@ body.lsc-lock{overflow:hidden}
 .lic-hero p{margin-top:20px;max-width:660px;font-size:calc(15.4px * var(--kppgf-fs, 1));line-height:1.82;
   letter-spacing:-.012em;color:rgba(233,244,238,.80)}
 .lic-hero p b{color:#F6D365;font-weight:700}
+/* 상금 우대 — 금빛 $ 마크 + 골드 강조 3줄 (2026-12-07) */
+.lic-hero__desc{display:block}
+.lic-hero__d1{display:flex;align-items:baseline;gap:.34em;flex-wrap:nowrap;white-space:nowrap;
+  font-size:min(1em,4.45vw);line-height:1.24}
+.lic-hero__d1>*{flex:0 0 auto}
+.lic-hero__lead{align-self:baseline;color:rgba(233,244,238,.86)}
+.lic-hero__mark{height:2.70em;width:auto;display:block;overflow:visible;align-self:center;
+  transform:translateY(-.30em);
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.62)) drop-shadow(0 0 4px rgba(255,196,45,.40)) drop-shadow(0 0 10px rgba(255,170,20,.28))}
+.lic-hero p .lic-hero__prize{font-size:1.62em;font-weight:900;letter-spacing:-.045em;line-height:1.06;
+  color:#FFE79B;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .lic-hero p .lic-hero__prize{background:linear-gradient(177deg,#FFFCE8 0%,#FCE79B 24%,#EFC257 52%,#FFF3BE 72%,#C6901C 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
+    filter:drop-shadow(0 2px 1px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(246,211,101,.40))}
+}
+.lic-hero__d2{display:block;margin-top:.52em;font-size:1.02em;font-weight:700;letter-spacing:-.02em;color:#F1CB7C}
+.lic-hero__d3{display:block;margin-top:.46em;font-size:.96em;line-height:1.7;color:rgba(233,244,238,.86)}
 .lic-hero__side{margin:0;padding:0 0 0 34px;list-style:none;border-left:1px solid rgba(246,211,101,.28);display:grid;align-content:center}
 .lic-hero__side li{padding:13px 0;border-bottom:1px dashed rgba(226,240,232,.16)}
 .lic-hero__side li:first-child{padding-top:0}
@@ -2731,6 +2749,14 @@ body.lsc-lock{overflow:hidden}
 .lic-card__list{margin:16px 0 0;padding:16px 0 0;border-top:1px solid #E8EDF1;list-style:none;display:grid;gap:10px}
 .lic-card__list li{position:relative;padding-left:18px;font-size:calc(13.4px * var(--kppgf-fs, 1));line-height:1.7;color:#1B2A34;letter-spacing:-.016em}
 .lic-card__list li::before{content:"";position:absolute;left:1px;top:.6em;width:6px;height:6px;background:#B58D3D;transform:rotate(45deg)}
+/* 프로(PRO) 카드 첫 혜택 — '프로 상금 트랙' 모던 고딕 900·확대·진한 골드 강조 (2026-12-08 시안) */
+.lic-card__list li.is-pro-line{word-break:keep-all}
+.lic-card__list li.is-pro-line .lic-row{display:block}
+.lic-card__list li.is-pro-line .lic-tail{white-space:nowrap}
+.lic-card__list .lic-trk{font-family:var(--sans);font-size:calc(19.6px * var(--kppgf-fs, 1));font-weight:900;
+  letter-spacing:-.012em;word-spacing:0;line-height:1.4;color:#8A5C14;white-space:nowrap;padding:0 .04em 2px;margin-right:.14em;
+  background:linear-gradient(180deg,rgba(212,168,67,0) calc(100% - 2px),rgba(181,141,61,.55) calc(100% - 2px));
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lic-card__note{margin-top:auto;padding-top:15px;font-size:calc(11.4px * var(--kppgf-fs, 1));line-height:1.62;color:#7A8794;letter-spacing:-.01em}
 
 /* ---- 사설 단체 vs KPPGF 비교표 ---- */
@@ -3200,7 +3226,52 @@ body.lsc-lock{overflow:hidden}
         <div class="lic-hero__t">
           <span class="lic-badge"><span class="lic-badge__star" aria-hidden="true">★</span>KPPGF 핵심 사업 · 연맹 공인 라이선스</span>
           <h3><span class="lic-hero__l1">종이 한 장으로 끝나지 않는</span><span class="lic-hero__l2">압도적 특전, 연맹 공인 라이선스</span></h3>
-          <p>단순 자격증을 넘어 <b>대회 상금 우대 · 심판 무대 · 강사 연계</b>까지. 세 가지 자격이 각자의 무대에서 실제로 쓰이도록 설계했습니다.</p>
+          <p class="lic-hero__desc">
+            <span class="lic-hero__d1"><span class="lic-hero__lead">단순 자격증을 넘어 대회</span><svg class="lic-hero__mark" viewBox="0 0 30 48" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="licMarkg" gradientUnits="userSpaceOnUse" x1="8" y1="2" x2="24" y2="46">
+            <stop offset="0" stop-color="#FFE9A0"/><stop offset=".14" stop-color="#FFDA70"/>
+            <stop offset=".32" stop-color="#FFD34A"/><stop offset=".52" stop-color="#F7B71C"/>
+            <stop offset=".72" stop-color="#E59A04"/><stop offset=".88" stop-color="#C07A00"/>
+            <stop offset="1" stop-color="#9E5E00"/>
+          </linearGradient>
+          <linearGradient id="licMarksheen" gradientUnits="userSpaceOnUse" x1="2" y1="6" x2="26" y2="30">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset=".40" stop-color="#FFF7C2" stop-opacity=".2"/>
+            <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".42"/>
+            <stop offset=".64" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="licMarkshade" gradientUnits="userSpaceOnUse" x1="6" y1="12" x2="28" y2="46">
+            <stop offset=".35" stop-color="#7A4400" stop-opacity="0"/>
+            <stop offset=".72" stop-color="#8A5200" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#5E3400" stop-opacity=".44"/>
+          </linearGradient>
+          <linearGradient id="licMarkv" gradientUnits="userSpaceOnUse" x1="9" y1="0" x2="21" y2="0">
+            <stop offset="0" stop-color="#FFEDA0"/><stop offset=".3" stop-color="#FFD34A"/>
+            <stop offset=".7" stop-color="#ED9E06"/><stop offset="1" stop-color="#B26E00"/>
+          </linearGradient>
+          <mask id="licMarkm" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="48">
+            <path d="M23.6 13.2c-1.7-3.3-5.3-5-9.4-4.6-4.9.5-7.9 3.4-7.6 7.1.3 4.1 4.2 5.4 9.2 6.6 6 1.4 9.4 3.2 9.6 7.5.3 4.7-3.7 8-9.3 8.3-4.9.3-8.9-1.7-10.6-5.2" fill="none" stroke="#fff" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 2.2V45.8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+          </mask>
+        </defs>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 2.2V45.8" stroke="#6B3A00" stroke-width="6.0" transform="translate(1.05 1.1)"/>
+          <path d="M23.6 13.2c-1.7-3.3-5.3-5-9.4-4.6-4.9.5-7.9 3.4-7.6 7.1.3 4.1 4.2 5.4 9.2 6.6 6 1.4 9.4 3.2 9.6 7.5.3 4.7-3.7 8-9.3 8.3-4.9.3-8.9-1.7-10.6-5.2" stroke="#6B3A00" stroke-width="10.9" transform="translate(1.1 1.15)"/>
+          <path d="M15 2.2V45.8" stroke="#5E3400" stroke-width="5.0"/>
+          <path d="M23.6 13.2c-1.7-3.3-5.3-5-9.4-4.6-4.9.5-7.9 3.4-7.6 7.1.3 4.1 4.2 5.4 9.2 6.6 6 1.4 9.4 3.2 9.6 7.5.3 4.7-3.7 8-9.3 8.3-4.9.3-8.9-1.7-10.6-5.2" stroke="#5E3400" stroke-width="9.8"/>
+          <path d="M23.6 13.2c-1.7-3.3-5.3-5-9.4-4.6-4.9.5-7.9 3.4-7.6 7.1.3 4.1 4.2 5.4 9.2 6.6 6 1.4 9.4 3.2 9.6 7.5.3 4.7-3.7 8-9.3 8.3-4.9.3-8.9-1.7-10.6-5.2" stroke="url(#licMarkg)" stroke-width="9.0"/>
+          <path d="M15 2.2V45.8" stroke="url(#licMarkv)" stroke-width="4.4"/>
+        </g>
+        <g mask="url(#licMarkm)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="-8" y="-8" width="46" height="64" fill="url(#licMarkshade)"/>
+          <rect x="-8" y="-8" width="46" height="64" fill="url(#licMarksheen)"/>
+        </g>
+        <path d="M27.2 1.0C27.70 2.74 28.26 3.30 30.0 3.8C28.26 4.30 27.70 4.86 27.2 6.6C26.70 4.86 26.14 4.30 24.4 3.8C26.14 3.30 26.70 2.74 27.2 1.0Z" fill="#fff"/>
+      </svg><span class="lic-hero__prize">상금 우대</span></span>
+            <span class="lic-hero__d2">심판 무대 · 강사 연계까지.</span>
+            <span class="lic-hero__d3">세 가지 자격이 각자의 무대에서 실제로 쓰이도록 설계했습니다.</span>
+          </p>
         </div>
         <ul class="lic-hero__side">
           <li><b>PRO</b><span>프로(PRO) 인증서</span></li>
@@ -3250,7 +3321,7 @@ body.lsc-lock{overflow:hidden}
             <p class="lic-card__hit">프로 상금 트랙 · 투어 시드 부여</p>
             <p class="lic-card__sum">프로 상금 트랙과 투어 시드로 이어지는 선수 자격입니다.</p>
             <ul class="lic-card__list">
-              <li>연맹 주최·주관 대회 프로 상금 트랙 및 입상 우대</li>
+              <li class="is-pro-line">연맹 주최·주관 대회 <span class="lic-row"><b class="lic-trk">프로 상금 트랙</b> <span class="lic-tail">및 입상 우대</span></span></li>
               <li>정식 프로 투어 시드(Seed) 및 우선 출전권</li>
               <li>연맹 공식 프로 선수 이력 등재 및 공인 파트너 제휴 혜택</li>
             </ul>
