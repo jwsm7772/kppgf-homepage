@@ -3209,7 +3209,7 @@ body.lsc-lock{overflow:hidden}
 <section class="sec sec--sage" id="qualification" aria-label="자격과 아카데미">
   <div class="wrap">
     <h2 class="sr-only">자격과 아카데미</h2>
-    <div class="deck rv">
+    <div class="deck">
       <div class="deck__grid">
         <button type="button" class="shot" data-open="deck" data-index="3" aria-label="4장 · Core System 1 — 자격의 기준을 분명하게 나눕니다 (프로·심판·지도자)">
           <img src="assets/slides/slide_04.webp" alt="Core System 1 — 자격의 기준을 분명하게 나눕니다 (프로·심판·지도자)" width="1376" height="768" loading="lazy" decoding="async" />
@@ -3219,7 +3219,7 @@ body.lsc-lock{overflow:hidden}
     </div>
 
     <!-- ===== 연맹 공인 라이선스 — 플래그십 쇼케이스 · 3종 자격 혜택 + 사설 단체 비교 (2026-12-05 고임팩트) ===== -->
-    <div class="lic-stage rv">
+    <div class="lic-stage">
 
       <!-- 히어로 -->
       <div class="lic-hero">
@@ -5025,16 +5025,43 @@ body.lsc-lock{overflow:hidden}
 
   /* ---------- reveal ---------- */
   var rv = document.querySelectorAll('.rv');
+  var io = null;
   if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
+    io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    }, {rootMargin:'80px 0px 80px 0px', threshold:.01});
     Array.prototype.forEach.call(rv, function(el){ io.observe(el); });
   } else {
     Array.prototype.forEach.call(rv, function(el){ el.classList.add('in'); });
   }
+
+  /* 섹션으로 바로 이동할 때는 그 섹션 안의 .rv 를 즉시 보이게 합니다.
+     큰 요소는 화면에 걸쳐도 등장 비율이 작아 뒤늦게 뜨는 문제가 있어,
+     이동 직후 빈 화면을 기다리지 않도록 미리 .in 을 붙입니다. */
+  function revealSection(id){
+    if (!id) return;
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    var list = sec.querySelectorAll('.rv');
+    for (var i = 0; i < list.length; i++){
+      list[i].classList.add('in');
+      if (io) { try { io.unobserve(list[i]); } catch (e) {} }
+    }
+    if (sec.classList && sec.classList.contains('rv')) sec.classList.add('in');
+  }
+  window.__kppgfReveal = revealSection;
+
+  function revealFromHash(){
+    var h = location.hash || '';
+    if (h.charAt(0) !== '#' || h.length < 2) return;
+    var id = h.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    revealSection(id);
+  }
+  window.addEventListener('hashchange', revealFromHash);
+  revealFromHash();
 
   /* ---------- data ---------- */
   var DATA = JSON.parse(document.getElementById('rulesData').textContent);
@@ -12418,6 +12445,8 @@ function smsWireMembers(){
   function jumpTo(id) {
     var y = scrollNow();
     var ty = targetY(id);
+    /* 이동할 섹션 안의 .rv 는 기다리지 않고 바로 보이게 합니다 */
+    if (window.__kppgfReveal) { try { window.__kppgfReveal(id); } catch (e) {} }
     /* 이미 그 자리면 기록을 쌓지 않습니다(뒤로 가기가 한 번 헛돌지 않게) */
     if (ty !== null && Math.abs(ty - y) < 8) { scrollToId(id, true); return; }
     try {
@@ -12477,6 +12506,7 @@ function smsWireMembers(){
     /* 앞으로 가기로 섹션에 다시 들어온 경우 */
     if (e.state && e.state[JUMP] && e.state.target) {
       jumps.push({ y: e.state.returnY || 0, target: e.state.target });
+      if (window.__kppgfReveal) { try { window.__kppgfReveal(e.state.target); } catch (err) {} }
       scrollToId(e.state.target, false);
       return;
     }
