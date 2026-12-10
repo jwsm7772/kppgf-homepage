@@ -650,7 +650,11 @@
     S.prefetching = true;
     (function step(i) {
       var cur = S.viewFiles[S.viewIdx];
-      if (i >= imgs.length || !S.view || !S.viewFiles.length) { S.prefetching = false; return; }
+      var pv = document.getElementById('kdfViewPanel');
+      if (i >= imgs.length || !S.view || !S.viewFiles.length || !pv || !pv.classList.contains('on')) {
+        S.prefetching = false;
+        return;
+      }
       var f = imgs[i];
       if (S.cache[f.id] || S.failed[f.id]) return step(i + 1);
       if (cur && cur.id === f.id) { clearTimeout(step._t); step._t = setTimeout(function () { step(i + 1); }, 400); return; }
