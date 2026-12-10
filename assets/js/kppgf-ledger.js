@@ -22,8 +22,9 @@
     db: function () { return (window.KppgfDB && window.KppgfDB.config) || null; },
     adminSecret: function () { return (window.KppgfDB && window.KppgfDB.adminSecret) ? window.KppgfDB.adminSecret() : ''; },
     isAdmin: function () { return !!(window.KppgfDB && window.KppgfDB.isAdmin && window.KppgfDB.isAdmin()); },
-    /* 2026-12-10 보안 패치 — 1차 관리자가 '대표자 마스터'로 로그인한 상태인지 */
+    /* 1차 관리자 로그인/로그아웃 알림(장부 2차 잠금을 다시 걸 때 씁니다) */
     adminEvent: 'kppgf:admin',
+    /* 2026-12-10 보안 패치 — 1차 관리자가 '대표자 마스터'로 로그인한 상태인지 */
     isAdminMaster: function () {
       var db = window.KppgfDB;
       return !!(db && db.isAdmin && db.isAdmin() && db.isMaster && db.isMaster());
