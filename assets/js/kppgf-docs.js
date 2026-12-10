@@ -150,6 +150,10 @@
     return rpc(name, args, timeout).then(function (r) {
       var d = r.data || {};
       if (d && typeof d === 'object' && typeof d.ok === 'boolean') return d;
+      if (r.status === 413) {
+        return { ok: false, error: 'TOO_LARGE', status: 413,
+                 message: '파일이 너무 큽니다 — 5MB 이하로 나누어 올려 주세요.' };
+      }
       if (r.status === 404 || r.status === 400) {
         var raw = JSON.stringify(d || {});
         if (r.status === 404 || /PGRST202|does not exist|schema cache/i.test(raw)) {
@@ -167,6 +171,7 @@
     if (r.error === 'NOT_INSTALLED') return '문서함 DB가 아직 설치되지 않았습니다 — Supabase SQL Editor에서 ' + CFG.sqlFile + ' 를 실행해 주세요.';
     if (r.error === 'DENIED') return '관리자 로그인이 필요합니다 — 관리자로 다시 로그인해 주세요.';
     if (r.error === 'FORBIDDEN') return r.message || '이 작업은 대표자 마스터만 할 수 있습니다.';
+    if (r.error === 'TOO_LARGE') return r.message || '파일이 너무 큽니다 — 나누어 올려 주세요.';
     return r.message || '저장하지 못했습니다 — 잠시 후 다시 시도해 주세요.';
   }
   function secret() { return String(CFG.adminSecret() || ''); }
